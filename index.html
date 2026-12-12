@@ -201,89 +201,129 @@
       </div>
     </div>
 
-    <!-- தாவல் 2: e-Portfolio வழிகாட்டி & R-C-T-F Prompt கட்டமைப்பான் -->
+<!-- தாவல் 2: வாராந்திர R-C-T-F Prompt கட்டமைப்பான் & வலைப்பூ e-Portfolio உருவாக்கி -->
     <section id="view-portfolio" class="view-section">
       <div class="container editorial-article-layout">
         <div class="article-main-card">
-          <div class="section-tag">பிரிவு 4 • மாணவர் செயல்பாட்டு ஆதாரத் தொகுப்பு</div>
-          <h2 class="article-title">R-C-T-F Prompt கட்டமைப்பான் & வாராந்திர e-Portfolio உருவாக்கி</h2>
+          <div class="section-tag">பிரிவு 4 • மாணவர் செயல்பாட்டு ஆதாரத் தொகுப்பு & வலைப்பூ பதிப்பித்தல்</div>
+          <h2 class="article-title">வாராந்திர R-C-T-F Prompt கட்டமைப்பான் & வலைப்பூ (Blog) e-Portfolio உருவாக்கி</h2>
           <p class="article-lead">
-            ஒவ்வொரு வார ஆய்வகப் பயிற்சியின் இறுதியிலும் மாணவர்கள் தாங்கள் பயன்படுத்திய <strong>Role – Context – Task – Format (R-C-T-F)</strong> கட்டளை, AI வெளியீடு, சரிபார்த்த மூல ஆதாரம் மற்றும் சுயபரிசீலனைக் குறிப்புகளை ஒழுங்கமைத்துத் தங்கள் <strong>e-Portfolio</strong> கோப்புறையில் (Google Sites / Blogger / LMS) பதிவேற்ற இக்கருவியைப் பயன்படுத்தலாம்.
+            கீழ்க்காணும் பட்டியலில் வாரத்தைத் தேர்ந்தெடுத்தவுடன், அந்த வாரத்திற்குரிய தலைப்பு, கற்றல் நோக்கம் மற்றும் R-C-T-F மாதிரிப் புலங்கள் தானாகவே நிரப்பப்படும். மாணவர்கள் தங்கள் செயல்பாட்டை முடித்தபின் <strong>வலைப்பூ இடுகை (Blogger / Google Sites Post)</strong> வடிவில் உருவாக்கித் தங்கள் வலைப்பூவில் நேரடியாகப் பதிவிடலாம்.
           </p>
 
-          <!-- நேரடி R-C-T-F கட்டளை உருவாக்கி -->
+          <!-- வாரம் தேர்வு செய்யும் பட்டை -->
+          <div class="builder-card" style="margin-bottom:1.25rem; background:#fffbeb; border-color:#f59e0b;">
+            <div class="builder-grid">
+              <div>
+                <label for="portfolioWeekSelector"><strong>📅 வாரத்தைத் தேர்ந்தெடுக்கவும் (வாரம் 1 – 10):</strong></label>
+                <select id="portfolioWeekSelector" onchange="onPortfolioWeekChange()" style="width:100%; padding:0.55rem; border:1.5px solid var(--primary); border-radius:6px; font-weight:600; background:#fff; margin-top:0.25rem;"></select>
+              </div>
+              <div>
+                <label><strong>🎯 இந்த வாரத்தின் கற்றல் நோக்கம் & பணி:</strong></label>
+                <div id="selectedWeekGoalBox" style="font-size:0.84rem; color:#451a03; background:#fff; border:1px solid #fcd34d; padding:0.55rem 0.75rem; border-radius:6px; margin-top:0.25rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. வாராந்திர R-C-T-F கட்டளை உருவாக்கி -->
           <div class="builder-card">
-            <h3>🛠️ 1. R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்</h3>
+            <h3 id="rctfDynamicHeading">🛠️ 1. வாரம் 1 – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்</h3>
             <div class="builder-grid">
               <div>
                 <label for="rctfRole"><strong>R - Role (பாத்திரம்):</strong> AI யாராகச் செயல்பட வேண்டும்?</label>
-                <input type="text" id="rctfRole" value="Act as a friendly college professor" />
+                <input type="text" id="rctfRole" />
               </div>
               <div>
                 <label for="rctfContext"><strong>C - Context (பின்னணி):</strong> யாருக்காக, எந்தச் சூழலுக்காக?</label>
-                <input type="text" id="rctfContext" value="I am a Tamil-medium background college student learning in English medium" />
+                <input type="text" id="rctfContext" />
               </div>
               <div>
                 <label for="rctfTask"><strong>T - Task (பணி):</strong> என்ன செய்ய வேண்டும்?</label>
-                <input type="text" id="rctfTask" placeholder="எ.கா: Explain Photosynthesis in simple English with Tamil meanings" />
+                <input type="text" id="rctfTask" />
               </div>
               <div>
                 <label for="rctfFormat"><strong>F - Format (வடிவம்):</strong> விடை எந்த வடிவில் வேண்டும்?</label>
-                <input type="text" id="rctfFormat" value="Present in 5 clear bullet points with one daily-life example" />
+                <input type="text" id="rctfFormat" />
               </div>
             </div>
             <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button class="pill-btn primary-pill" onclick="generateRctfPrompt()">⚡ முழுமையான Prompt உருவாக்கு</button>
               <button class="pill-btn outline-btn" onclick="copyElementText('generatedPromptOutput', this)">📋 Prompt-ஐ நகலெடு</button>
             </div>
-            <pre id="generatedPromptOutput" class="code-output-box">Act as a friendly college professor. I am a Tamil-medium background college student learning in English medium. Explain the given topic clearly in simple English with Tamil meanings for difficult words. Present in 5 clear bullet points with one daily-life example.</pre>
+            <pre id="generatedPromptOutput" class="code-output-box"></pre>
           </div>
 
-          <!-- e-Portfolio பதிவு வார்ப்புரு உருவாக்கி -->
+          <!-- 2. வலைப்பூ (Blog) e-Portfolio இடுகை உருவாக்கி -->
           <div class="builder-card" style="margin-top:1.4rem;">
-            <h3>🗂️ 2. வாராந்திர e-Portfolio பதிவு வார்ப்புரு (Template)</h3>
+            <h3 id="blogDynamicHeading">🌐 2. வாரம் 1 – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி</h3>
             <div class="builder-grid">
               <div>
-                <label for="epStudent">மாணவர் பெயர் & பதிவு எண்</label>
+                <label for="epStudent"><strong>மாணவர் பெயர் & பதிவு எண்:</strong></label>
                 <input type="text" id="epStudent" placeholder="எ.கா: க. தமிழரசன் (26BCOM045)" />
               </div>
               <div>
-                <label for="epWeek">வார எண் & செயல்பாட்டின் தலைப்பு</label>
-                <input type="text" id="epWeek" placeholder="எ.கா: வாரம் 2 – இருமொழிப் பாலம் கட்டளைப் பயிற்சி" />
+                <label for="epDept"><strong>துறை & வகுப்பு:</strong></label>
+                <input type="text" id="epDept" placeholder="எ.கா: முதலாமாண்டு இளங்கலை வணிகவியல் (B.Com)" />
               </div>
               <div>
-                <label for="epTool">பயன்படுத்திய AI கருவி</label>
+                <label for="epBlogTitle"><strong>வலைப்பூ இடுகையின் தலைப்பு (Blog Post Title):</strong></label>
+                <input type="text" id="epBlogTitle" />
+              </div>
+              <div>
+                <label for="epBlogUrl"><strong>மாணவரின் வலைப்பூ இணைப்பு (Blog / Site URL):</strong></label>
+                <input type="url" id="epBlogUrl" placeholder="எ.கா: https://tamilarasan-ai-portfolio.blogspot.com" />
+              </div>
+              <div>
+                <label for="epTool"><strong>பயன்படுத்திய AI கருவி:</strong></label>
                 <input type="text" id="epTool" value="Google Gemini / ChatGPT" />
               </div>
               <div>
-                <label for="epSource">சரிபார்க்கப் பயன்படுத்திய நம்பகமான ஆதாரம்</label>
-                <input type="text" id="epSource" placeholder="பாடநூல் பக்கம் எண் / கல்வி இணையதள இணைப்பு" />
+                <label for="epLabels"><strong>வலைப்பூ வகைச்சொற்கள் (Blog Labels / Tags):</strong></label>
+                <input type="text" id="epLabels" />
+              </div>
+              <div>
+                <label for="epBeforePrompt"><strong>திருத்தத்திற்கு முன் உள்ளிட்ட சாதாரண Prompt:</strong></label>
+                <input type="text" id="epBeforePrompt" placeholder="எ.கா: Explain Photosynthesis" />
+              </div>
+              <div>
+                <label for="epSource"><strong>சரிபார்க்கப் பயன்படுத்திய மூல ஆதாரம் (பாடநூல் / இணைப்பு):</strong></label>
+                <input type="text" id="epSource" placeholder="எ.கா: பருவம் 1 பாடநூல் பக்கம் 42 / Wikipedia" />
               </div>
             </div>
+
+            <div style="margin-top:0.75rem;">
+              <label for="epAiOutput"><strong>AI வழங்கிய வெளியீடு & மாணவர் செய்த திருத்தங்கள்:</strong></label>
+              <textarea id="epAiOutput" rows="3" placeholder="AI தந்த முக்கியக் கருத்துகளையும், அதில் நீங்கள் சரிபார்த்துத் திருத்திய பிழைகளையும் சுருக்கமாக எழுதவும்..."></textarea>
+            </div>
+
             <div style="margin-top:0.65rem;">
-              <label for="epReflection">கற்றுக்கொண்டது & செய்த திருத்தங்கள் (2–3 வரிகள்)</label>
-              <textarea id="epReflection" rows="2" placeholder="AI வழங்கிய பதிலில் இருந்த பிழைகளை எவ்வாறு திருத்தினேன்; இதில் கற்றுக்கொண்டது என்ன..."></textarea>
+              <label for="epReflection"><strong>இந்தச் செயல்பாட்டின் மூலம் கற்றுக்கொண்டது & அடுத்தமுறை மேம்படுத்த வேண்டியது (2–3 வரிகள்):</strong></label>
+              <textarea id="epReflection" rows="2" placeholder="இப்பயிற்சியின் வழியே கற்றுக்கொண்ட புதிய திறன் மற்றும் அடுத்தமுறை மேம்படுத்த வேண்டிய நுட்பம்..."></textarea>
             </div>
+
             <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="pill-btn primary-pill" onclick="generatePortfolioRecord()">📄 e-Portfolio பதிவை உருவாக்கு</button>
-              <button class="pill-btn outline-btn" onclick="copyElementText('portfolioOutputBox', this)">📋 பதிவை நகலெடு</button>
+              <button class="pill-btn primary-pill" onclick="generateBlogPortfolioPost('text')">📝 வலைப்பூ இடுகை (Text) உருவாக்கு</button>
+              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு உருவாக்கு</button>
+              <button class="pill-btn outline-btn" onclick="copyElementText('portfolioOutputBox', this)">📋 இடுகையை நகலெடு</button>
+              <a href="https://www.blogger.com" target="_blank" rel="noopener noreferrer" class="pill-btn outline-btn" style="text-decoration:none;">↗ Blogger திறக்க</a>
             </div>
-            <pre id="portfolioOutputBox" class="code-output-box">மேலேயுள்ள விவரங்களை உள்ளிட்டு 'e-Portfolio பதிவை உருவாக்கு' பொத்தானை அழுத்தவும்.</pre>
+            <pre id="portfolioOutputBox" class="code-output-box">மேலேயுள்ள விவரங்களை உள்ளிட்டு 'வலைப்பூ இடுகை உருவாக்கு' அல்லது 'Blogger HTML குறியீடு உருவாக்கு' பொத்தானை அழுத்தவும்.</pre>
           </div>
         </div>
 
         <aside class="article-sidebar-card">
-          <h4>கல்வி நேர்மை & சரிபார்ப்பு விதிகள்</h4>
+          <h4>வலைப்பூவில் (Blogger) பதிவிடும் படிநிலைகள்</h4>
           <ul class="sidebar-notes">
-            <li><strong>சான்று சரிபார்ப்பு:</strong> AI உருவாக்கிய பதிலை பாடநூல் அல்லது நம்பகமான ஆதாரத்தின் மூலம் சரிபார்க்க வேண்டும்.</li>
-            <li><strong>வெளிப்படைத்தன்மை:</strong> AI உதவியை அப்படியே சொந்தப் படைப்பாகக் காட்டாமல், பயன்படுத்திய கருவி மற்றும் Prompt-ஐப் பதிவில் குறிப்பிட வேண்டும்.</li>
-            <li><strong>தரவுப் பாதுகாப்பு:</strong> மாணவர் அல்லது பிறரின் தனிப்பட்ட, ரகசியத் தகவல்களைப் பொது AI கருவிகளில் பதிவேற்றக் கூடாது.</li>
-            <li><strong>குறைந்தபட்சப் பதிவுகள்:</strong> சான்றிதழ் பெறக் குறைந்தது 8 வாராந்திர e-Portfolio பதிவுகள் அவசியம்.</li>
+            <li><strong>படி 1:</strong> மேலேயுள்ள பட்டியலில் அந்தந்த வாரத்தைத் தேர்ந்தெடுத்து விவரங்களை நிரப்பவும்.</li>
+            <li><strong>படி 2:</strong> <em>‘வலைப்பூ இடுகை உருவாக்கு’</em> (Compose View-க்கு) அல்லது <em>‘Blogger HTML குறியீடு உருவாக்கு’</em> (HTML View-க்கு) பொத்தானை அழுத்தி நகலெடுக்கவும்.</li>
+            <li><strong>படி 3:</strong> Blogger.com தளத்தில் <strong>New Post</strong> திறந்து, தலைப்பையும் Labels-களையும் இட்டு இடுகையை ஒட்டி <strong>Publish</strong> செய்யவும்.</li>
+            <li><strong>படி 4:</strong> வெளியிடப்பட்ட வலைப்பூ இடுகையின் நேரடி இணைப்பை (Post Link) மதிப்பீட்டிற்காகச் சமர்ப்பிக்கவும்.</li>
+            <li><strong>கல்வி நேர்மை:</strong> AI உதவியை வெளிப்படையாகக் குறிப்பிட்டு, சரிபார்த்த பாடநூல் ஆதாரத்தைக் கட்டாயம் இணைக்கவும்.</li>
           </ul>
         </aside>
       </div>
     </section>
-
+    
     <!-- தாவல் 3: மதிப்பீட்டு முறை, ரூப்ரிக்ஸ் & சான்றிதழ் மதிப்பெண் கணிப்பான் -->
     <section id="view-evaluation" class="view-section">
       <div class="container editorial-article-layout">
