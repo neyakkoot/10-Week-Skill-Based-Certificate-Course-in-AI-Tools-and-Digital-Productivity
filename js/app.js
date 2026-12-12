@@ -1111,6 +1111,7 @@ function verifyAdminLogin() {
     closeAdminModal();
     updateAdminButtonUI();
     renderSubmissionsTable();
+    renderCertRequestsTable();
   } else {
     document.getElementById('adminLoginError').textContent = '❌ தவறான கடவுச்சொல்! அணுக்கர் கடவுச்சொல்லைச் சரியாக உள்ளிடவும்.';
   }
