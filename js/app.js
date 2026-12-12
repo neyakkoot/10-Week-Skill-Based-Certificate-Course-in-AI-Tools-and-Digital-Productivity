@@ -1091,6 +1091,7 @@ function toggleAdminAuth() {
     sessionStorage.removeItem(ADMIN_SESSION_KEY);
     updateAdminButtonUI();
     renderSubmissionsTable();
+    renderCertRequestsTable();
     alert('அணுக்கர் (Admin) அமர்விலிருந்து வெளியேறிவிட்டீர்கள்.');
   } else {
     document.getElementById('adminPassInput').value = '';
@@ -1099,7 +1100,6 @@ function toggleAdminAuth() {
     setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
   }
 }
-
 function closeAdminModal() {
   document.getElementById('adminLoginModal').classList.remove('open');
 }
