@@ -640,7 +640,7 @@ function generateRctfPrompt() {
   document.getElementById('generatedPromptOutput').textContent = fullPrompt;
 }
 
-function generateBlogPortfolioPost(mode = 'text') {
+function buildPortfolioHtmlContent() {
   const sel = document.getElementById('portfolioWeekSelector');
   const idx = sel ? parseInt(sel.value, 10) : 0;
   const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
@@ -648,18 +648,16 @@ function generateBlogPortfolioPost(mode = 'text') {
   const student = document.getElementById('epStudent').value.trim() || '[மாணவர் பெயர் / பதிவு எண்]';
   const dept = document.getElementById('epDept').value.trim() || '[துறை & வகுப்பு]';
   const blogTitle = document.getElementById('epBlogTitle').value.trim() || w.title;
-  const blogUrl = document.getElementById('epBlogUrl').value.trim() || '[மாணவரின் வலைப்பூ இணைப்பு]';
-  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini / ChatGPT';
+  const blogUrl = document.getElementById('epBlogUrl').value.trim() || 'https://meyveendu.blogspot.com/';
+  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini';
   const labels = document.getElementById('epLabels').value.trim() || `AI Course, Week ${w.week}`;
   const beforePrompt = document.getElementById('epBeforePrompt').value.trim() || '[சாதாரண Prompt]';
   const afterPrompt = document.getElementById('generatedPromptOutput').textContent.trim();
-  const source = document.getElementById('epSource').value.trim() || '[சரிபார்க்கப் பயன்படுத்திய பாடநூல் / இணைய ஆதாரம்]';
-  const aiOutput = document.getElementById('epAiOutput').value.trim() || '[AI வழங்கிய வெளியீடு மற்றும் மாணவர் செய்த திருத்தங்கள்]';
-  const reflection = document.getElementById('epReflection').value.trim() || '[கற்றுக்கொண்டது மற்றும் அடுத்தமுறை மேம்படுத்த வேண்டியது]';
+  const source = document.getElementById('epSource').value.trim() || '[சரிபார்க்கப் பயன்படுத்திய ஆதாரம்]';
+  const aiOutput = document.getElementById('epAiOutput').value.trim() || '[AI வெளியீடு மற்றும் திருத்தங்கள்]';
+  const reflection = document.getElementById('epReflection').value.trim() || '[சுயபரிசீலனைக் குறிப்பு]';
 
-  if (mode === 'html') {
-    const htmlPost = `<!-- Blogger HTML View-இல் ஒட்ட வேண்டிய குறியீடு -->
-<div style="font-family: 'Noto Sans Tamil', sans-serif; line-height: 1.8; border: 1px solid #e5dccb; border-top: 4px solid #8b1e1e; border-radius: 10px; padding: 18px; background: #fffdf9;">
+  const htmlBody = `<div style="font-family: 'Noto Sans Tamil', sans-serif; line-height: 1.8; border: 1px solid #e5dccb; border-top: 4px solid #8b1e1e; border-radius: 10px; padding: 18px; background: #fffdf9;">
   <h2 style="color: #8b1e1e; margin-top: 0;">${blogTitle}</h2>
   <p><strong>மாணவர் பெயர் &amp; பதிவு எண்:</strong> ${student} | <strong>துறை:</strong> ${dept}</p>
   <p><strong>பாடநெறி:</strong> செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் (10-Week Skill-Based Certificate Course)</p>
@@ -678,43 +676,68 @@ function generateBlogPortfolioPost(mode = 'text') {
   </ul>
   <h3>3. சுயபரிசீலனைக் குறிப்பு (Self-Reflection)</h3>
   <p>${reflection}</p>
-  <p style="font-size: 0.85rem; color: #5c5146;"><strong>வகைச்சொற்கள் (Labels):</strong> ${labels} | <strong>வலைப்பூ:</strong> ${blogUrl}</p>
+  <p style="font-size: 0.85rem; color: #5c5146;"><strong>வகைச்சொற்கள் (Labels):</strong> ${labels} | <strong>வலைப்பூ:</strong> <a href="${blogUrl}" target="_blank">${blogUrl}</a></p>
 </div>`;
-    document.getElementById('portfolioOutputBox').textContent = htmlPost;
+
+  return { w, student, dept, blogTitle, blogUrl, tool, labels, beforePrompt, afterPrompt, source, aiOutput, reflection, htmlBody };
+}
+
+function publishDirectlyToBlogger() {
+  const data = buildPortfolioHtmlContent();
+  document.getElementById('portfolioOutputBox').textContent = data.htmlBody;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(data.htmlBody).catch(() => {});
+  }
+
+  const bloggerQuickPostUrl = `https://www.blogger.com/blog-this.g?n=${encodeURIComponent(data.blogTitle)}&t=${encodeURIComponent(data.htmlBody)}`;
+  window.open(bloggerQuickPostUrl, '_blank', 'noopener,noreferrer');
+
+  const statusEl = document.getElementById('bloggerAutoStatus');
+  if (statusEl) {
+    statusEl.innerHTML = `✅ Blogger புதிய இடுகைப் பக்கம் திறக்கப்பட்டுள்ளது! அதில் தலைப்பும் முழு வடிவமைப்பும் தானாக நிரம்பியிருக்கும். <strong>Labels</strong> பகுதியில் <code>${data.labels}</code> என்பதைச் சேர்த்து <strong>Publish</strong> பொத்தானை அழுத்தவும்.`;
+  }
+}
+
+function generateBlogPortfolioPost(mode = 'text') {
+  const data = buildPortfolioHtmlContent();
+
+  if (mode === 'html') {
+    document.getElementById('portfolioOutputBox').textContent = `<!-- Blogger HTML View-இல் ஒட்ட வேண்டிய குறியீடு -->\n${data.htmlBody}`;
     return;
   }
 
   const textPost = `================================================================
 வலைப்பூ இடுகைத் தலைப்பு (Blog Post Title):
-${blogTitle}
+${data.blogTitle}
 
-வகைச்சொற்கள் (Labels / Tags): ${labels}
+வகைச்சொற்கள் (Labels / Tags): ${data.labels}
 ================================================================
 
 1. மாணவர் விவரங்கள்:
-   • பெயர் & பதிவு எண் : ${student}
-   • துறை & வகுப்பு   : ${dept}
-   • வலைப்பூ இணைப்பு   : ${blogUrl}
+   • பெயர் & பதிவு எண் : ${data.student}
+   • துறை & வகுப்பு   : ${data.dept}
+   • வலைப்பூ இணைப்பு   : ${data.blogUrl}
 
 2. வார எண் & கற்றல் நோக்கம்:
-   • வாரம்            : ${w.title}
-   • கற்றல் நோக்கம்    : ${w.portfolioTask}
+   • வாரம்            : ${data.w.title}
+   • கற்றல் நோக்கம்    : ${data.w.portfolioTask}
 
 3. AI கருவி & கட்டளை வடிவமைப்பு (R-C-T-F Prompt):
-   • பயன்படுத்திய கருவி : ${tool}
+   • பயன்படுத்திய கருவி : ${data.tool}
    • திருத்தத்திற்கு முன் (சாதாரண Prompt):
-     "${beforePrompt}"
+     "${data.beforePrompt}"
    • திருத்தத்திற்குப் பின் (R-C-T-F Prompt):
-     "${afterPrompt}"
+     "${data.afterPrompt}"
 
 4. மூல ஆதாரச் சரிபார்ப்பு & திருத்தங்கள்:
    • சரிபார்க்கப் பயன்படுத்திய ஆதாரம் (பாடநூல் / இணையதளம்):
-     ${source}
+     ${data.source}
    • AI வெளியீடு & மாணவர் செய்த திருத்தங்கள்:
-     ${aiOutput}
+     ${data.aiOutput}
 
 5. கற்றுக்கொண்டது & அடுத்தமுறை மேம்படுத்த வேண்டியது (சுயபரிசீலனை):
-   ${reflection}
+   ${data.reflection}
 
 [குறிப்பு: இப்பணி கல்வி நேர்மை விதிகளின்படி AI கருவியின் துணையுடன் உருவாக்கப்பட்டு, மூல ஆதாரங்களுடன் சரிபார்க்கப்பட்டது.]
 ================================================================`;
