@@ -488,7 +488,121 @@
       </div>
     </section>
   </div>
+<!-- தாவல் 4: மாணவர் ஒப்படைப்புகள் & மதிப்பெண் வழங்கும் தனிப்பக்கம் -->
+    <section id="view-submissions" class="view-section">
+      <div class="container" style="padding-top:1.75rem; padding-bottom:2.5rem;">
+        <div class="article-main-card">
+          <div class="section-tag">ஆசிரியர் மதிப்பீட்டுப் பலகை • e-Portfolio & பாடக்குறிப்பு ஒப்படைப்புகள்</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <h2 class="article-title" style="margin-bottom:0; border:none; padding:0;">📋 மாணவர் ஒப்படைப்புப் பட்டியல் & மதிப்பெண் வழங்கல்</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="pill-btn primary-pill" onclick="switchViewTab('portfolio')">➕ புதிய ஒப்படைப்பு சேர்</button>
+              <button class="pill-btn outline-btn" onclick="exportSubmissionsCSV()">📥 மதிப்பெண் பட்டியல் (CSV/Excel)</button>
+              <button class="pill-btn outline-btn" onclick="toggleCloudSyncSettings()">☁️ Google Sheet இணைப்பு</button>
+            </div>
+          </div>
 
+          <!-- Google Sheet மைய இணைப்பு அமைப்பு (விருப்பத் தேர்வு) -->
+          <div id="cloudSyncBox" class="builder-card" style="display:none; margin-bottom:1.2rem; background:#f0fdf4; border-color:#22c55e;">
+            <h4 style="color:#166534; margin-bottom:0.4rem;">☁️ அனைத்து மாணவர்களின் ஒப்படைப்புகளையும் ஒரே Google Sheet-இல் சேமிக்க (Web App URL)</h4>
+            <p style="font-size:0.82rem; color:#14532d; margin-bottom:0.5rem;">
+              Google Sheets → Extensions → Apps Script வழியே உருவாக்கிய Web App URL-ஐ இங்கு இணைத்தால், வெவ்வேறு கணினிகளில் மாணவர்கள் சமர்ப்பிக்கும் ஒப்படைப்புகள் அனைத்தும் ஒரே இடத்தில் தோன்றும்.
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <input type="url" id="googleSheetWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:260px; padding:0.48rem; border:1px solid #86efac; border-radius:6px;" />
+              <button class="pill-btn primary-pill" onclick="saveGoogleSheetUrl()">சேமி & ஒத்திசை</button>
+            </div>
+          </div>
+
+          <!-- வடிகட்டி & தேடல் பட்டை -->
+          <div class="builder-card" style="margin-bottom:1.2rem; padding:0.9rem 1.1rem;">
+            <div class="builder-grid">
+              <div>
+                <label for="filterSubWeek"><strong>📅 வாரம் வாரியாக வடிகட்டுக:</strong></label>
+                <select id="filterSubWeek" onchange="renderSubmissionsTable()" style="width:100%; padding:0.48rem; border:1px solid #d6cbb8; border-radius:6px; margin-top:0.2rem; background:#fff;">
+                  <option value="all">அனைத்து வாரங்களும் (வாரம் 1 – 10)</option>
+                  <option value="1">வாரம் 1 – செய்யறிவு அறிமுகம்</option>
+                  <option value="2">வாரம் 2 – Prompt Engineering (R-C-T-F)</option>
+                  <option value="3">வாரம் 3 – ஆங்கிலத் திறன் மேம்பாடு</option>
+                  <option value="4">வாரம் 4 – பாடம் கற்றல் & தேர்வுத் தயாரிப்பு</option>
+                  <option value="5">வாரம் 5 – ஆய்வுத் திறன் & NotebookLM</option>
+                  <option value="6">வாரம் 6 – Docs, Sheets & Slides</option>
+                  <option value="7">வாரம் 7 – வணிகம், மின்னஞ்சல் & HTML</option>
+                  <option value="8">வாரம் 8 – ATS Resume & Mock Interview</option>
+                  <option value="9">வாரம் 9 – அக மதிப்பீடு கருத்தரங்கம்</option>
+                  <option value="10">வாரம் 10 – புற மதிப்பீடு செயல்முறைத் தேர்வு</option>
+                </select>
+              </div>
+              <div>
+                <label for="searchSubStudent"><strong>🔍 மாணவர் பெயர் / பதிவு எண் தேடுக:</strong></label>
+                <input type="text" id="searchSubStudent" placeholder="எ.கா: தமிழரசன் அல்லது 26BCOM045..." oninput="renderSubmissionsTable()" />
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <div id="submissionSummaryStats" style="font-size:0.86rem; font-weight:700; color:var(--primary); background:var(--gold-light); padding:0.55rem 0.9rem; border-radius:8px; width:100%; border:1px solid #fcd34d;">
+                  மொத்த ஒப்படைப்புகள்: 0 | மதிப்பிடப்பட்டவை: 0
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணை -->
+          <div class="table-wrapper">
+            <table class="rubric-table" id="submissionsTable">
+              <thead>
+                <tr>
+                  <th style="width:55px;">வ.எண்</th>
+                  <th>மாணவர் பெயர் & பதிவு எண்</th>
+                  <th>வாரம் & தலைப்பு</th>
+                  <th>ஒப்படைப்பு & வலைப்பூ விவரம்</th>
+                  <th style="width:210px;">மதிப்பெண் வழங்கல் (2.5 / 10)</th>
+                  <th style="width:120px;">நிலை & செயல்</th>
+                </tr>
+              </thead>
+              <tbody id="submissionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ஒப்படைப்பு முழு விவரம் & விரிவான மதிப்பெண் வழங்கும் Modal சாளரம் -->
+    <div class="modal-backdrop" id="submissionDetailModal">
+      <div class="modal" style="max-width:740px; max-height:90vh; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.85rem;">
+          <h3 style="margin:0;">📄 மாணவர் ஒப்படைப்பு விவரம் & மதிப்பீடு</h3>
+          <button class="tool-btn" onclick="closeSubmissionModal()">✕ மூடு</button>
+        </div>
+        <div id="modalSubmissionContent" style="font-size:0.9rem; line-height:1.75; margin-bottom:1rem;"></div>
+
+        <!-- ரூப்ரிக்ஸ் அடிப்படையிலான மதிப்பெண் படிவம் -->
+        <div class="builder-card" style="background:#fffbeb; border-color:#f59e0b;">
+          <h4 style="color:var(--primary); margin-bottom:0.55rem;">✍️ மதிப்பீட்டாளர் மதிப்பெண் வழங்கல் (வாரம் 1–8: அதிகபட்சம் 2.5 | வாரம் 9: 10)</h4>
+          <div class="builder-grid">
+            <div>
+              <label for="gradeScoreInput"><strong>வழங்கப்படும் மதிப்பெண்:</strong></label>
+              <input type="number" id="gradeScoreInput" min="0" max="10" step="0.25" placeholder="எ.கா: 2.5" />
+            </div>
+            <div>
+              <label for="gradeStatusSelect"><strong>மதிப்பீட்டு நிலை:</strong></label>
+              <select id="gradeStatusSelect" style="width:100%; padding:0.5rem; border:1px solid #d6cbb8; border-radius:6px; margin-top:0.2rem; background:#fff;">
+                <option value="மதிப்பிடப்பட்டது (Evaluated)">✅ மதிப்பிடப்பட்டது (Evaluated)</option>
+                <option value="திருத்தம் தேவை (Needs Revision)">⚠️ திருத்தம் தேவை (Needs Revision)</option>
+                <option value="மதிப்பீட்டிற்குக் காத்திருக்கிறது">⏳ மதிப்பீட்டிற்குக் காத்திருக்கிறது</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:0.6rem;">
+            <label for="gradeRemarksInput"><strong>மதிப்பீட்டாளர் கருத்து / பின்னூட்டம் (Remarks):</strong></label>
+            <textarea id="gradeRemarksInput" rows="2" placeholder="மாணவரின் Prompt வடிவமைப்பு மற்றும் மூல ஆதாரச் சரிபார்ப்பு குறித்த கருத்து..."></textarea>
+          </div>
+          <div style="margin-top:0.75rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+            <button class="tool-btn" onclick="closeSubmissionModal()">இரத்து செய்</button>
+            <button class="pill-btn primary-pill" onclick="saveSubmissionGrade()">💾 மதிப்பெண்ணைச் சேமி</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
 <!-- 5. கீழடி (Footer - ஒருங்கிணைப்பாளர்கள் விவரம்) -->
   <footer class="site-footer" id="coordinator-footer">
     <div class="footer-grid container">
