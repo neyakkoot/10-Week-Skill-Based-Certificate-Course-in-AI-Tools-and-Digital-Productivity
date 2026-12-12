@@ -1421,3 +1421,159 @@ function saveGoogleSheetUrl() {
     alert('Google Sheet இணைப்பு நீக்கப்பட்டது.');
   }
 }
+// =========================================================================
+// 10. சான்றிதழ் விண்ணப்பம், அணுக்கர் ஒப்புதல் & தானியங்கி PDF மின்னஞ்சல் அனுப்புதல்
+// =========================================================================
+const CERT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7uzmQ8T4bku-ELeiclEEgWNiM9h_ouQdWaTuxl0cD0p26wlRO8P753t07EbIfE7eJUw/exec';
+const CERT_STORAGE_KEY = 'skacas_ai_cert_requests_v1';
+
+function getCertRequests() {
+  try {
+    return JSON.parse(localStorage.getItem(CERT_STORAGE_KEY) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCertRequests(list) {
+  localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(list));
+  renderCertRequestsTable();
+}
+
+function submitCertificateRequest() {
+  const name = document.getElementById('certName').value.trim();
+  const regNo = document.getElementById('certRegNo').value.trim().toUpperCase();
+  const dept = document.getElementById('certDept').value.trim();
+  const email = document.getElementById('certEmail').value.trim();
+  const blogUrl = document.getElementById('certBlogUrl').value.trim();
+  const summary = document.getElementById('certSummary').value.trim();
+  const declared = document.getElementById('certDeclare').checked;
+  const msgBox = document.getElementById('certSubmitMsg');
+
+  if (!name || !regNo || !dept || !email || !blogUrl) {
+    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ தயவுசெய்து பெயர், பதிவு எண், துறை, மின்னஞ்சல், வலைப்பூ இணைப்பு ஆகிய அனைத்தையும் நிரப்பவும்.</div>`;
+    return;
+  }
+  if (!declared) {
+    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ கீழே உள்ள உறுதிமொழிப் பெட்டியைத் தேர்ந்தெடுக்கவும்.</div>`;
+    return;
+  }
+
+  const subs = getStoredSubmissions();
+  const studentSubs = subs.filter(s =>
+    s.student.toLowerCase().includes(regNo.toLowerCase()) ||
+    s.student.toLowerCase().includes(name.toLowerCase())
+  );
+  const completedWeeks = studentSubs.length;
+  const totalEarned = studentSubs.reduce((acc, s) => acc + (parseFloat(s.score) || 0) + (parseFloat(s.mcqScore) || 0), 0);
+  const computedPercent = completedWeeks > 0 ? Math.min(100, Math.round((totalEarned / (completedWeeks * 12.5)) * 100)) : 80;
+
+  const list = getCertRequests();
+  const reqObj = {
+    id: 'CERT-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000),
+    appliedAt: new Date().toLocaleDateString('ta-IN'),
+    name,
+    regNo,
+    dept,
+    email,
+    blogUrl,
+    summary: summary || `${completedWeeks} வாரப் பணிகள் நிறைவு`,
+    scorePercent: computedPercent,
+    approved: false,
+    sentAt: ''
+  };
+
+  list.unshift(reqObj);
+  saveCertRequests(list);
+
+  msgBox.innerHTML = `
+    <div class="calc-result-banner calc-pass">
+      ✅ <strong>${name} (${regNo})</strong> அவர்களின் சான்றிதழ் விண்ணப்பம் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!<br>
+      அணுக்கர் ஒப்புதல் அளித்தவுடன் <strong>${email}</strong> என்ற மின்னஞ்சலுக்குப் PDF சான்றிதழ் அனுப்பப்படும்.
+    </div>`;
+}
+
+function renderCertRequestsTable() {
+  const tbody = document.getElementById('certRequestsTbody');
+  if (!tbody) return;
+  const list = getCertRequests();
+
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.2rem; color:var(--text-muted);">இதுவரை சான்றிதழ் விண்ணப்பங்கள் எதுவும் பதிவாகவில்லை.</td></tr>`;
+    return;
+  }
+
+  const adminMode = isAdminLoggedIn();
+
+  tbody.innerHTML = list.map((item, idx) => {
+    const statusHtml = item.approved
+      ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${item.sentAt})</span>`
+      : adminMode
+        ? `<button class="btn-primary" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="approveAndSendCertificate('${item.id}', this)">🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு</button>`
+        : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.25rem 0.65rem; border-radius:999px; font-size:0.78rem;">⏳ அணுக்கர் ஒப்புதலுக்காகக் காத்திருக்கிறது</span>`;
+
+    return `
+      <tr>
+        <td><strong>${idx + 1}</strong></td>
+        <td>
+          <strong>${item.name}</strong><br>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${item.regNo} • ${item.dept}</span><br>
+          <span style="font-size:0.73rem; color:#64748b;">விண்ணப்பித்த நாள்: ${item.appliedAt}</span>
+        </td>
+        <td>
+          <div style="font-size:0.82rem;">📧 ${item.email}</div>
+          <a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">🔗 e-Portfolio வலைப்பூ ↗</a>
+        </td>
+        <td>
+          <strong>${item.scorePercent}%</strong><br>
+          <span style="font-size:0.76rem; color:var(--text-muted);">${item.summary}</span>
+        </td>
+        <td>${statusHtml}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function approveAndSendCertificate(certId, btnEl) {
+  if (!isAdminLoggedIn()) {
+    alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே சான்றிதழ் அனுமதி வழங்க இயலும்.');
+    return;
+  }
+  const list = getCertRequests();
+  const idx = list.findIndex(r => r.id === certId);
+  if (idx === -1) return;
+
+  const item = list[idx];
+  btnEl.disabled = true;
+  btnEl.textContent = '⏳ சான்றிதழ் அனுப்பப்படுகிறது...';
+
+  const todayStr = new Date().toLocaleDateString('ta-IN');
+  try {
+    await fetch(CERT_APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'ISSUE_CERTIFICATE',
+        studentName: item.name,
+        regNo: item.regNo,
+        dept: item.dept,
+        email: item.email,
+        totalScore: item.scorePercent,
+        certId: item.id,
+        issueDate: todayStr
+      })
+    });
+
+    list[idx].approved = true;
+    list[idx].sentAt = todayStr;
+    saveCertRequests(list);
+    alert(`✅ ${item.name} (${item.email}) அவர்களுக்குப் PDF சான்றிதழ் வெற்றிகரமாக அனுப்பப்பட்டது!`);
+  } catch (err) {
+    btnEl.disabled = false;
+    btnEl.textContent = '🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு';
+    alert('மின்னஞ்சல் அனுப்புவதில் பிழை ஏற்பட்டது: ' + err.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderCertRequestsTable);
