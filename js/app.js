@@ -311,6 +311,9 @@ function switchViewTab(tabName) {
   if (tabName === 'evaluation') {
     calculateCourseResult();
   }
+  if (tabName === 'submissions') {
+    renderSubmissionsTable();
+  }
 }
 
 // 2. Hero அட்டை வழியே குறிப்பிட்ட வாரத்திற்குச் செல்லுதல்
