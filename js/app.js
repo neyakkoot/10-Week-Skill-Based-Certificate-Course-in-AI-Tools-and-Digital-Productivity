@@ -856,10 +856,12 @@ initPortfolioWeekDropdown();
 calculateCourseResult();
 
 // =========================================================================
-// 9. மாணவர் ஒப்படைப்புச் சமர்ப்பிப்பு & மதிப்பெண் வழங்கும் தனிப்பக்க நுட்பம்
+// 9. மாணவர் ஒப்படைப்புச் சமர்ப்பிப்பு (பொது) & மதிப்பெண் வழங்கல் (அணுக்கர் மட்டும்)
 // =========================================================================
 const SUBMISSIONS_STORAGE_KEY = 'skacas_ai_course_submissions_v1';
 const GSHEET_URL_STORAGE_KEY = 'skacas_ai_gsheet_webapp_url';
+const ADMIN_PASSCODE = 'SKACAS2026'; // அணுக்கர் கடவுச்சொல் (தேவைக்கேற்ப மாற்றிக் கொள்ளலாம்)
+const ADMIN_SESSION_KEY = 'skacas_ai_admin_logged_in';
 let activeGradingSubmissionId = null;
 
 function getStoredSubmissions() {
@@ -877,7 +879,56 @@ function saveStoredSubmissions(list) {
   } catch (e) {}
 }
 
-// 1. மாணவர் ஒப்படைப்பைச் சமர்ப்பித்தல்
+// --- அணுக்கர் (Admin) அங்கீகாரச் செயலிகள் ---
+function isAdminLoggedIn() {
+  return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+}
+
+function updateAdminButtonUI() {
+  const btn = document.getElementById('adminAuthBtn');
+  if (!btn) return;
+  if (isAdminLoggedIn()) {
+    btn.textContent = '🔓 அணுக்கர் வெளியேறு (Admin Active)';
+    btn.style.background = '#166534';
+    btn.style.borderColor = '#166534';
+  } else {
+    btn.textContent = '🔐 அணுக்கர் உள்நுழைவு (Admin)';
+    btn.style.background = '#7c2d12';
+    btn.style.borderColor = '#7c2d12';
+  }
+}
+
+function toggleAdminAuth() {
+  if (isAdminLoggedIn()) {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    updateAdminButtonUI();
+    renderSubmissionsTable();
+    alert('அணுக்கர் (Admin) அமர்விலிருந்து வெளியேறிவிட்டீர்கள்.');
+  } else {
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('adminLoginError').textContent = '';
+    document.getElementById('adminLoginModal').classList.add('open');
+    setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+  }
+}
+
+function closeAdminModal() {
+  document.getElementById('adminLoginModal').classList.remove('open');
+}
+
+function verifyAdminLogin() {
+  const entered = document.getElementById('adminPassInput').value.trim();
+  if (entered === ADMIN_PASSCODE) {
+    sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+    closeAdminModal();
+    updateAdminButtonUI();
+    renderSubmissionsTable();
+  } else {
+    document.getElementById('adminLoginError').textContent = '❌ தவறான கடவுச்சொல்! அணுக்கர் கடவுச்சொல்லைச் சரியாக உள்ளிடவும்.';
+  }
+}
+
+// --- 1. மாணவர் ஒப்படைப்பைச் சமர்ப்பித்தல் (பொதுத் தளம் - கடவுச்சொல் தேவையில்லை) ---
 async function submitStudentAssignment() {
   const sel = document.getElementById('portfolioWeekSelector');
   const idx = sel ? parseInt(sel.value, 10) : 0;
@@ -925,7 +976,6 @@ async function submitStudentAssignment() {
   list.unshift(newEntry);
   saveStoredSubmissions(list);
 
-  // Google Sheet Web App இணைக்கப்பட்டிருந்தால் அங்கேயும் அனுப்புதல்
   const gsheetUrl = localStorage.getItem(GSHEET_URL_STORAGE_KEY);
   if (gsheetUrl) {
     try {
@@ -940,18 +990,19 @@ async function submitStudentAssignment() {
 
   const statusEl = document.getElementById('bloggerAutoStatus');
   if (statusEl) {
-    statusEl.innerHTML = `✅ <strong>${studentRaw}</strong> அவர்களின் <strong>வாரம் ${w.week}</strong> ஒப்படைப்பு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது! <button class="tool-btn" style="margin-left:0.5rem; background:#dcfce7; border-color:#166534;" onclick="switchViewTab('submissions')">📋 ஒப்படைப்புப் பட்டியலைப் பார் →</button>`;
+    statusEl.innerHTML = `✅ <strong>${studentRaw}</strong> அவர்களின் <strong>வாரம் ${w.week}</strong> ஒப்படைப்பு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!`;
   }
 
-  // நேரடியாக ஒப்படைப்பு & மதிப்பெண் பக்கத்தைத் திறந்து காட்டுதல்
   switchViewTab('submissions');
 }
 
-// 2. ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணையை வரைதல்
+// --- 2. ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணையை வரைதல் ---
 function renderSubmissionsTable() {
+  updateAdminButtonUI();
   const tbody = document.getElementById('submissionsTableBody');
   if (!tbody) return;
 
+  const adminMode = isAdminLoggedIn();
   const weekFilter = document.getElementById('filterSubWeek')?.value || 'all';
   const query = (document.getElementById('searchSubStudent')?.value || '').trim().toLowerCase();
   const allList = getStoredSubmissions();
@@ -968,7 +1019,7 @@ function renderSubmissionsTable() {
   const gradedCount = allList.filter(i => i.score !== '' && i.score !== null).length;
   const statsEl = document.getElementById('submissionSummaryStats');
   if (statsEl) {
-    statsEl.textContent = `மொத்த ஒப்படைப்புகள்: ${allList.length} | மதிப்பிடப்பட்டவை: ${gradedCount}`;
+    statsEl.textContent = `மொத்த ஒப்படைப்புகள்: ${allList.length} | மதிப்பிடப்பட்டவை: ${gradedCount} ${adminMode ? '• (அணுக்கர் நிலை)' : '• (மாணவர் பார்வை நிலை)'}`;
   }
 
   if (filtered.length === 0) {
@@ -985,6 +1036,19 @@ function renderSubmissionsTable() {
     const scoreBadge = isGraded
       ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.2rem 0.55rem; border-radius:999px; font-weight:700;">${item.score} / ${item.maxScore}</span>`
       : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.76rem;">மதிப்பிடப்படவில்லை</span>`;
+
+    const gradingControlsHtml = adminMode
+      ? `<div style="display:flex; gap:0.3rem; align-items:center; margin-top:0.35rem;">
+           <input type="number" min="0" max="${item.maxScore}" step="0.25" value="${item.score}" placeholder="0 - ${item.maxScore}"
+             onchange="quickUpdateScore('${item.id}', this.value)"
+             style="width:74px; padding:0.3rem 0.45rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
+           <button class="pill-btn primary-pill" style="padding:0.28rem 0.65rem; font-size:0.76rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு & மதிப்பெண்</button>
+         </div>`
+      : `<div style="font-size:0.74rem; color:#6b7280; margin-top:0.3rem;">🔒 அணுக்கர் மட்டுமே மதிப்பிட இயலும்</div>`;
+
+    const actionColHtml = adminMode
+      ? `<button class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;" onclick="deleteSubmission('${item.id}')">🗑️ நீக்கு</button>`
+      : `<span style="font-size:0.74rem; color:#6b7280;">🔒 பாதுகாக்கப்பட்டது</span>`;
 
     return `
       <tr>
@@ -1004,25 +1068,24 @@ function renderSubmissionsTable() {
           ${blogLinkHtml}
         </td>
         <td>
-          <div style="margin-bottom:0.4rem;">${scoreBadge}</div>
-          <div style="display:flex; gap:0.3rem; align-items:center;">
-            <input type="number" min="0" max="${item.maxScore}" step="0.25" value="${item.score}" placeholder="0 - ${item.maxScore}"
-              onchange="quickUpdateScore('${item.id}', this.value)"
-              style="width:78px; padding:0.3rem 0.45rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
-            <button class="pill-btn primary-pill" style="padding:0.28rem 0.65rem; font-size:0.76rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு & மதிப்பெண்</button>
-          </div>
+          <div>${scoreBadge}</div>
+          ${gradingControlsHtml}
         </td>
         <td>
           <div style="font-size:0.76rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${item.status}</div>
-          <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b;" onclick="deleteSubmission('${item.id}')">🗑️ நீக்கு</button>
+          ${actionColHtml}
         </td>
       </tr>
     `;
   }).join('');
 }
 
-// 3. அட்டவணையிலிருந்தே விரைவாக மதிப்பெண் இடுதல்
+// --- 3. அட்டவணையிலிருந்தே விரைவாக மதிப்பெண் இடுதல் (அணுக்கர் மட்டும்) ---
 function quickUpdateScore(id, val) {
+  if (!isAdminLoggedIn()) {
+    alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மதிப்பெண் வழங்க இயலும்.');
+    return;
+  }
   const list = getStoredSubmissions();
   const idx = list.findIndex(i => i.id === id);
   if (idx === -1) return;
@@ -1034,8 +1097,12 @@ function quickUpdateScore(id, val) {
   renderSubmissionsTable();
 }
 
-// 4. தனிச் சாளரத்தில் (Modal) மாணவரின் முழு ஒப்படைப்பைத் திறந்து மதிப்பெண் வழங்குதல்
+// --- 4. தனிச் சாளரத்தில் மாணவரின் முழு ஒப்படைப்பைத் திறந்து மதிப்பெண் வழங்குதல் (அணுக்கர் மட்டும்) ---
 function openSubmissionDetail(id) {
+  if (!isAdminLoggedIn()) {
+    alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மதிப்பீடு செய்ய இயலும்.');
+    return;
+  }
   const list = getStoredSubmissions();
   const item = list.find(i => i.id === id);
   if (!item) return;
@@ -1071,6 +1138,10 @@ function closeSubmissionModal() {
 }
 
 function saveSubmissionGrade() {
+  if (!isAdminLoggedIn()) {
+    alert('அணுக்கர் (Admin) அனுமதி இல்லை.');
+    return;
+  }
   if (!activeGradingSubmissionId) return;
   const list = getStoredSubmissions();
   const idx = list.findIndex(i => i.id === activeGradingSubmissionId);
@@ -1087,13 +1158,17 @@ function saveSubmissionGrade() {
 }
 
 function deleteSubmission(id) {
-  if (!confirm('இந்த ஒப்படைப்புப் பதிவை நீக்க வேண்டுமா?')) return;
+  if (!isAdminLoggedIn()) {
+    alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே ஒப்படைப்பை நீக்க இயலும்.');
+    return;
+  }
+  if (!confirm('இந்த ஒப்படைப்புப் பதிவை நிரந்தரமாக நீக்க வேண்டுமா?')) return;
   const list = getStoredSubmissions().filter(i => i.id !== id);
   saveStoredSubmissions(list);
   renderSubmissionsTable();
 }
 
-// 5. மதிப்பெண் பட்டியலை Excel / CSV கோப்பாகப் பதிவிறக்குதல்
+// --- 5. மதிப்பெண் பட்டியலை Excel / CSV கோப்பாகப் பதிவிறக்குதல் ---
 function exportSubmissionsCSV() {
   const list = getStoredSubmissions();
   if (list.length === 0) {
