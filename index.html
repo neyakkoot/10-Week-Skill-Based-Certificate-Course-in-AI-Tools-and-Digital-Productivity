@@ -619,70 +619,79 @@
       </div>
     </div>
 
-  <!-- தாவல் 5: நிறைவுச் சான்றிதழ் விண்ணப்பம் & அணுக்கர் ஒப்புதல் பட்டியல் -->
+<!-- தாவல் 5: நிறைவுச் சான்றிதழ் விண்ணப்பம் & அணுக்கர் ஒப்புதல் பட்டியல் -->
     <section class="view-section" id="view-certificate">
       <div class="container editorial-article-layout">
         <div class="article-main-card">
-          <span class="section-tag">10 வார நிறைவு & சான்றிதழ்</span>
-          <h2 class="article-title">🎓 நிறைவுச் சான்றிதழ் விண்ணப்பப் படிவம் (மாணவர் பதிவு)</h2>
+          <span class="section-tag">10 வார நிறைவு & சான்றிதழ் / Completion & Certificate</span>
+          <h2 class="article-title">🎓 நிறைவுச் சான்றிதழ் விண்ணப்பப் படிவம் / Certificate Application Form</h2>
           <p class="article-lead">
-            10 வாரப் பாடத்திட்டம், வாராந்திர MCQ தேர்வுகள், e-Portfolio ஒப்படைப்புகளை நிறைவு செய்த மாணவர்கள் கீழ்க்காணும் படிவத்தைப் பூர்த்தி செய்யவும். அணுக்கர் சரிபார்த்து ஒப்புதல் அளித்தவுடன் சான்றிதழ் உங்கள் மின்னஞ்சலுக்கே அனுப்பப்படும்.
+            10 வாரப் பாடத்திட்டம், வாராந்திர MCQ தேர்வுகள், e-Portfolio ஒப்படைப்புகளை நிறைவு செய்த மாணவர்கள் கீழ்க்காணும் படிவத்தைப் பூர்த்தி செய்யவும். அணுக்கர் சரிபார்த்து ஒப்புதல் அளித்தவுடன் சான்றிதழ் உங்கள் மின்னஞ்சலுக்கே அனுப்பப்படும்.<br>
+            <span style="font-size:0.88rem; color:var(--text-muted);"><em>(Students who have completed all 10 weeks, weekly MCQs, and e-Portfolio assignments may fill out this form. Upon Admin verification and approval, the certificate will be sent to your email.)</em></span>
           </p>
 
           <div class="builder-card">
             <div class="builder-grid">
               <div>
-                <label><strong>மாணவர் முழுப் பெயர் (சான்றிதழில் அச்சிட):</strong></label>
-                <input type="text" id="certName" placeholder="எ.கா: க. தமிழரசன்" />
+                <label><strong>மாணவர் முழுப் பெயர் (தமிழில்) / Student Name (in Tamil) *:</strong></label>
+                <input type="text" id="certNameTa" placeholder="எ.கா: க. தமிழரசன்" />
               </div>
               <div>
-                <label><strong>பதிவு எண் (Register Number):</strong></label>
-                <input type="text" id="certRegNo" placeholder="எ.கா: 26BCOM045" />
+                <label><strong>Student Full Name (in English) *:</strong></label>
+                <input type="text" id="certNameEn" placeholder="e.g., K. Thamizharasan" />
               </div>
               <div>
-                <label><strong>வகுப்பு & துறை:</strong></label>
-                <input type="text" id="certDept" placeholder="எ.கா: I B.Com (CA)" />
+                <label><strong>பதிவு எண் / Register Number *:</strong></label>
+                <input type="text" id="certRegNo" placeholder="எ.கா / e.g.: 26BCOM045" />
               </div>
               <div>
-                <label><strong>மின்னஞ்சல் முகவரி (சான்றிதழ் அனுப்ப):</strong></label>
+                <label><strong>வகுப்பு, துறை (தமிழில்) / Class & Dept (in Tamil) *:</strong></label>
+                <input type="text" id="certDeptTa" placeholder="எ.கா: I பி.காம் (சி.ஏ)" />
+              </div>
+              <div>
+                <label><strong>Class & Department (in English) *:</strong></label>
+                <input type="text" id="certDeptEn" placeholder="e.g., I B.Com (CA)" />
+              </div>
+              <div>
+                <label><strong>மின்னஞ்சல் முகவரி / Email Address *:</strong></label>
                 <input type="email" id="certEmail" placeholder="student@skacas.ac.in / gmail.com" />
               </div>
               <div>
-                <label><strong>e-Portfolio வலைப்பூ இணைப்பு (10 பதிவுகள்):</strong></label>
+                <label><strong>e-Portfolio வலைப்பூ இணைப்பு / Blog URL (10 Posts) *:</strong></label>
                 <input type="url" id="certBlogUrl" placeholder="https://yourblog.blogspot.com" />
               </div>
               <div>
-                <label><strong>நிறைவு செய்த வாரங்கள் & சுயமதிப்பீட்டு விவரம்:</strong></label>
-                <input type="text" id="certSummary" placeholder="10 வார MCQ & 10 e-Portfolio பதிவுகள் நிறைவு" />
+                <label><strong>நிறைவு விவரம் / Completion Summary:</strong></label>
+                <input type="text" id="certSummary" placeholder="10 வார MCQ & 10 e-Portfolio பதிவுகள் நிறைவு / Completed" />
               </div>
             </div>
 
             <div style="margin-top:0.85rem;">
-              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
-                <input type="checkbox" id="certDeclare" style="width:auto; margin:0;" />
-                <span>நான் 10 வாரச் சான்றிதழ் பாடநெறியின் அனைத்து நிலைகளையும் நேர்மையாக நிறைவு செய்துள்ளேன் என உறுதி அளிக்கிறேன்.</span>
+              <label style="display:flex; align-items:flex-start; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
+                <input type="checkbox" id="certDeclare" style="width:auto; margin-top:0.2rem;" />
+                <span>நான் 10 வாரச் சான்றிதழ் பாடநெறியின் அனைத்து நிலைகளையும் நேர்மையாக நிறைவு செய்துள்ளேன் என உறுதி அளிக்கிறேன். / <em>I hereby declare that I have honestly completed all stages of the 10-Week Certificate Course.</em></span>
               </label>
             </div>
 
             <div style="margin-top:1rem;">
-              <button class="btn-primary" onclick="submitCertificateRequest()">📩 சான்றிதழுக்கு விண்ணப்பித்துப் பதிவு செய்</button>
+              <button class="btn-primary" onclick="submitCertificateRequest()">📩 சான்றிதழுக்கு விண்ணப்பித்துப் பதிவு செய் / Submit Request</button>
             </div>
             <div id="certSubmitMsg" style="margin-top:0.75rem;"></div>
           </div>
 
           <div style="margin-top:1.75rem;">
             <h3 style="color:var(--primary); font-size:1.08rem; margin-bottom:0.5rem;">
-              📋 சான்றிதழ் விண்ணப்ப நிலை & அணுக்கர் ஒப்புதல் பட்டியல்
+              📋 சான்றிதழ் விண்ணப்ப நிலை & அணுக்கர் ஒப்புதல் பட்டியல் / Application Status
             </h3>
             <div class="table-wrapper">
               <table class="rubric-table">
                 <thead>
                   <tr>
-                    <th>வ.எண்</th>
-                    <th>மாணவர் & பதிவு எண்</th>
+                    <th>வ.எண் / S.No</th>
+                    <th>மாணவர் & பதிவு எண் / Student & Reg. No</th>
                     <th>மின்னஞ்சல் & e-Portfolio</th>
-                    <th>மதிப்பெண் சுருக்கம்</th>
-                    <th>அணுக்கர் ஒப்புதல் & மின்னஞ்சல்</th>
+                    <th>மதிப்பெண் சுருக்கம் / Score</th>
+                    <th>அணுக்கர் ஒப்புதல் & மின்னஞ்சல் / Approval</th>
                   </tr>
                 </thead>
                 <tbody id="certRequestsTbody"></tbody>
@@ -692,16 +701,16 @@
         </div>
 
         <aside class="article-sidebar-card">
-          <div class="summary-header">📌 சான்றிதழ் தகுதி விதிகள்</div>
+          <div class="summary-header">📌 சான்றிதழ் தகுதி விதிகள் / Eligibility Rules</div>
           <ul class="sidebar-notes">
-            <li>குறைந்தபட்சம் <strong>80% வருகை</strong>, 10 வாரப் பயிற்சிகள் நிறைவு செய்திருக்க வேண்டும்.</li>
+            <li>குறைந்தபட்சம் <strong>80% வருகை</strong>, 10 வாரப் பயிற்சிகள் நிறைவு செய்திருக்க வேண்டும் (Minimum 80% attendance & completion of 10-week tasks).</li>
             <li>அகமதிப்பீட்டில் (40) குறைந்தபட்சம் <strong>16 மதிப்பெண்களும்</strong>, புறமதிப்பீட்டில் (60) குறைந்தபட்சம் <strong>24 மதிப்பெண்களும்</strong>, மொத்தம் <strong>50/100</strong> பெற்றிருக்க வேண்டும்.</li>
             <li>அணுக்கர் அனுமதி அளித்தவுடன் தனித்துவமான சான்றிதழ் எண்ணுடன் (Certificate ID) PDF சான்றிதழ் மின்னஞ்சலுக்குச் செல்லும்.</li>
           </ul>
         </aside>
       </div>
     </section>
-
+  
   <!-- 5. கீழடி (Footer - ஒருங்கிணைப்பாளர்கள் விவரம்) -->
   <footer class="site-footer" id="coordinator-footer">
     <div class="footer-grid container">
