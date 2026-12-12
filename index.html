@@ -627,6 +627,24 @@
       </div>
     </div>
   </footer>
+
+<!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal" style="max-width:440px;">
+      <h3>🔐 அணுக்கர் (Admin) உள்நுழைவு</h3>
+      <div class="guide-box">
+        மதிப்பெண் வழங்கவும், ஒப்படைப்புகளைத் திருத்தவும்/நீக்கவும் அணுக்கர் கடவுச்சொல்லை உள்ளிடவும்.
+      </div>
+      <label for="adminPassInput" style="display:block; font-size:0.86rem; font-weight:700; margin-bottom:0.3rem;">அணுக்கர் கடவுச்சொல் (Admin Password):</label>
+      <input type="password" id="adminPassInput" placeholder="கடவுச்சொல்லை உள்ளிடுக..." onkeypress="if(event.key==='Enter') verifyAdminLogin()" style="width:100%; padding:0.55rem; border:1.5px solid #d6cbb8; border-radius:6px;" />
+      <div id="adminLoginError" style="color:#b91c1c; font-size:0.82rem; font-weight:600; margin-top:0.4rem;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+        <button class="tool-btn" onclick="closeAdminModal()">இரத்து செய்</button>
+        <button class="btn-primary" onclick="verifyAdminLogin()">உள்நுழை</button>
+      </div>
+    </div>
+  </div>
+  
   <!-- Course Overview Modal -->
   <div class="modal-backdrop" id="overviewModal">
     <div class="modal">
