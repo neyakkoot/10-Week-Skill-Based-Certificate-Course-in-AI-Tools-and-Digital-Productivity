@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் — 10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. மேல் சிறு அறிவிப்புப் பட்டை -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <span>🎓 கணித்தமிழ்ப் பேரவை • ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்) — 10 வாரச் சான்றிதழ் பாடநெறி</span>
+      <div class="utility-links">
+        <a href="#course-workspace" onclick="switchViewTab('lessons')">10 வாரப் பாடக்குறிப்புகள்</a>
+        <a href="#course-workspace" onclick="switchViewTab('portfolio')">e-Portfolio & Prompt கட்டமைப்பான்</a>
+        <a href="#course-workspace" onclick="switchViewTab('evaluation')">மதிப்பீட்டு முறை & ரூப்ரிக்ஸ்</a>
+        <a href="#coordinator-footer">ஒருங்கிணைப்பாளர்கள்</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. முதன்மைத் தலைப்புப் பட்டை -->
+  <header class="editorial-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <button class="pill-btn outline-btn active-toggle" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ 10 வாரப் பட்டியல்</button>
+        <a href="#" class="brand-logo" onclick="switchViewTab('lessons'); return false;">
+          <div class="brand-emblem">🤖</div>
+          <div>
+            <span class="brand-title">செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன்</span>
+            <span class="brand-sub">10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-pill active" id="tab-lessons" onclick="switchViewTab('lessons')">📖 பாடத்திட்டம் & வாரக் குறிப்புகள்</button>
+        <button class="nav-pill" id="tab-portfolio" onclick="switchViewTab('portfolio')">🗂️ e-Portfolio & Prompt</button>
+        <button class="nav-pill" id="tab-evaluation" onclick="switchViewTab('evaluation')">📊 மதிப்பீட்டு ரூப்ரிக்ஸ்</button>
+        <button class="pill-btn primary-pill" onclick="openOverviewModal()">ℹ️ பாடநெறி விவரம்</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. முகப்பு அறிமுகப் பகுதி (Hero Banner) -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>10 வாரங்கள் • 10 மணி நேரம் • நேரடிக் கணினி ஆய்வக வழிப் பயிற்சி (20 நிமிட கருத்தியல் + 40 நிமிட Lab)</span>
+        </div>
+        <h1 class="hero-heading">“செய்யறிவுக் கருவிகளுடன் கற்றல், ஆய்வு, அலுவலகத் திறன் மற்றும் வேலைவாய்ப்பு மேம்பாடு”</h1>
+        <p class="hero-desc">
+          தமிழ்வழிப் பின்னணி கொண்ட கல்லூரி மாணவர்களும் ஆங்கிலவழிப் பாடங்களைத் தன்னம்பிக்கையுடன் கற்கவும், <strong>R-C-T-F கட்டளை வடிவமைப்பு</strong>, <strong>NotebookLM ஆய்வு</strong>, <strong>Docs / Sheets / Slides</strong>, <strong>ATS Resume</strong>, <strong>e-Portfolio ஆவணப்படுத்தல்</strong> ஆகியவற்றில் நடைமுறைத் திறன் பெறவும் வடிவமைக்கப்பட்ட திறன் அடிப்படையிலான சான்றிதழ் பாடநெறி.
+        </p>
+        <div class="hero-actions">
+          <button class="pill-btn primary-pill" onclick="switchViewTab('lessons'); document.getElementById('course-workspace').scrollIntoView({behavior:'smooth'});">
+            வாராந்திரப் பாடக்குறிப்புகளைப் படிக்க →
+          </button>
+          <button class="pill-btn outline-btn" onclick="switchViewTab('portfolio')">
+            R-C-T-F Prompt உருவாக்கி →
+          </button>
+          <button class="pill-btn outline-btn" onclick="switchViewTab('evaluation')">
+            100 மதிப்பெண் ரூப்ரிக்ஸ் & கணிப்பான் →
+          </button>
+        </div>
+
+        <!-- 5 திறன் துறை அட்டைகள் -->
+        <div class="genre-cards-row">
+          <div class="mini-genre-card active" onclick="jumpToWeek(0, this)">
+            <div class="mg-icon">🧠</div>
+            <div>
+              <strong>வாரம் 1 – 2</strong>
+              <span>AI அடிப்படை & Prompt</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="jumpToWeek(2, this)">
+            <div class="mg-icon">📘</div>
+            <div>
+              <strong>வாரம் 3 – 4</strong>
+              <span>ஆங்கிலம் & தேர்வுத் தயாரிப்பு</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="jumpToWeek(4, this)">
+            <div class="mg-icon">🔬</div>
+            <div>
+              <strong>வாரம் 5 – 6</strong>
+              <span>NotebookLM & Office</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="jumpToWeek(6, this)">
+            <div class="mg-icon">💼</div>
+            <div>
+              <strong>வாரம் 7 – 8</strong>
+              <span>வணிகம், நிரல் & Resume</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="jumpToWeek(8, this)">
+            <div class="mg-icon">🏆</div>
+            <div>
+              <strong>வாரம் 9 – 10</strong>
+              <span>கருத்தரங்கம் & Viva தேர்வு</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-summary-box">
+        <div class="summary-frame">
+          <div class="summary-header">📋 பாடநெறிச் சுருக்கம்</div>
+          <ul class="summary-list">
+            <li><strong>கால அளவு:</strong> 10 வாரங்கள் (10 மணி நேரம்)</li>
+            <li><strong>பயிற்சி முறை:</strong> 20 நிமிட கருத்தியல் + 40 நிமிட ஆய்வகம்</li>
+            <li><strong>அக மதிப்பீடு:</strong> 40 மதிப்பெண்கள் (குறைந்தபட்சம் 16)</li>
+            <li><strong>புற மதிப்பீடு:</strong> 60 மதிப்பெண்கள் (குறைந்தபட்சம் 24)</li>
+            <li><strong>தேர்ச்சித் தகுதி:</strong> மொத்தம் 50/100 + e-Portfolio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. முதன்மைச் செயல்பாட்டுப் பகுதி (3 தாவல்கள்) -->
+  <div id="course-workspace">
+
+    <!-- தாவல் 1: 10 வாரப் பாடக்குறிப்புகள் & ஆய்வகப் பயிற்சி -->
+    <div id="view-lessons" class="view-section active">
+      <div class="app-container sidebar-open" id="appContainer">
+        <!-- இடதுபுறம்: 10 வாரப் பட்டியல் -->
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <span>📅 10 வாரப் பாடத்திட்டம்</span>
+            <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
+          </div>
+          <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு, Prompt அல்லது கருவி தேடுக..." oninput="filterWeeks()" />
+          <div class="search-status">
+            <span id="weekCountStatus">மொத்தம் 10 வாரங்கள்</span>
+            <span id="partBadgeStatus">பகுதி 1 & 2</span>
+          </div>
+          <ul id="weekList" class="story-list"></ul>
+        </aside>
+
+        <!-- நடுப்பகுதி: விரிவான பாடக்குறிப்பு & ஆய்வகப் படிகள் வாசிப்பான் -->
+        <main class="reader-panel">
+          <div class="reader-card">
+            <div class="story-meta">
+              <span class="badge" id="weekBadge">பகுதி 1 • வாரம் 1</span>
+              <span class="time-pill" id="weekTiming">⏱️ 20 நிமிட கருத்தியல் + 40 நிமிட கணினி ஆய்வகம்</span>
+            </div>
+            <h2 class="story-title" id="weekTitle">வாரம் 1: செய்யறிவு அறிமுகம் (AI, GenAI, LLM & Chatbots)</h2>
+
+            <div class="toolbar">
+              <button class="tool-btn" onclick="toggleSidebar()" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📅 வாரப் பட்டியல்</button>
+              <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 பாடக்குறிப்பை ஒலியாகக் கேள்</button>
+              <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
+              <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
+              <button class="tool-btn" onclick="copyWeekNotes()">📋 குறிப்பை நகலெடு</button>
+            </div>
+
+            <div class="story-content" id="weekContent"></div>
+
+            <div class="page-nav">
+              <button class="tool-btn" onclick="changeWeek(-1)" id="prevWeekBtn">← முந்தைய வாரம்</button>
+              <span id="weekIndicator" style="font-size:0.86rem; font-weight:600;">வாரம் 1 / 10</span>
+              <button class="tool-btn" onclick="changeWeek(1)" id="nextWeekBtn">அடுத்த வாரம் →</button>
+            </div>
+          </div>
+        </main>
+
+        <!-- வலதுபுறம்: ஆய்வக மாதிரிக் கட்டளைகள் (Prompts), வினாடி வினா & e-Portfolio சரிபார்ப்பு -->
+        <section class="ai-panel" id="aiPanel">
+          <div class="ai-header-card">
+            <div class="ai-header-left">
+              <div class="ai-header-text">
+                <h3>ஆய்வகக் கட்டளைகள் & சுயமதிப்பீடு</h3>
+                <small>🛡️ அந்தந்த வாரத்திற்கான மாதிரி Prompt-கள் & MCQ பயிற்சி</small>
+              </div>
+            </div>
+            <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
+          </div>
+
+          <div class="panel-tabs">
+            <button class="p-tab active" id="ptab-prompts" onclick="switchRightSubTab('prompts')">💡 ஆய்வக Prompts</button>
+            <button class="p-tab" id="ptab-quiz" onclick="switchRightSubTab('quiz')">📝 வாராந்திர MCQ</button>
+            <button class="p-tab" id="ptab-checklist" onclick="switchRightSubTab('checklist')">✅ e-Portfolio பணி</button>
+          </div>
+
+          <div class="right-panel-body" id="rightPanelBody"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- தாவல் 2: e-Portfolio வழிகாட்டி & R-C-T-F Prompt கட்டமைப்பான் -->
+    <section id="view-portfolio" class="view-section">
+      <div class="container editorial-article-layout">
+        <div class="article-main-card">
+          <div class="section-tag">பிரிவு 4 • மாணவர் செயல்பாட்டு ஆதாரத் தொகுப்பு</div>
+          <h2 class="article-title">R-C-T-F Prompt கட்டமைப்பான் & வாராந்திர e-Portfolio உருவாக்கி</h2>
+          <p class="article-lead">
+            ஒவ்வொரு வார ஆய்வகப் பயிற்சியின் இறுதியிலும் மாணவர்கள் தாங்கள் பயன்படுத்திய <strong>Role – Context – Task – Format (R-C-T-F)</strong> கட்டளை, AI வெளியீடு, சரிபார்த்த மூல ஆதாரம் மற்றும் சுயபரிசீலனைக் குறிப்புகளை ஒழுங்கமைத்துத் தங்கள் <strong>e-Portfolio</strong> கோப்புறையில் (Google Sites / Blogger / LMS) பதிவேற்ற இக்கருவியைப் பயன்படுத்தலாம்.
+          </p>
+
+          <!-- நேரடி R-C-T-F கட்டளை உருவாக்கி -->
+          <div class="builder-card">
+            <h3>🛠️ 1. R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்</h3>
+            <div class="builder-grid">
+              <div>
+                <label for="rctfRole"><strong>R - Role (பாத்திரம்):</strong> AI யாராகச் செயல்பட வேண்டும்?</label>
+                <input type="text" id="rctfRole" value="Act as a friendly college professor" />
+              </div>
+              <div>
+                <label for="rctfContext"><strong>C - Context (பின்னணி):</strong> யாருக்காக, எந்தச் சூழலுக்காக?</label>
+                <input type="text" id="rctfContext" value="I am a Tamil-medium background college student learning in English medium" />
+              </div>
+              <div>
+                <label for="rctfTask"><strong>T - Task (பணி):</strong> என்ன செய்ய வேண்டும்?</label>
+                <input type="text" id="rctfTask" placeholder="எ.கா: Explain Photosynthesis in simple English with Tamil meanings" />
+              </div>
+              <div>
+                <label for="rctfFormat"><strong>F - Format (வடிவம்):</strong> விடை எந்த வடிவில் வேண்டும்?</label>
+                <input type="text" id="rctfFormat" value="Present in 5 clear bullet points with one daily-life example" />
+              </div>
+            </div>
+            <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="pill-btn primary-pill" onclick="generateRctfPrompt()">⚡ முழுமையான Prompt உருவாக்கு</button>
+              <button class="pill-btn outline-btn" onclick="copyElementText('generatedPromptOutput', this)">📋 Prompt-ஐ நகலெடு</button>
+            </div>
+            <pre id="generatedPromptOutput" class="code-output-box">Act as a friendly college professor. I am a Tamil-medium background college student learning in English medium. Explain the given topic clearly in simple English with Tamil meanings for difficult words. Present in 5 clear bullet points with one daily-life example.</pre>
+          </div>
+
+          <!-- e-Portfolio பதிவு வார்ப்புரு உருவாக்கி -->
+          <div class="builder-card" style="margin-top:1.4rem;">
+            <h3>🗂️ 2. வாராந்திர e-Portfolio பதிவு வார்ப்புரு (Template)</h3>
+            <div class="builder-grid">
+              <div>
+                <label for="epStudent">மாணவர் பெயர் & பதிவு எண்</label>
+                <input type="text" id="epStudent" placeholder="எ.கா: க. தமிழரசன் (26BCOM045)" />
+              </div>
+              <div>
+                <label for="epWeek">வார எண் & செயல்பாட்டின் தலைப்பு</label>
+                <input type="text" id="epWeek" placeholder="எ.கா: வாரம் 2 – இருமொழிப் பாலம் கட்டளைப் பயிற்சி" />
+              </div>
+              <div>
+                <label for="epTool">பயன்படுத்திய AI கருவி</label>
+                <input type="text" id="epTool" value="Google Gemini / ChatGPT" />
+              </div>
+              <div>
+                <label for="epSource">சரிபார்க்கப் பயன்படுத்திய நம்பகமான ஆதாரம்</label>
+                <input type="text" id="epSource" placeholder="பாடநூல் பக்கம் எண் / கல்வி இணையதள இணைப்பு" />
+              </div>
+            </div>
+            <div style="margin-top:0.65rem;">
+              <label for="epReflection">கற்றுக்கொண்டது & செய்த திருத்தங்கள் (2–3 வரிகள்)</label>
+              <textarea id="epReflection" rows="2" placeholder="AI வழங்கிய பதிலில் இருந்த பிழைகளை எவ்வாறு திருத்தினேன்; இதில் கற்றுக்கொண்டது என்ன..."></textarea>
+            </div>
+            <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="pill-btn primary-pill" onclick="generatePortfolioRecord()">📄 e-Portfolio பதிவை உருவாக்கு</button>
+              <button class="pill-btn outline-btn" onclick="copyElementText('portfolioOutputBox', this)">📋 பதிவை நகலெடு</button>
+            </div>
+            <pre id="portfolioOutputBox" class="code-output-box">மேலேயுள்ள விவரங்களை உள்ளிட்டு 'e-Portfolio பதிவை உருவாக்கு' பொத்தானை அழுத்தவும்.</pre>
+          </div>
+        </div>
+
+        <aside class="article-sidebar-card">
+          <h4>கல்வி நேர்மை & சரிபார்ப்பு விதிகள்</h4>
+          <ul class="sidebar-notes">
+            <li><strong>சான்று சரிபார்ப்பு:</strong> AI உருவாக்கிய பதிலை பாடநூல் அல்லது நம்பகமான ஆதாரத்தின் மூலம் சரிபார்க்க வேண்டும்.</li>
+            <li><strong>வெளிப்படைத்தன்மை:</strong> AI உதவியை அப்படியே சொந்தப் படைப்பாகக் காட்டாமல், பயன்படுத்திய கருவி மற்றும் Prompt-ஐப் பதிவில் குறிப்பிட வேண்டும்.</li>
+            <li><strong>தரவுப் பாதுகாப்பு:</strong> மாணவர் அல்லது பிறரின் தனிப்பட்ட, ரகசியத் தகவல்களைப் பொது AI கருவிகளில் பதிவேற்றக் கூடாது.</li>
+            <li><strong>குறைந்தபட்சப் பதிவுகள்:</strong> சான்றிதழ் பெறக் குறைந்தது 8 வாராந்திர e-Portfolio பதிவுகள் அவசியம்.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- தாவல் 3: மதிப்பீட்டு முறை, ரூப்ரிக்ஸ் & சான்றிதழ் மதிப்பெண் கணிப்பான் -->
+    <section id="view-evaluation" class="view-section">
+      <div class="container editorial-article-layout">
+        <article class="article-main-card rules-typography">
+          <div class="section-tag">பிரிவு 7 & 8 • அக மதிப்பீடு (40) + புற மதிப்பீடு (60)</div>
+          <h2 class="article-title">மதிப்பீட்டு முறை, ரூப்ரிக்ஸ் & சான்றிதழ் தகுதி கணிப்பான்</h2>
+
+          <p>இப்பயிற்சி மாணவர்களின் கோட்பாட்டு அறிவை மட்டும் மதிப்பிடாமல், செய்யறிவுக் கருவிகளைப் பயன்படுத்தி நடைமுறைப் பணிகளைச் செய்து முடிக்கும் திறன், தகவல்களைச் சரிபார்க்கும் திறன் மற்றும் தொழில்முறைப் பயன்பாட்டுத் திறன் ஆகியவற்றின் அடிப்படையில் <strong>100 மதிப்பெண்களுக்கு</strong> மதிப்பிடப்படும்.</p>
+
+          <!-- ஊடாடும் சான்றிதழ் மதிப்பெண் கணிப்பான் -->
+          <div class="calc-card">
+            <h3>🧮 சான்றிதழ் தேர்ச்சித் தகுதி கணிப்பான் (100 மதிப்பெண்கள்)</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.8rem;">
+              தேர்ச்சி நிபந்தனை: மொத்தம் <strong>50/100</strong> + அக மதிப்பீட்டில் குறைந்தது <strong>16/40</strong> + புற மதிப்பீட்டில் குறைந்தது <strong>24/60</strong>.
+            </p>
+            <div class="calc-grid">
+              <div class="calc-group">
+                <h4>அக மதிப்பீடு (40 மதிப்பெண்கள்)</h4>
+                <label>வாராந்திர e-Portfolio (8 வாரங்கள் × 2.5 = 20):
+                  <input type="number" id="mPortfolio" min="0" max="20" step="0.5" value="16" oninput="calculateCourseResult()" />
+                </label>
+                <label>வாராந்திர MCQ வினாத்தொகுப்பு (8 × 1.25 = 10):
+                  <input type="number" id="mMcq" min="0" max="10" step="0.25" value="8" oninput="calculateCourseResult()" />
+                </label>
+                <label>வாரம் 9 – கருத்தரங்கம் / செயல்விளக்கம் (10):
+                  <input type="number" id="mSeminar" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
+                </label>
+              </div>
+              <div class="calc-group">
+                <h4>புற மதிப்பீடு (60 மதிப்பெண்கள்)</h4>
+                <label>பாடப்பகுதி எளிமைப்படுத்தல் & PPT (20):
+                  <input type="number" id="mPpt" min="0" max="20" step="0.5" value="15" oninput="calculateCourseResult()" />
+                </label>
+                <label>முறையான மின்னஞ்சல் தயாரித்தல் (10):
+                  <input type="number" id="mEmail" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
+                </label>
+                <label>ATS சுயவிவரக் குறிப்பு - Resume (10):
+                  <input type="number" id="mResume" min="0" max="10" step="0.5" value="7.5" oninput="calculateCourseResult()" />
+                </label>
+                <label>AI பயன்பாடு & ஆதாரச் சரிபார்ப்பு (10):
+                  <input type="number" id="mAiVerify" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
+                </label>
+                <label>வாய்மொழித் தேர்வு - Viva Voce (10):
+                  <input type="number" id="mViva" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
+                </label>
+              </div>
+            </div>
+            <div class="calc-result-banner" id="calcResultBanner"></div>
+          </div>
+
+          <h3>8.1 மதிப்பெண் பகிர்வு அட்டவணை</h3>
+          <div class="table-wrapper">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th>மதிப்பீட்டுப் பிரிவு</th>
+                  <th>மதிப்பீட்டுக் கூறுகள்</th>
+                  <th>மதிப்பெண்</th>
+                  <th>மதிப்பீட்டு அளவுகோல்</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>அக மதிப்பீடு (40)</strong><br><small>குறைந்தபட்சம்: 16/40</small></td>
+                  <td>வாராந்திர e-Portfolio (8 வாரங்கள்)</td>
+                  <td>20</td>
+                  <td>ஒவ்வொரு வாரமும் 2.5 மதிப்பெண்கள் (பணி 1.0 + Prompt 0.5 + சரிபார்ப்பு 0.5 + பதிவு 0.5)</td>
+                </tr>
+                <tr>
+                  <td>வாராந்திரக் குறுவினா (MCQ - 8 தொகுப்புகள்)</td>
+                  <td>10</td>
+                  <td>ஒவ்வொரு வினாத்தொகுப்பும் 1.25 மதிப்பெண்கள்; சரியான விடைகளின் விகிதப்படி</td>
+                </tr>
+                <tr>
+                  <td>வாரம் 9 – கருத்தரங்கம் / செயல்விளக்கம்</td>
+                  <td>10</td>
+                  <td>தலைப்புப் புரிதல் (3), காட்சிப்படுத்தல் (2), AI & சரிபார்ப்பு (3), கேள்வி-பதில் (2)</td>
+                </tr>
+                <tr>
+                  <td rowspan="5"><strong>புற மதிப்பீடு (60)</strong><br><small>குறைந்தபட்சம்: 24/60</small></td>
+                  <td>பாடப்பகுதி எளிமைப்படுத்தல் & PPT</td>
+                  <td>20</td>
+                  <td>உள்ளடக்கத் துல்லியம் (8), அமைப்பு (4), விளக்கம் (4), ஆதாரச் சரிபார்ப்பு (4)</td>
+                </tr>
+                <tr>
+                  <td>முறையான மின்னஞ்சல் (Formal Email)</td>
+                  <td>10</td>
+                  <td>Subject & வடிவம் (3), தெளிவு (3), மொழிநடை (2), பிழையின்மை (2)</td>
+                </tr>
+                <tr>
+                  <td>சுயவிவரக் குறிப்பு (ATS Resume)</td>
+                  <td>10</td>
+                  <td>முழுமை (3), திறன்கள்/சாதனைகள் (3), ATS அமைப்பு (2), மொழித் துல்லியம் (2)</td>
+                </tr>
+                <tr>
+                  <td>AI கருவிப் பயன்பாடு & சரிபார்ப்பு</td>
+                  <td>10</td>
+                  <td>R-C-T-F Prompt (3), கருவிப் பயன்பாடு (2), திருத்தம் (3), கல்வி நேர்மை (2)</td>
+                </tr>
+                <tr>
+                  <td>வாய்மொழித் தேர்வு (Viva Voce)</td>
+                  <td>10</td>
+                  <td>கருத்துப் புரிதல் (4), படிநிலை விளக்கம் (3), கேள்விகளுக்குப் பதில் (2), தொடர்பு (1)</td>
+                </tr>
+                <tr class="total-row">
+                  <td colspan="2"><strong>மொத்த மதிப்பெண்கள் (தேர்ச்சித் தகுதி: 50/100)</strong></td>
+                  <td><strong>100</strong></td>
+                  <td><strong>அக மதிப்பீடு (16+) மற்றும் புற மதிப்பீடு (24+) இரண்டிலும் தனித்தனித் தேர்ச்சி அவசியம்</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>7.4 நான்கு நிலை செயல்திறன் ரூப்ரிக்ஸ்</h3>
+          <div class="table-wrapper">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th>செயல்திறன் நிலை</th>
+                  <th>மதிப்பீட்டு விளக்கம்</th>
+                  <th>மதிப்பெண் விகிதம்</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>நிலை 4 – மிகச் சிறப்பு (Excellent)</strong></td>
+                  <td>முழுமையாகவும் துல்லியமாகவும் சுயமாகவும் பணியை நிறைவேற்றுதல்</td>
+                  <td>100%</td>
+                </tr>
+                <tr>
+                  <td><strong>நிலை 3 – சிறப்பு (Good)</strong></td>
+                  <td>சிறிய திருத்தங்களுடன் பணியை நிறைவேற்றுதல்</td>
+                  <td>75%</td>
+                </tr>
+                <tr>
+                  <td><strong>நிலை 2 – திருப்திகரம் (Satisfactory)</strong></td>
+                  <td>வழிகாட்டுதலுடன் பகுதியளவு பணியை நிறைவேற்றுதல்</td>
+                  <td>50%</td>
+                </tr>
+                <tr>
+                  <td><strong>நிலை 1 – மேம்பாடு தேவை (Needs Improvement)</strong></td>
+                  <td>எதிர்பார்க்கப்பட்ட திறனை வெளிப்படுத்தத் தவறுதல்</td>
+                  <td>0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="article-sidebar-card">
+          <h4>சான்றிதழ் பெறுவதற்கான 5 நிபந்தனைகள்</h4>
+          <ul class="sidebar-notes">
+            <li>1. மொத்த மதிப்பெண்களில் குறைந்தபட்சம் <strong>50 / 100</strong> பெற வேண்டும்.</li>
+            <li>2. அக மதிப்பீட்டில் குறைந்தபட்சம் <strong>16 / 40</strong> பெற வேண்டும்.</li>
+            <li>3. புற மதிப்பீட்டில் குறைந்தபட்சம் <strong>24 / 60</strong> பெற வேண்டும்.</li>
+            <li>4. குறைந்தது 8 வாரப் பதிவுகள் கொண்ட <strong>e-Portfolio</strong> சமர்ப்பிக்கப்பட வேண்டும்.</li>
+            <li>5. பரிந்துரைக்கப்படும் குறைந்தபட்ச வருகை <strong>80%</strong> மற்றும் இறுதிச் செயல்முறைத் தேர்வில் பங்கேற்பு.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. கீழடி (Footer - ஒருங்கிணைப்பாளர்கள் விவரம்) -->
+  <footer class="site-footer" id="coordinator-footer">
+    <div class="footer-grid container">
+      <div>
+        <div class="footer-label">ஒருங்கிணைப்பாளர்</div>
+        <strong>முனைவர் சத்தியராஜ் தங்கச்சாமி</strong><br>
+        உதவிப்பேராசிரியர், தமிழ்த்துறை<br>
+        ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி, கோயமுத்தூர் - 641042
+      </div>
+      <div>
+        <div class="footer-label">இணை ஒருங்கிணைப்பாளர்கள்</div>
+        <strong>முனைவர் அ. இராமசேது</strong>, உதவிப்பேராசிரியர், வணிகவியல் பிபிஎஸ் துறை<br>
+        <strong>திருமிகு அ. சார்லஸ் மகிமைநாதன்</strong>, உதவிப்பேராசிரியர், கணினிப் பயன்பாட்டியல் துறை
+      </div>
+      <div>
+        <div class="footer-label">பாடநெறி ஒப்புதல்</div>
+        கணித்தமிழ்ப் பேரவை • திறன் மேம்பாட்டுச் சான்றிதழ் பயிற்சி<br>
+        பாடத்திட்ட ஒருங்கிணைப்பாளர் • துறைத்தலைவர் • முதல்வர்
+      </div>
+    </div>
+  </footer>
+
+  <!-- Course Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal">
+    <div class="modal">
+      <h3>பாடத்திட்ட நோக்கம் & பயிற்சியின் விளைவுகள்</h3>
+      <div class="guide-box">
+        <strong>பாடத்திட்ட நோக்கம் (Course Objective):</strong>
+        <p style="margin-top:0.3rem;">கல்லூரி மாணவர்கள், செய்யறிவுக் கருவிகளைக் கொண்டு பாடங்களை எளிதில் புரிந்துகொள்ளவும், ஆங்கிலத் தொடர்பாடல், ஆய்வுக் கட்டுரை உருவாக்கம், கணினித் திறன், வேலைவாய்ப்புத் திறன்களை வளர்த்துக்கொள்ளவும் வழிவகை செய்தல்.</p>
+      </div>
+      <div class="security-note">
+        <strong>பயிற்சியின் விளைவுகள் (Course Outcomes):</strong>
+        <ul style="padding-left:1.2rem; margin-top:0.35rem;">
+          <li>தமிழ்வழிப் பின்னணி கொண்ட மாணவர்களும் ஆங்கிலவழிப் பாடங்களைத் தன்னம்பிக்கையுடன் கற்கும் திறன் பெறுதல்.</li>
+          <li>ஆய்வு, அலுவலக ஆவண உருவாக்கம், அடிப்படை நிரலாக்கம் ஆகியவற்றில் செய்யறிவுக் கருவிகளைத் திறம்படப் பயன்படுத்துதல்.</li>
+          <li>தொழில்முறை மின்னஞ்சல் தொடர்பாடல், சுயவிவரக் குறிப்பு உருவாக்கம், நேர்காணல் திறன்களை மேம்படுத்திக் கொள்ளுதல்.</li>
+        </ul>
+      </div>
+      <div style="text-align:right; margin-top:1rem;">
+        <button class="btn-primary" onclick="closeOverviewModal()">மூடு</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
