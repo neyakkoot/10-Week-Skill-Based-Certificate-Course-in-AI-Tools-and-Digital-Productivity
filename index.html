@@ -302,13 +302,13 @@
             </div>
 
             <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="pill-btn primary-pill" onclick="generateBlogPortfolioPost('text')">📝 வலைப்பூ இடுகை (Text) உருவாக்கு</button>
-              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு உருவாக்கு</button>
+              <button class="pill-btn primary-pill" onclick="publishDirectlyToBlogger()">🚀 Blogger-இல் தானாக இடுகை உருவாக்கு</button>
+              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('text')">📝 வலைப்பூ இடுகை (Text)</button>
+              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு</button>
               <button class="pill-btn outline-btn" onclick="copyElementText('portfolioOutputBox', this)">📋 இடுகையை நகலெடு</button>
-              <a href="https://www.blogger.com" target="_blank" rel="noopener noreferrer" class="pill-btn outline-btn" style="text-decoration:none;">↗ Blogger திறக்க</a>
             </div>
-            <pre id="portfolioOutputBox" class="code-output-box">மேலேயுள்ள விவரங்களை உள்ளிட்டு 'வலைப்பூ இடுகை உருவாக்கு' அல்லது 'Blogger HTML குறியீடு உருவாக்கு' பொத்தானை அழுத்தவும்.</pre>
-          </div>
+            <div id="bloggerAutoStatus" style="margin-top:0.6rem; font-size:0.83rem; color:#166534; font-weight:600;"></div>
+            <pre id="portfolioOutputBox" class="code-output-box">விவரங்களை உள்ளிட்டு '🚀 Blogger-இல் தானாக இடுகை உருவாக்கு' பொத்தானை அழுத்தினால், உங்கள் Blogger கணக்கில் தலைப்பு மற்றும் உள்ளடக்கத்துடன் புதிய இடுகை தானாகத் திறக்கும்.</pre>          </div>
         </div>
 
         <aside class="article-sidebar-card">
