@@ -376,6 +376,8 @@ function selectWeek(idx) {
   document.getElementById('weekBadge').textContent = `${w.part} • வாரம் ${w.week}`;
   document.getElementById('weekTitle').textContent = w.title;
   document.getElementById('weekIndicator').textContent = `வாரம் ${w.week} / 10`;
+  const pBar = document.getElementById('weekProgressBar');
+  if (pBar) pBar.style.width = `${w.week * 10}%`;
   document.getElementById('prevWeekBtn').disabled = idx === 0;
   document.getElementById('nextWeekBtn').disabled = idx === COURSE_WEEKS.length - 1;
 
