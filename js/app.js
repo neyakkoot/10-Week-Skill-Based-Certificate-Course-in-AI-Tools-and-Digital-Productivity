@@ -409,11 +409,114 @@ function changeWeek(delta) {
 }
 
 // 5. வலதுபுறப் பலகை (ஆய்வக Prompts / வாராந்திர MCQ / e-Portfolio பணி)
+const WEEKLY_MCQS_BANK = {
+  1: [
+    { q: '1. மனித நுண்ணறிவைப் போலச் சிந்தித்துச் செயல்படும் கணினித் தொழில்நுட்பத்தின் பொதுவான பெயர் என்ன?', opts: ['Artificial Intelligence (AI)', 'MS Paint', 'Calculator', 'Bluetooth'], ans: 0 },
+    { q: '2. புதிய உரை, படம் அல்லது குறியீட்டை உருவாக்கும் செய்யறிவுப் பிரிவு எது?', opts: ['Database', 'Generative AI (உருவாக்கச் செய்யறிவு)', 'Hardware', 'Router'], ans: 1 },
+    { q: '3. LLM என்பதன் விரிவாக்கம் என்ன?', opts: ['Local Learning Machine', 'Large Language Model', 'Linear Logic Method', 'Light Level Monitor'], ans: 1 },
+    { q: '4. கீழ்க்கண்டவற்றில் எது ஒரு Large Language Model (LLM) அடிப்படையிலான கருவி?', opts: ['Google Gemini', 'VLC Media Player', 'Notepad', 'WinRAR'], ans: 0 },
+    { q: '5. AI, Generative AI, LLM ஆகியவற்றின் சரியான படிநிலை எது?', opts: ['LLM → AI → GenAI', 'AI → Generative AI → LLM', 'GenAI → LLM → AI', 'மூன்றும் ஒன்றே'], ans: 1 },
+    { q: '6. செய்யறிவு (AI) இல்லாத உண்மைத் தகவல்களைக் கற்பனையாக உருவாக்கித் தரும் பிழை எவ்வாறு அழைக்கப்படுகிறது?', opts: ['Hallucination (மாயத்தோற்றப் பிழை)', 'Compilation', 'Encryption', 'Formatting'], ans: 0 },
+    { q: '7. AI வழங்கிய பதிலை நம்புவதற்கு முன் மாணவர் கட்டாயம் என்ன செய்ய வேண்டும்?', opts: ['அப்படியே நகலெடுக்க வேண்டும்', 'பாடநூல் அல்லது நம்பகமான ஆதாரத்துடன் சரிபார்க்க வேண்டும்', 'யாருக்கும் காட்டக் கூடாது', 'பயன்படுத்துவதை நிறுத்த வேண்டும்'], ans: 1 },
+    { q: '8. பொது AI கருவிகளில் (ChatGPT / Gemini) எவற்றைப் பதிவேற்றக் கூடாது?', opts: ['பொது அறிவுக் கேள்விகள்', 'ஆதார் எண், வங்கி விவரங்கள், கடவுச்சொற்கள்', 'இலக்கண விதிகள்', 'பாடத் தலைப்புகள்'], ans: 1 },
+    { q: '9. மின்னஞ்சலில் தேவையற்ற விளம்பரங்களைப் பிரிக்கும் Spam Filter எந்தத் தொழில்நுட்பம்?', opts: ['பாரம்பரிய AI (Traditional AI)', '3D Printing', 'USB', 'Scanner'], ans: 0 },
+    { q: '10. AI-ஐ மாணவர்கள் எதற்காகப் பயன்படுத்துவது கல்வி நேர்மைக்கு உகந்தது?', opts: ['தேர்வில் காப்பியடிக்க', 'கருத்துகளைப் புரிந்துகொள்ளவும் சுயமாகக் கற்கவும்', 'மற்றவர் கட்டுரையைத் திருட', 'ஆசிரியரை ஏமாற்ற'], ans: 1 }
+  ],
+  2: [
+    { q: '1. AI கருவிக்கு நாம் வழங்கும் கட்டளை அல்லது வினா எவ்வாறு அழைக்கப்படுகிறது?', opts: ['Prompt (கட்டளை)', 'Pixel', 'Modem', 'Cache'], ans: 0 },
+    { q: '2. R-C-T-F கட்டளை வடிவமைப்பில் "R" எதைக் குறிக்கிறது?', opts: ['Result', 'Role (பாத்திரம்)', 'Random', 'Repeat'], ans: 1 },
+    { q: '3. R-C-T-F கட்டமைப்பில் "C" எதைக் குறிக்கிறது?', opts: ['Context (பின்னணி / சூழல்)', 'Copy', 'Code', 'Color'], ans: 0 },
+    { q: '4. R-C-T-F கட்டமைப்பில் "T" எதைக் குறிக்கிறது?', opts: ['Time', 'Task (பணி)', 'Table', 'Text'], ans: 1 },
+    { q: '5. R-C-T-F கட்டமைப்பில் "F" எதைக் குறிக்கிறது?', opts: ['File', 'Format (வெளியீட்டு வடிவம்)', 'Font', 'Folder'], ans: 1 },
+    { q: '6. "Act as a friendly college professor" என்பது R-C-T-F-இல் எந்தப் பகுதி?', opts: ['Role', 'Context', 'Task', 'Format'], ans: 0 },
+    { q: '7. "Present in 5 bullet points with a table" என்பது R-C-T-F-இல் எந்தப் பகுதி?', opts: ['Role', 'Context', 'Task', 'Format'], ans: 3 },
+    { q: '8. இருமொழிப் பாலம் (Bilingual Bridge) கட்டளையின் முக்கியப் பயன் என்ன?', opts: ['ஆங்கிலப் பாடத்தைத் தமிழ் விளக்கத்துடன் எளிதாகப் புரிந்துகொள்ளல்', 'கணினியை அணைத்தல்', 'படங்களை அழித்தல்', 'இணைய வேகத்தைக் குறைத்தல்'], ans: 0 },
+    { q: '9. முதல் கட்டளையில் திருப்தியான விடை கிடைக்காவிட்டால் என்ன செய்ய வேண்டும்?', opts: ['பயன்படுத்துவதை நிறுத்த வேண்டும்', 'Follow-up Prompt மூலம் கட்டளையைத் திருத்தி மேம்படுத்த வேண்டும்', 'கணினியை மறுதொடக்கம் செய்ய வேண்டும்', 'ஒரே சொல்லை மீண்டும் இட வேண்டும்'], ans: 1 },
+    { q: '10. தெளிவான Prompt-இன் முக்கியப் பண்பு எது?', opts: ['மிகக் குழப்பமாக இருத்தல்', 'குறிப்பிட்ட இலக்கு, சூழல் மற்றும் வடிவம் கொண்டிருத்தல்', 'ஒரே ஒரு எழுத்து மட்டும் இருத்தல்', 'பின்னணித் தகவல் இல்லாதிருத்தல்'], ans: 1 }
+  ],
+  3: [
+    { q: '1. ஆங்கிலப் பத்தியில் உள்ள இலக்கணப் பிழைகளைத் திருத்த AI-க்கு என்ன கட்டளை இடலாம்?', opts: ['Check grammar and explain mistakes in Tamil', 'Delete all words', 'Play music', 'Draw a circle'], ans: 0 },
+    { q: '2. புதிய ஆங்கிலக் கலைச்சொற்களைக் கற்க எந்த வடிவம் மிகவும் பயனுள்ளது?', opts: ['சொல் – தமிழ் பொருள் – எடுத்துக்காட்டு வாக்கியம் கொண்ட அட்டவணை', 'எண்கள் மட்டும்', 'படங்கள் மட்டும்', 'காலியான பக்கம்'], ans: 0 },
+    { q: '3. ஆங்கில உரையாடல் பயிற்சிக்கு (Speaking Practice) AI-ஐ எவ்வாறு பயன்படுத்தலாம்?', opts: ['Role-play நேர்காணல் அல்லது உரையாடல் துணையாக', 'கால்குலேட்டராக', 'வால்பேப்பராக', 'கடிகாரமாக'], ans: 0 },
+    { q: '4. "Paraphrasing" என்றால் என்ன?', opts: ['பொருள் மாறாமல் எளிய, தெளிவான நடையில் மாற்றி எழுதுதல்', 'முழுவதுமாக நீக்குதல்', 'எழுத்துருவைப் பெரிதாக்குதல்', 'அச்சிடுதல்'], ans: 0 },
+    { q: '5. கல்லூரித் தேர்வில் எழுதுவதற்கு ஏற்ற ஆங்கில நடை எது?', opts: ['Academic & Clear English (தெளிவான கல்வி நடை)', 'SMS சுருக்கெழுத்துகள் (u, r, plz)', 'பேச்சு வழக்கு மட்டும்', 'குறியீடுகள் மட்டும்'], ans: 0 },
+    { q: '6. AI தரும் ஆங்கில மொழிபெயர்ப்பில் கவனிக்க வேண்டிய முக்கியக் கூறு எது?', opts: ['துறைசார் கலைச்சொற்களின் சரியான பொருள்', 'எழுத்தின் நிறம்', 'கோப்பின் அளவு', 'திரையின் வெளிச்சம்'], ans: 0 },
+    { q: '7. வாரத்திற்கு எத்தனை புதிய ஆங்கிலச் சொற்களைக் கற்று வாக்கியத்தில் அமைப்பது சிறந்தது?', opts: ['15–20 சொற்கள்', '0 சொற்கள்', '1000 சொற்கள் ஒரே நாளில்', 'எழுத்துகள் மட்டும்'], ans: 0 },
+    { q: '8. சாதாரண ஆங்கில வாக்கியத்தை முறையான (Formal) வாக்கியமாக மாற்ற எந்தச் சொல் உதவும்?', opts: ['Rewrite in polite formal academic English', 'Make it funny slang', 'Translate to Morse code', 'Remove verbs'], ans: 0 },
+    { q: '9. AI உதவியுடன் கற்ற ஆங்கிலச் சொற்களை நினைவில் நிறுத்தச் சிறந்த வழி எது?', opts: ['சொந்தமாக 2 வாக்கியங்களில் எழுதிப் பழகுதல்', 'ஒருமுறை மட்டும் பார்த்து மூடுதல்', 'சேமிக்காமல் விடுதல்', 'மற்றவரிடம் கொடுத்துவிடுதல்'], ans: 0 },
+    { q: '10. மொழித்திறன் பயிற்சியில் AI எவ்வாறு செயல்படுகிறது?', opts: ['தனிப்பட்ட மொழிப் பயிற்சியாளராக (Personal Tutor)', 'தேர்வு எழுதும் நபராக', 'கணினி வைரஸாக', 'இணைய உலாவியாக'], ans: 0 }
+  ],
+  4: [
+    { q: '1. கடினமான பாடப்பகுதியை எளிமையாகப் புரிந்துகொள்ள AI-இடம் எவ்வாறு கேட்கலாம்?', opts: ['Explain this concept in simple Tamil with a daily-life example', 'Write 5000 complex words', 'Hide the answer', 'Only give dates'], ans: 0 },
+    { q: '2. "Feynman Technique" (ஃபெய்ன்மேன் முறை) என்பது எதைக் குறிக்கிறது?', opts: ['ஒரு கருத்தை மிக எளிமையாகப் பிறருக்கு விளக்குவது போல் கற்றல்', 'மனப்பாடம் மட்டும் செய்தல்', 'படிக்காமல் தேர்வு எழுதுதல்', 'வேகமாகத் தட்டச்சு செய்தல்'], ans: 0 },
+    { q: '3. தேர்வுக்கு முன் விரைவாகத் திருப்புதல் (Revision) செய்ய AI-இல் எதை உருவாக்கலாம்?', opts: ['5 முக்கியக் குறிப்புகள் & Mind Map சுருக்கம்', 'விளம்பரப் பதாகை', 'பாடல் வரிகள்', 'கணினி நிரல்'], ans: 0 },
+    { q: '4. சுயமதிப்பீட்டிற்காக AI-இடம் எத்தகைய வினாக்களை உருவாக்கச் சொல்லலாம்?', opts: ['பதில்கள் மற்றும் விளக்கத்துடன் கூடிய 5 MCQ வினாக்கள்', 'விடை இல்லாத கேள்விகள் மட்டும்', 'தொடர்பில்லாத வினாக்கள்', 'வெற்றுத் தாள்'], ans: 0 },
+    { q: '5. AI உருவாக்கிய பாடக் குறிப்புகளை எதனுடன் ஒப்பிட்டுச் சரிபார்க்க வேண்டும்?', opts: ['பல்கலைக்கழகப் பாடத்திட்டம் மற்றும் பாடநூல்', 'சமூக வலைத்தள வதந்திகள்', 'விளையாட்டுச் செய்திகள்', 'திரைப்பட விமர்சனங்கள்'], ans: 0 },
+    { q: '6. இரு கோட்பாடுகளுக்கு இடையேயான வேறுபாட்டைக் கற்கச் சிறந்த வடிவம் எது?', opts: ['ஒப்பீட்டு அட்டவணை (Comparison Table)', 'நீளமான ஒரே பத்தி', 'புள்ளிகள் இல்லாத உரை', 'எண்கள் மட்டும்'], ans: 0 },
+    { q: '7. "Mnemonic" (நினைவுக் குறிப்பு) உருவாக்க AI எவ்வாறு உதவுகிறது?', opts: ['முதல் எழுத்துகளை இணைத்து எளிய நினைவுச் சொற்கள் உருவாக்கித் தரும்', 'பாடத்தை நீக்கும்', 'கணினியை மூடும்', 'ஒலியை நிறுத்தும்'], ans: 0 },
+    { q: '8. தேர்வு தயாரிப்பில் AI-ஐ நம்பிச் செய்யக் கூடாத தவறு எது?', opts: ['பாடநூலைப் படிக்காமல் AI சுருக்கத்தை மட்டும் நம்புதல்', 'மாதிரி வினாக்களைத் தீர்த்துப் பார்த்தல்', 'சந்தேகங்களைக் கேட்டுத் தெளிவுபெறுதல்', 'குறிப்புகளைத் தமிழில் மொழிபெயர்த்துப் புரிந்துகொள்ளுதல்'], ans: 0 },
+    { q: '9. 10 மதிப்பெண் கட்டுரை வினாவிற்கு AI-இடம் எதைக் கேட்பது சிறந்தது?', opts: ['முன்னுரை, துணைத் தலைப்புகள், முடிவுரை கொண்ட கட்டமைப்பு (Outline)', 'ஒரே ஒரு வரி பதில்', 'படம் மட்டும்', 'கவிதை மட்டும்'], ans: 0 },
+    { q: '10. கற்றல் திறனை மேம்படுத்த AI-இடம் கேட்க வேண்டிய சிறந்த தொடர் கேள்வி எது?', opts: ['இப்போது என்னை 3 கேள்விகள் கேட்டு என் புரிதலைச் சோதிக்கவும்', 'எனக்குப் பதில் சொல்லாதே', 'பாடத்தை மாற்று', 'திரையை மூடு'], ans: 0 }
+  ],
+  5: [
+    { q: '1. Google NotebookLM கருவியின் மிக முக்கியச் சிறப்பு என்ன?', opts: ['நாம் பதிவேற்றும் PDF/ஆதாரங்களை மட்டுமே அடிப்படையாகக் கொண்டு விடையளித்தல்', 'இணைய விளையாட்டுகளை இயக்குதல்', 'புகைப்படங்களைத் திருத்துதல்', 'வீடியோ அழைப்பு செய்தல்'], ans: 0 },
+    { q: '2. NotebookLM-இல் ஒரு பதிலுக்கு அருகில் தோன்றும் சிறிய எண்கள் (1, 2, 3...) எதைக் குறிக்கின்றன?', opts: ['மூல ஆவணத்தின் எந்தப் பகுதியிலிருந்து தகவல் எடுக்கப்பட்டது என்ற சான்று (Citation)', 'பக்கத்தின் எண் மட்டும்', 'வினாவின் மதிப்பெண்', 'தவறான பதில்கள்'], ans: 0 },
+    { q: '3. NotebookLM-இல் உள்ள "Audio Overview" வசதியின் பயன் என்ன?', opts: ['பதிவேற்றிய பாடக்குறிப்புகளை இருவர் உரையாடும் ஒலிச் சுருக்கமாகக் (Podcast) கேட்டல்', 'பாடல்களைப் பதிவிறக்குதல்', 'ஒலியைப் பதிவு செய்தல்', 'அலாரம் வைத்தல்'], ans: 0 },
+    { q: '4. NotebookLM கருவியில் எவற்றை மூல ஆதாரங்களாக (Sources) இணைக்க முடியும்?', opts: ['PDF கோப்புகள், Google Docs, வலைத்தள இணைப்புகள், YouTube இணைப்புகள்', 'MP3 பாடல்கள் மட்டும்', 'படங்கள் மட்டும்', 'எதையும் இணைக்க முடியாது'], ans: 0 },
+    { q: '5. ஆய்வுக் கட்டுரை எழுதும்போது Hallucination பிழையைத் தவிர்க்கச் சிறந்த கருவி எது?', opts: ['Google NotebookLM (Source-grounded AI)', 'சாதாரண விளையாட்டுச் செயலி', 'கால்குலேட்டர்', 'கடிகாரம்'], ans: 0 },
+    { q: '6. NotebookLM-இல் "Study Guide" பொத்தானை அழுத்தினால் என்ன உருவாகும்?', opts: ['வினாவிடை, கலைச்சொல் அகராதி மற்றும் கட்டுரைத் தலைப்புகள்', 'புதிய கணினி நிரல்', 'புகைப்பட ஆல்பம்', 'வங்கி அறிக்கை'], ans: 0 },
+    { q: '7. பிறர் எழுதிய ஆய்வுக் கருத்துகளை நம் கட்டுரையில் பயன்படுத்தும்போது என்ன செய்ய வேண்டும்?', opts: ['மேற்கோள் (Citation / Reference) குறிப்பிட வேண்டும்', 'நம் பெயரை மட்டும் போட வேண்டும்', 'ஆதாரத்தை மறைக்க வேண்டும்', 'மாற்றாமல் நகலெடுக்க வேண்டும்'], ans: 0 },
+    { q: '8. பல PDF கோப்புகளை ஒப்பிட்டு ஆய்வு செய்ய NotebookLM-இல் எத்தனை ஆதாரங்களைச் சேர்க்கலாம்?', opts: ['ஒரே நோட்புக்கில் பல ஆதாரங்களை (Multi-source) இணைக்கலாம்', 'ஒன்று மட்டுமே', 'எதுவும் முடியாது', 'படங்கள் மட்டுமே'], ans: 0 },
+    { q: '9. கலைச்சொல் அகராதி (Bilingual Glossary) என்றால் என்ன?', opts: ['கலைச்சொற்களும் அவற்றின் தமிழ்–ஆங்கிலப் பொருள்களும் கொண்ட தொகுப்பு', 'படங்களின் பட்டியல்', 'எண்களின் வரிசை', 'மின்னஞ்சல் முகவரி'], ans: 0 },
+    { q: '10. ஆய்வுத் திறனில் AI-இன் சரியான பங்கு எது?', opts: ['ஆதாரங்களைத் தொகுக்கவும் சுருக்கவும் உதவும் ஆய்வுத் துணைவன்', 'ஆய்வாளருக்குப் பதிலாகப் பட்டம் பெறுபவர்', 'தரவுகளை அழிப்பவர்', 'தேவையற்ற கருவி'], ans: 0 }
+  ],
+  6: [
+    { q: '1. கருத்தரங்க விளக்கக்காட்சி (PPT / Google Slides) உருவாக்கும்போது ஒரு ஸ்லைடில் எவ்வளவு தகவல் இருக்க வேண்டும்?', opts: ['சுருக்கமான 4–5 புள்ளிகள் (Bullet Points) மற்றும் தெளிவான தலைப்பு', 'முழுப் பக்கக் கட்டுரை', 'மிகச் சிறிய எழுத்துகள்', 'தலைப்பு இல்லாத பத்திகள்'], ans: 0 },
+    { q: '2. Google Sheets-இல் உள்ள எண்களின் கூட்டுத்தொகையைக் காணப் பயன்படும் சூத்திரம் (Formula) எது?', opts: ['=SUM(A1:A10)', '=ADD(A1:A10)', '=TOTAL(A1:A10)', '=PLUS(A1:A10)'], ans: 0 },
+    { q: '3. மதிப்பெண்களின் சராசரியைக் கணக்கிட Google Sheets-இல் பயன்படும் சூத்திரம் எது?', opts: ['=AVERAGE(B2:B10)', '=MEAN(B2:B10)', '=MID(B2:B10)', '=DIVIDE(B2:B10)'], ans: 0 },
+    { q: '4. தேர்ச்சி (Pass) அல்லது தோல்வி (Fail) என்பதைத் தானாகக் கணக்கிட உதவும் தருக்கச் சூத்திரம் எது?', opts: ['=IF(C2>=50, "Pass", "Fail")', '=SUM(C2)', '=COUNT(C2)', '=MAX(C2)'], ans: 0 },
+    { q: '5. Google Docs-இல் "Voice Typing" வசதியின் பயன் என்ன?', opts: ['தமிழில் அல்லது ஆங்கிலத்தில் பேசுவதை நேரடியாக எழுத்தாக மாற்றுதல்', 'படம் வரைதல்', 'அட்டவணை அழித்தல்', 'கோப்பைப் பூட்டுதல்'], ans: 0 },
+    { q: '6. விளக்கக்காட்சியில் (Presentation) "Speaker Notes" எதற்காகப் பயன்படுகிறது?', opts: ['பேசுபவர் நினைவில் கொள்ள வேண்டிய விளக்கக் குறிப்புகளை எழுதி வைக்க', 'ஸ்லைடை மறைக்க', 'படத்தை நீக்க', 'எழுத்தை அழிக்க'], ans: 0 },
+    { q: '7. AI உருவாக்கித் தரும் Google Sheets சூத்திரத்தை என்ன செய்ய வேண்டும்?', opts: ['உண்மையான தரவுகளில் இட்டு விடை சரியாக வருகிறதா எனச் சரிபார்க்க வேண்டும்', 'சோதிக்காமல் சமர்ப்பிக்க வேண்டும்', 'மாற்றி எழுத வேண்டும்', 'அழித்துவிட வேண்டும்'], ans: 0 },
+    { q: '8. தரவுகளைக் காட்சிப்படுத்த (Data Visualization) Google Sheets-இல் எதைப் பயன்படுத்தலாம்?', opts: ['Charts (பட்டை வரைபடம் / வட்ட வரைபடம்)', 'Audio', 'Video', 'Timer'], ans: 0 },
+    { q: '9. 6 ஸ்லைடுகள் கொண்ட கருத்தரங்கில் முதல் ஸ்லைடில் என்ன இடம்பெற வேண்டும்?', opts: ['தலைப்பு, மாணவர் பெயர், துறை, கல்லூரிப் பெயர்', 'நன்றி உரை மட்டும்', 'அட்டவணை மட்டும்', 'மூல ஆதாரம் மட்டும்'], ans: 0 },
+    { q: '10. Google Workspace (Docs, Sheets, Slides) கருவிகளின் முக்கிய நன்மை எது?', opts: ['மேகக்கணினியில் (Cloud) தானாகச் சேமிக்கப்பட்டு எங்கிருந்தும் பகிர முடியும்', 'இணையம் இல்லாமல் மட்டுமே இயங்கும்', 'ஒரு கணினியில் மட்டுமே திறக்கும்', 'சேமிக்க முடியாது'], ans: 0 }
+  ],
+  7: [
+    { q: '1. முறையான மின்னஞ்சலில் (Formal Email) மிக முக்கியமான முதல் பகுதி எது?', opts: ['தெளிவான பொருள் வரி (Subject Line)', 'நகைச்சுவை', 'படங்கள்', 'எமோஜிகள் மட்டும்'], ans: 0 },
+    { q: '2. உள்ளிருப்புப் பயிற்சி (Internship) விண்ணப்ப மின்னஞ்சலில் எவற்றை இணைக்க வேண்டும்?', opts: ['சுயவிவரக் குறிப்பு (Resume) மற்றும் நோக்கக் கடிதம்', 'விளையாட்டுப் படங்கள்', 'பாடல் கோப்புகள்', 'எதுவும் தேவையில்லை'], ans: 0 },
+    { q: '3. வலைப்பக்கங்களை (Webpages) உருவாக்கப் பயன்படும் அடிப்படைக் குறியீட்டு மொழி எது?', opts: ['HTML (HyperText Markup Language)', 'MP4', 'JPEG', 'PDF'], ans: 0 },
+    { q: '4. HTML-இல் மிகப்பெரிய தலைப்பைக் காட்டப் பயன்படும் ஒட்டு (Tag) எது?', opts: ['<h1>', '<p>', '<br>', '<hr>'], ans: 0 },
+    { q: '5. HTML-இல் ஒரு பத்தியை (Paragraph) உருவாக்கப் பயன்படும் ஒட்டு எது?', opts: ['<p>', '<img>', '<table>', '<link>'], ans: 0 },
+    { q: '6. AI உதவியுடன் உருவாக்கிய HTML குறியீட்டை எவ்வாறு இயக்கப் பார்க்கலாம்?', opts: ['index.html எனச் சேமித்து இணைய உலாவியில் (Browser) திறந்து பார்க்கலாம்', 'MS Paint-இல் திறக்கலாம்', 'ஒலி கோப்பாக மாற்றலாம்', 'அச்சிட மட்டுமே முடியும்'], ans: 0 },
+    { q: '7. சிறு வணிகத்திற்கான விளம்பர வாசகங்கள் (Marketing Copy) உருவாக்கும்போது AI-க்கு எதைக் குறிப்பிட வேண்டும்?', opts: ['இலக்கு வாடிக்கையாளர்கள் (Target Audience) மற்றும் பொருளின் தனிச்சிறப்பு', 'கணினியின் விலை', 'கடவுச்சொல்', 'தேவையற்ற எண்கள்'], ans: 0 },
+    { q: '8. முறையான மின்னஞ்சலின் இறுதியில் எவ்வாறு முடிப்பது சிறந்தது?', opts: ['Sincerely / Yours faithfully மற்றும் பெயர், தொடர்பு எண்', 'Bye bro', 'See you', 'கையொப்பம் இல்லாமல்'], ans: 0 },
+    { q: '9. HTML கோப்பில் வலைப்பக்கத்தின் வடிவமைப்பு மற்றும் வண்ணங்களை மாற்றப் பயன்படுவது எது?', opts: ['CSS (Cascading Style Sheets)', 'SQL', 'ZIP', 'TXT'], ans: 0 },
+    { q: '10. வணிகத் தொடர்பாடலில் AI-ஐப் பயன்படுத்தும்போது தவிர்க்க வேண்டியது எது?', opts: ['வாடிக்கையாளரின் தனிப்பட்ட தரவுகளைப் பொது AI-இல் இடுவது', 'இலக்கணப் பிழைகளைச் சரிபார்ப்பது', 'பொருள் வரியைச் சுருக்குவது', 'மரியாதையான சொற்களைத் தேர்ந்தெடுப்பது'], ans: 0 }
+  ],
+  8: [
+    { q: '1. வேலைவாய்ப்பில் ATS என்பதன் விரிவாக்கம் என்ன?', opts: ['Applicant Tracking System', 'Automatic Text Scanner', 'Advanced Table Sheet', 'Audio Transfer Service'], ans: 0 },
+    { q: '2. ATS மென்பொருளுக்கு ஏற்ற சுயவிவரக் குறிப்பு (Resume) எவ்வாறு இருக்க வேண்டும்?', opts: ['எளிய கட்டமைப்பு, சரியான திறன் சொற்கள் (Keywords), 1–2 பக்கங்கள்', 'அதிக வண்ணப் படங்கள் மற்றும் சிக்கலான பெட்டிகள்', '10 பக்கங்கள்', 'தலைப்புகள் இல்லாமல்'], ans: 0 },
+    { q: '3. Resume-இல் சாதனைகளை எழுதும்போது எத்தகைய வினைச்சொற்களைப் (Action Verbs) பயன்படுத்த வேண்டும்?', opts: ['Developed, Coordinated, Analyzed, Designed', 'Did, Was, Went', 'Tried, Maybe', 'None'], ans: 0 },
+    { q: '4. "Mock Interview" (மாதிரி நேர்காணல்) பயிற்சிக்கு AI-ஐ எவ்வாறு பயன்படுத்தலாம்?', opts: ['HR நேர்காணலராகச் செயல்பட்டு கேள்விகள் கேட்டுப் பின்னூட்டம் தருமாறு கட்டளையிடலாம்', 'பதில் சொல்லாமல் அமைதியாக இருக்கச் சொல்லலாம்', 'பாடல் பாடச் சொல்லலாம்', 'படம் வரையச் சொல்லலாம்'], ans: 0 },
+    { q: '5. "Tell me about yourself" என்ற நேர்காணல் கேள்விக்கு எவ்வளவு நேரத்தில் விடையளிப்பது சிறந்தது?', opts: ['60 முதல் 90 வினாடிகள் (தெளிவான அறிமுகம், கல்வி, திறன், இலக்கு)', '15 நிமிடங்கள்', '5 வினாடிகள்', 'பதில் சொல்லாமல் இருத்தல்'], ans: 0 },
+    { q: '6. LinkedIn சுயவிவரத்தில் (Profile) மிக முக்கியமான பகுதிகள் எவை?', opts: ['Headline, About Summary, Skills, Projects & Certifications', 'பிறந்த நேரம் மட்டும்', 'வீட்டு முகவரி மட்டும்', 'விளையாட்டு மதிப்பெண்கள் மட்டும்'], ans: 0 },
+    { q: '7. Resume-இல் இல்லாத பொய்யான திறன்களை AI மூலம் சேர்ப்பது ஏன் தவறு?', opts: ['நேர்காணலில் கேள்வி கேட்கும்போது உண்மை தெரிந்து வாய்ப்பு பறிபோகும்', 'கோப்பு பெரிதாகிவிடும்', 'எழுத்து மாறிவிடும்', 'தவறில்லை'], ans: 0 },
+    { q: '8. வேலை விண்ணப்பத்திற்கான "Cover Letter" எதை விளக்குகிறது?', opts: ['அந்தப் பணிக்கு நாம் ஏன் பொருத்தமானவர் என்பதைச் சுருக்கமாக விளக்கும் கடிதம்', 'விடுப்புக் கடிதம்', 'மதிப்பெண் சான்றிதழ்', 'கட்டண ரசீது'], ans: 0 },
+    { q: '9. நேர்காணல் திறனை மேம்படுத்த AI தரும் பின்னூட்டத்தில் (Feedback) எதைக் கவனிக்க வேண்டும்?', opts: ['விடையின் தெளிவு, தன்னம்பிக்கை மற்றும் மேம்படுத்த வேண்டிய சொற்கள்', 'திரையின் நிறம்', 'எழுத்துரு அளவு', 'கணினி வேகம்'], ans: 0 },
+    { q: '10. 10 வாரச் சான்றிதழ் பாடநெறியின் இறுதியில் மாணவர் உருவாக்கும் முழுமையான தொகுப்பு எது?', opts: ['10 வாரச் செயல்பாடுகள் அடங்கிய e-Portfolio (Blogger / Google Sites)', 'காலியான கோப்புறை', 'ஒரு வினாத்தாள் மட்டும்', 'கையொப்பம் மட்டும்'], ans: 0 }
+  ]
+};
+WEEKLY_MCQS_BANK[9] = WEEKLY_MCQS_BANK[5];
+WEEKLY_MCQS_BANK[10] = WEEKLY_MCQS_BANK[8];
+
 function switchRightSubTab(subTab) {
   currentRightSubTab = subTab;
   document.querySelectorAll('.p-tab').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById(`ptab-${subTab}`);
   if (activeBtn) activeBtn.classList.add('active');
+  const studentBar = document.getElementById('quizStudentBar');
+  if (studentBar) studentBar.style.display = subTab === 'quiz' ? 'block' : 'none';
   renderRightPanel();
 }
 
@@ -433,14 +536,28 @@ function renderRightPanel() {
       </div>
     `).join('');
   } else if (currentRightSubTab === 'quiz') {
-    body.innerHTML = w.quiz.map((qItem, qIdx) => `
-      <div class="quiz-card">
+    const wNum = w.week;
+    const questions = WEEKLY_MCQS_BANK[wNum] || WEEKLY_MCQS_BANK[1];
+    const qHtml = questions.map((qItem, qIdx) => `
+      <div class="quiz-card" data-qidx="${qIdx}">
         <div class="quiz-q">${qItem.q}</div>
-        ${qItem.options.map((opt, oIdx) => `
-          <button class="quiz-opt" onclick="checkQuizAnswer(this, ${oIdx === qItem.ans})">${opt}</button>
+        ${qItem.opts.map((opt, oIdx) => `
+          <label class="quiz-opt" style="display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
+            <input type="radio" name="q_${wNum}_${qIdx}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
         `).join('')}
       </div>
     `).join('');
+
+    body.innerHTML = `
+      <div style="font-size:0.84rem; font-weight:700; color:var(--primary); margin-bottom:0.6rem;">
+        📝 வாரம் ${wNum} – பல்தேர்வு வினாக்கள் (${questions.length} வினாக்கள் × 1 மதிப்பெண் = 10)
+      </div>
+      ${qHtml}
+      <button class="btn-primary" style="width:100%;" onclick="submitWeeklyQuiz(${wNum})">✅ விடைகளைச் சரிபார் & பட்டியலில் சேர்</button>
+      <div id="quizResultBox" style="margin-top:0.75rem;"></div>
+    `;
   } else if (currentRightSubTab === 'checklist') {
     body.innerHTML = `
       <div class="prompt-card">
@@ -475,18 +592,84 @@ function copyPromptText(promptIdx, btnEl) {
   setTimeout(() => { btnEl.textContent = old; }, 1500);
 }
 
-function checkQuizAnswer(btnEl, isCorrect) {
-  const parent = btnEl.parentElement;
-  parent.querySelectorAll('.quiz-opt').forEach(b => {
-    b.classList.remove('correct', 'wrong');
+function submitWeeklyQuiz(weekNum) {
+  const questions = WEEKLY_MCQS_BANK[weekNum] || WEEKLY_MCQS_BANK[1];
+  let score = 0;
+
+  questions.forEach((qItem, qIdx) => {
+    const chosen = document.querySelector(`input[name="q_${weekNum}_${qIdx}"]:checked`);
+    const card = document.querySelector(`.quiz-card[data-qidx="${qIdx}"]`);
+    card.style.borderColor = '#e5dccb';
+    if (chosen && parseInt(chosen.value, 10) === qItem.ans) {
+      score++;
+      card.style.borderColor = '#16a34a';
+      card.style.background = '#f0fdf4';
+    } else {
+      card.style.borderColor = '#dc2626';
+      card.style.background = '#fef2f2';
+    }
   });
-  btnEl.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  const studentName = (document.getElementById('quizStudentName')?.value || document.getElementById('epStudent')?.value || '').trim();
+  const studentDept = (document.getElementById('quizStudentDept')?.value || document.getElementById('epDept')?.value || 'குறிப்பிடப்படவில்லை').trim();
+  const resBox = document.getElementById('quizResultBox');
+
+  if (studentName) {
+    recordMcqScoreInSubmissions(studentName, studentDept, weekNum, score, questions.length);
+    resBox.innerHTML = `
+      <div style="font-weight:700; color:#14532d; background:#dcfce7; border:1px solid #86efac; padding:0.65rem 0.8rem; border-radius:8px; font-size:0.85rem;">
+        🎉 ${studentName} — வாரம் ${weekNum} MCQ மதிப்பெண்: <strong>${score} / ${questions.length}</strong><br>
+        ✅ இம்மதிப்பெண் <strong>'மாணவர் ஒப்படைப்பு & மதிப்பெண்'</strong> பட்டியலில் வெற்றிகரமாக இணைக்கப்பட்டது!
+        <div style="margin-top:0.45rem;">
+          <button class="tool-btn" style="background:#fff; border-color:#166534; color:#166534;" onclick="switchViewTab('submissions')">📋 மாணவர் பட்டியலில் பார் →</button>
+        </div>
+      </div>`;
+  } else {
+    resBox.innerHTML = `
+      <div style="font-weight:700; color:#92400e; background:#fef3c7; border:1px solid #fcd34d; padding:0.65rem 0.8rem; border-radius:8px; font-size:0.84rem;">
+        உங்கள் மதிப்பெண்: <strong>${score} / ${questions.length}</strong><br>
+        ⚠️ இம்மதிப்பெண்ணை மாணவர் பட்டியலில் சேர்க்க மேலே உள்ள பெட்டியில் <strong>மாணவர் பெயர் & பதிவு எண்ணை</strong> உள்ளிட்டு மீண்டும் பொத்தானை அழுத்தவும்.
+      </div>`;
+  }
 }
 
-function openPortfolioForCurrentWeek() {
-  const w = COURSE_WEEKS[currentWeekIdx];
-  document.getElementById('epWeek').value = w.title;
-  switchViewTab('portfolio');
+function recordMcqScoreInSubmissions(studentName, studentDept, weekNum, mcqScore, mcqMax) {
+  const list = getStoredSubmissions();
+  const wObj = COURSE_WEEKS.find(w => w.week === weekNum) || COURSE_WEEKS[0];
+
+  const existingIdx = list.findIndex(item =>
+    item.student.trim().toLowerCase() === studentName.toLowerCase() &&
+    Number(item.weekNum) === Number(weekNum)
+  );
+
+  if (existingIdx !== -1) {
+    list[existingIdx].mcqScore = mcqScore;
+    list[existingIdx].mcqMax = mcqMax;
+  } else {
+    list.unshift({
+      id: 'SUB-' + Date.now(),
+      submittedAt: new Date().toLocaleString('ta-IN'),
+      student: studentName,
+      dept: studentDept,
+      weekNum: weekNum,
+      weekTitle: wObj.title,
+      blogTitle: `${wObj.title} (MCQ நிறைவு)`,
+      blogUrl: '',
+      tool: 'வாராந்திர MCQ பயிற்சி',
+      beforePrompt: '-',
+      afterPrompt: '-',
+      source: 'பாடக்குறிப்பு சுயமதிப்பீடு',
+      aiOutput: `வாரம் ${weekNum} பல்தேர்வு வினாக்களில் ${mcqScore}/${mcqMax} மதிப்பெண் பெற்றுள்ளார்.`,
+      reflection: '',
+      mcqScore: mcqScore,
+      mcqMax: mcqMax,
+      score: '',
+      maxScore: weekNum === 9 ? 10 : 2.5,
+      status: 'MCQ முடிந்தது • ஒப்படைப்பு நிலுவை',
+      remarks: ''
+    });
+  }
+  saveStoredSubmissions(list);
 }
 
 // 6. ஒவ்வொரு வாரத்திற்குமான R-C-T-F & வலைப்பூ (Blog) e-Portfolio தரவுகள்
