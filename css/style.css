@@ -71,12 +71,20 @@ body {
   gap: 0.35rem;
 }
 
-.utility-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.35rem;
-  flex-wrap: wrap;
+.utility-links a,
+.utility-links a:link,
+.utility-links a:visited {
+  color: #fde047 !important; /* பளிச்சென்ற மஞ்சள் நிறம் (அல்லது #ffffff என மாற்றினால் வெள்ளை நிறம்) */
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 1;
+  transition: all 0.2s ease;
+}
+
+.utility-links a:hover,
+.utility-links a:active {
+  color: #ffffff !important;
+  text-decoration: underline;
 }
 
 /* 2. முதன்மைத் தலைப்புப் பட்டை (Sticky Glass Header) */
