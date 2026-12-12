@@ -1205,8 +1205,8 @@ function renderSubmissionsTable() {
     statsEl.textContent = `மொத்த ஒப்படைப்புகள்: ${allList.length} | மதிப்பிடப்பட்டவை: ${gradedCount} ${adminMode ? '• (அணுக்கர் நிலை)' : '• (மாணவர் பார்வை நிலை)'}`;
   }
 
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">இதுவரை ஒப்படைப்புகள் எதுவும் பதிவாகவில்லை. <strong>'e-Portfolio & Prompt'</strong> தாவலில் விவரங்களை உள்ளிட்டு <strong>'✅ ஒப்படைப்பைச் சமர்ப்பி'</strong> பொத்தானை அழுத்தவும்.</td></tr>`;
+if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--text-muted);">இதுவரை ஒப்படைப்புகள் எதுவும் பதிவாகவில்லை. <strong>'e-Portfolio & Prompt'</strong> தாவலில் விவரங்களை உள்ளிட்டு <strong>'✅ ஒப்படைப்பைச் சமர்ப்பி'</strong> பொத்தானை அழுத்தவும்.</td></tr>`;
     return;
   }
 
@@ -1214,6 +1214,11 @@ function renderSubmissionsTable() {
     const blogLinkHtml = item.blogUrl
       ? `<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; font-size:0.8rem;">🔗 வலைப்பூ இணைப்பைத் திற ↗</a>`
       : `<span style="font-size:0.78rem; color:var(--text-muted);">இணைப்பு இல்லை</span>`;
+
+    const hasMcq = item.mcqScore !== undefined && item.mcqScore !== '' && item.mcqScore !== null;
+    const mcqBadge = hasMcq
+      ? `<span style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; padding:0.22rem 0.6rem; border-radius:999px; font-weight:700; font-size:0.82rem;">📝 ${item.mcqScore} / ${item.mcqMax || 10}</span>`
+      : `<span style="background:#f3f4f6; color:#6b7280; padding:0.2rem 0.5rem; border-radius:999px; font-size:0.75rem;">எழுதவில்லை</span>`;
 
     const isGraded = item.score !== '' && item.score !== null;
     const scoreBadge = isGraded
@@ -1224,14 +1229,14 @@ function renderSubmissionsTable() {
       ? `<div style="display:flex; gap:0.3rem; align-items:center; margin-top:0.35rem;">
            <input type="number" min="0" max="${item.maxScore}" step="0.25" value="${item.score}" placeholder="0 - ${item.maxScore}"
              onchange="quickUpdateScore('${item.id}', this.value)"
-             style="width:74px; padding:0.3rem 0.45rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
-           <button class="pill-btn primary-pill" style="padding:0.28rem 0.65rem; font-size:0.76rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு & மதிப்பெண்</button>
+             style="width:70px; padding:0.28rem 0.4rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
+           <button class="pill-btn primary-pill" style="padding:0.26rem 0.6rem; font-size:0.75rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு</button>
          </div>`
-      : `<div style="font-size:0.74rem; color:#6b7280; margin-top:0.3rem;">🔒 அணுக்கர் மட்டுமே மதிப்பிட இயலும்</div>`;
+      : `<div style="font-size:0.73rem; color:#6b7280; margin-top:0.3rem;">🔒 அணுக்கர் மட்டும்</div>`;
 
     const actionColHtml = adminMode
       ? `<button class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;" onclick="deleteSubmission('${item.id}')">🗑️ நீக்கு</button>`
-      : `<span style="font-size:0.74rem; color:#6b7280;">🔒 பாதுகாக்கப்பட்டது</span>`;
+      : `<span style="font-size:0.73rem; color:#6b7280;">🔒 பாதுகாக்கப்பட்டது</span>`;
 
     return `
       <tr>
@@ -1247,15 +1252,18 @@ function renderSubmissionsTable() {
         </td>
         <td>
           <div style="font-size:0.82rem; margin-bottom:0.25rem;"><strong>கருவி:</strong> ${item.tool} | <strong>ஆதாரம்:</strong> ${item.source}</div>
-          <div style="font-size:0.8rem; color:#374151; margin-bottom:0.25rem;">${(item.aiOutput || item.reflection || '').slice(0, 95)}...</div>
+          <div style="font-size:0.8rem; color:#374151; margin-bottom:0.25rem;">${(item.aiOutput || item.reflection || '').slice(0, 90)}</div>
           ${blogLinkHtml}
+        </td>
+        <td style="text-align:center;">
+          ${mcqBadge}
         </td>
         <td>
           <div>${scoreBadge}</div>
           ${gradingControlsHtml}
         </td>
         <td>
-          <div style="font-size:0.76rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${item.status}</div>
+          <div style="font-size:0.75rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${item.status}</div>
           ${actionColHtml}
         </td>
       </tr>
