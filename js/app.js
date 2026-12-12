@@ -1511,7 +1511,10 @@ function renderCertRequestsTable() {
 
   tbody.innerHTML = list.map((item, idx) => {
     const statusHtml = item.approved
-      ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${item.sentAt})</span>`
+      ? `<div style="display:flex; flex-direction:column; gap:0.35rem; align-items:flex-start;">
+           <span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${item.sentAt})</span>
+           ${adminMode ? `<button class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.73rem;" onclick="approveAndSendCertificate('${item.id}', this)">🔄 மீண்டும் அனுப்பு</button>` : ''}
+         </div>`
       : adminMode
         ? `<button class="btn-primary" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="approveAndSendCertificate('${item.id}', this)">🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு</button>`
         : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.25rem 0.65rem; border-radius:999px; font-size:0.78rem;">⏳ அணுக்கர் ஒப்புதலுக்காகக் காத்திருக்கிறது</span>`;
@@ -1556,7 +1559,7 @@ async function approveAndSendCertificate(certId, btnEl) {
     await fetch(CERT_APPS_SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         action: 'ISSUE_CERTIFICATE',
         studentName: item.name,
