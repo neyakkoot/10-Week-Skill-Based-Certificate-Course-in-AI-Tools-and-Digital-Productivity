@@ -851,3 +851,292 @@ function closeOverviewModal() {
 selectWeek(0);
 initPortfolioWeekDropdown();
 calculateCourseResult();
+
+// =========================================================================
+// 9. மாணவர் ஒப்படைப்புச் சமர்ப்பிப்பு & மதிப்பெண் வழங்கும் தனிப்பக்க நுட்பம்
+// =========================================================================
+const SUBMISSIONS_STORAGE_KEY = 'skacas_ai_course_submissions_v1';
+const GSHEET_URL_STORAGE_KEY = 'skacas_ai_gsheet_webapp_url';
+let activeGradingSubmissionId = null;
+
+function getStoredSubmissions() {
+  try {
+    const raw = localStorage.getItem(SUBMISSIONS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveStoredSubmissions(list) {
+  try {
+    localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+// 1. மாணவர் ஒப்படைப்பைச் சமர்ப்பித்தல்
+async function submitStudentAssignment() {
+  const sel = document.getElementById('portfolioWeekSelector');
+  const idx = sel ? parseInt(sel.value, 10) : 0;
+  const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
+
+  const studentRaw = document.getElementById('epStudent').value.trim();
+  if (!studentRaw) {
+    alert('தயவுசெய்து மாணவர் பெயர் மற்றும் பதிவு எண்ணை உள்ளிடவும்.');
+    document.getElementById('epStudent').focus();
+    return;
+  }
+
+  const dept = document.getElementById('epDept').value.trim() || 'குறிப்பிடப்படவில்லை';
+  const blogTitle = document.getElementById('epBlogTitle').value.trim() || w.title;
+  const blogUrl = document.getElementById('epBlogUrl').value.trim() || '';
+  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini';
+  const beforePrompt = document.getElementById('epBeforePrompt').value.trim() || '';
+  const afterPrompt = document.getElementById('generatedPromptOutput').textContent.trim();
+  const source = document.getElementById('epSource').value.trim() || 'குறிப்பிடப்படவில்லை';
+  const aiOutput = document.getElementById('epAiOutput').value.trim() || '';
+  const reflection = document.getElementById('epReflection').value.trim() || '';
+
+  const newEntry = {
+    id: 'SUB-' + Date.now(),
+    submittedAt: new Date().toLocaleString('ta-IN'),
+    student: studentRaw,
+    dept: dept,
+    weekNum: w.week,
+    weekTitle: w.title,
+    blogTitle: blogTitle,
+    blogUrl: blogUrl,
+    tool: tool,
+    beforePrompt: beforePrompt,
+    afterPrompt: afterPrompt,
+    source: source,
+    aiOutput: aiOutput,
+    reflection: reflection,
+    score: '',
+    maxScore: w.week === 9 ? 10 : 2.5,
+    status: 'மதிப்பீட்டிற்குக் காத்திருக்கிறது',
+    remarks: ''
+  };
+
+  const list = getStoredSubmissions();
+  list.unshift(newEntry);
+  saveStoredSubmissions(list);
+
+  // Google Sheet Web App இணைக்கப்பட்டிருந்தால் அங்கேயும் அனுப்புதல்
+  const gsheetUrl = localStorage.getItem(GSHEET_URL_STORAGE_KEY);
+  if (gsheetUrl) {
+    try {
+      await fetch(gsheetUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newEntry)
+      });
+    } catch (e) {}
+  }
+
+  const statusEl = document.getElementById('bloggerAutoStatus');
+  if (statusEl) {
+    statusEl.innerHTML = `✅ <strong>${studentRaw}</strong> அவர்களின் <strong>வாரம் ${w.week}</strong> ஒப்படைப்பு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது! <button class="tool-btn" style="margin-left:0.5rem; background:#dcfce7; border-color:#166534;" onclick="switchViewTab('submissions')">📋 ஒப்படைப்புப் பட்டியலைப் பார் →</button>`;
+  }
+
+  // நேரடியாக ஒப்படைப்பு & மதிப்பெண் பக்கத்தைத் திறந்து காட்டுதல்
+  switchViewTab('submissions');
+}
+
+// 2. ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணையை வரைதல்
+function renderSubmissionsTable() {
+  const tbody = document.getElementById('submissionsTableBody');
+  if (!tbody) return;
+
+  const weekFilter = document.getElementById('filterSubWeek')?.value || 'all';
+  const query = (document.getElementById('searchSubStudent')?.value || '').trim().toLowerCase();
+  const allList = getStoredSubmissions();
+
+  const filtered = allList.filter(item => {
+    const matchWeek = weekFilter === 'all' || String(item.weekNum) === weekFilter;
+    const matchText = !query ||
+      item.student.toLowerCase().includes(query) ||
+      item.dept.toLowerCase().includes(query) ||
+      item.blogTitle.toLowerCase().includes(query);
+    return matchWeek && matchText;
+  });
+
+  const gradedCount = allList.filter(i => i.score !== '' && i.score !== null).length;
+  const statsEl = document.getElementById('submissionSummaryStats');
+  if (statsEl) {
+    statsEl.textContent = `மொத்த ஒப்படைப்புகள்: ${allList.length} | மதிப்பிடப்பட்டவை: ${gradedCount}`;
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">இதுவரை ஒப்படைப்புகள் எதுவும் பதிவாகவில்லை. <strong>'e-Portfolio & Prompt'</strong> தாவலில் விவரங்களை உள்ளிட்டு <strong>'✅ ஒப்படைப்பைச் சமர்ப்பி'</strong> பொத்தானை அழுத்தவும்.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((item, idx) => {
+    const blogLinkHtml = item.blogUrl
+      ? `<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; font-size:0.8rem;">🔗 வலைப்பூ இணைப்பைத் திற ↗</a>`
+      : `<span style="font-size:0.78rem; color:var(--text-muted);">இணைப்பு இல்லை</span>`;
+
+    const isGraded = item.score !== '' && item.score !== null;
+    const scoreBadge = isGraded
+      ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.2rem 0.55rem; border-radius:999px; font-weight:700;">${item.score} / ${item.maxScore}</span>`
+      : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.76rem;">மதிப்பிடப்படவில்லை</span>`;
+
+    return `
+      <tr>
+        <td><strong>${idx + 1}</strong></td>
+        <td>
+          <strong>${item.student}</strong><br>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${item.dept}</span><br>
+          <span style="font-size:0.73rem; color:#6b7280;">🕒 ${item.submittedAt}</span>
+        </td>
+        <td>
+          <span class="badge">வாரம் ${item.weekNum}</span><br>
+          <strong style="font-size:0.85rem;">${item.blogTitle}</strong>
+        </td>
+        <td>
+          <div style="font-size:0.82rem; margin-bottom:0.25rem;"><strong>கருவி:</strong> ${item.tool} | <strong>ஆதாரம்:</strong> ${item.source}</div>
+          <div style="font-size:0.8rem; color:#374151; margin-bottom:0.25rem;">${(item.aiOutput || item.reflection || '').slice(0, 95)}...</div>
+          ${blogLinkHtml}
+        </td>
+        <td>
+          <div style="margin-bottom:0.4rem;">${scoreBadge}</div>
+          <div style="display:flex; gap:0.3rem; align-items:center;">
+            <input type="number" min="0" max="${item.maxScore}" step="0.25" value="${item.score}" placeholder="0 - ${item.maxScore}"
+              onchange="quickUpdateScore('${item.id}', this.value)"
+              style="width:78px; padding:0.3rem 0.45rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
+            <button class="pill-btn primary-pill" style="padding:0.28rem 0.65rem; font-size:0.76rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு & மதிப்பெண்</button>
+          </div>
+        </td>
+        <td>
+          <div style="font-size:0.76rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${item.status}</div>
+          <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b;" onclick="deleteSubmission('${item.id}')">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// 3. அட்டவணையிலிருந்தே விரைவாக மதிப்பெண் இடுதல்
+function quickUpdateScore(id, val) {
+  const list = getStoredSubmissions();
+  const idx = list.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  list[idx].score = val === '' ? '' : parseFloat(val);
+  if (val !== '') {
+    list[idx].status = 'மதிப்பிடப்பட்டது (Evaluated)';
+  }
+  saveStoredSubmissions(list);
+  renderSubmissionsTable();
+}
+
+// 4. தனிச் சாளரத்தில் (Modal) மாணவரின் முழு ஒப்படைப்பைத் திறந்து மதிப்பெண் வழங்குதல்
+function openSubmissionDetail(id) {
+  const list = getStoredSubmissions();
+  const item = list.find(i => i.id === id);
+  if (!item) return;
+
+  activeGradingSubmissionId = id;
+  const contentBox = document.getElementById('modalSubmissionContent');
+  contentBox.innerHTML = `
+    <div style="background:var(--parchment); padding:0.9rem 1.1rem; border-radius:8px; border:1px solid var(--border);">
+      <p><strong>👤 மாணவர் பெயர் & பதிவு எண்:</strong> ${item.student} (${item.dept})</p>
+      <p><strong>📅 வாரம் & தலைப்பு:</strong> ${item.weekTitle} — <em>${item.blogTitle}</em></p>
+      <p><strong>🔗 வலைப்பூ இணைப்பு:</strong> ${item.blogUrl ? `<a href="${item.blogUrl}" target="_blank">${item.blogUrl} ↗</a>` : 'வழங்கப்படவில்லை'}</p>
+      <p><strong>🤖 பயன்படுத்திய AI கருவி:</strong> ${item.tool}</p>
+      <hr style="margin:0.6rem 0; border:0; border-top:1px solid var(--border);" />
+      <p><strong>திருத்தத்திற்கு முன் Prompt:</strong> <code>${item.beforePrompt || '-'}</code></p>
+      <p style="margin-top:0.4rem;"><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong></p>
+      <pre style="background:#fff; padding:0.65rem; border-left:3.5px solid var(--accent); border-radius:5px; white-space:pre-wrap; font-size:0.84rem;">${item.afterPrompt}</pre>
+      <p style="margin-top:0.5rem;"><strong>📚 சரிபார்க்கப் பயன்படுத்திய மூல ஆதாரம்:</strong> ${item.source}</p>
+      <p style="margin-top:0.4rem;"><strong>📝 AI வெளியீடு & மாணவர் செய்த திருத்தங்கள்:</strong><br>${item.aiOutput || '-'}</p>
+      <p style="margin-top:0.4rem;"><strong>💡 சுயபரிசீலனைக் குறிப்பு:</strong><br>${item.reflection || '-'}</p>
+    </div>
+  `;
+
+  document.getElementById('gradeScoreInput').max = item.maxScore;
+  document.getElementById('gradeScoreInput').value = item.score;
+  document.getElementById('gradeStatusSelect').value = item.status;
+  document.getElementById('gradeRemarksInput').value = item.remarks || '';
+  document.getElementById('submissionDetailModal').classList.add('open');
+}
+
+function closeSubmissionModal() {
+  document.getElementById('submissionDetailModal').classList.remove('open');
+  activeGradingSubmissionId = null;
+}
+
+function saveSubmissionGrade() {
+  if (!activeGradingSubmissionId) return;
+  const list = getStoredSubmissions();
+  const idx = list.findIndex(i => i.id === activeGradingSubmissionId);
+  if (idx === -1) return;
+
+  const rawScore = document.getElementById('gradeScoreInput').value;
+  list[idx].score = rawScore === '' ? '' : parseFloat(rawScore);
+  list[idx].status = document.getElementById('gradeStatusSelect').value;
+  list[idx].remarks = document.getElementById('gradeRemarksInput').value.trim();
+
+  saveStoredSubmissions(list);
+  closeSubmissionModal();
+  renderSubmissionsTable();
+}
+
+function deleteSubmission(id) {
+  if (!confirm('இந்த ஒப்படைப்புப் பதிவை நீக்க வேண்டுமா?')) return;
+  const list = getStoredSubmissions().filter(i => i.id !== id);
+  saveStoredSubmissions(list);
+  renderSubmissionsTable();
+}
+
+// 5. மதிப்பெண் பட்டியலை Excel / CSV கோப்பாகப் பதிவிறக்குதல்
+function exportSubmissionsCSV() {
+  const list = getStoredSubmissions();
+  if (list.length === 0) {
+    alert('பதிவிறக்குவதற்கு ஒப்படைப்புகள் எதுவும் இல்லை.');
+    return;
+  }
+  const headers = ['வ.எண்', 'சமர்ப்பித்த நேரம்', 'மாணவர் பெயர் & பதிவு எண்', 'துறை', 'வாரம்', 'தலைப்பு', 'வலைப்பூ இணைப்பு', 'AI கருவி', 'மூல ஆதாரம்', 'மதிப்பெண்', 'அதிகபட்ச மதிப்பெண்', 'நிலை', 'கருத்து'];
+  const rows = list.map((item, idx) => [
+    idx + 1,
+    item.submittedAt,
+    item.student,
+    item.dept,
+    `வாரம் ${item.weekNum}`,
+    item.blogTitle,
+    item.blogUrl,
+    item.tool,
+    item.source,
+    item.score,
+    item.maxScore,
+    item.status,
+    item.remarks
+  ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `AI_Course_Submissions_Marks_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+}
+
+function toggleCloudSyncSettings() {
+  const box = document.getElementById('cloudSyncBox');
+  if (!box) return;
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  const saved = localStorage.getItem(GSHEET_URL_STORAGE_KEY) || '';
+  document.getElementById('googleSheetWebAppUrl').value = saved;
+}
+
+function saveGoogleSheetUrl() {
+  const url = document.getElementById('googleSheetWebAppUrl').value.trim();
+  if (url) {
+    localStorage.setItem(GSHEET_URL_STORAGE_KEY, url);
+    alert('Google Sheet Web App இணைப்பு சேமிக்கப்பட்டது!');
+  } else {
+    localStorage.removeItem(GSHEET_URL_STORAGE_KEY);
+    alert('Google Sheet இணைப்பு நீக்கப்பட்டது.');
+  }
+}
