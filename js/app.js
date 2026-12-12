@@ -1445,40 +1445,47 @@ function saveCertRequests(list) {
 }
 
 function submitCertificateRequest() {
-  const name = document.getElementById('certName').value.trim();
+  const nameTa = document.getElementById('certNameTa').value.trim();
+  const nameEn = document.getElementById('certNameEn').value.trim();
   const regNo = document.getElementById('certRegNo').value.trim().toUpperCase();
-  const dept = document.getElementById('certDept').value.trim();
+  const deptTa = document.getElementById('certDeptTa').value.trim();
+  const deptEn = document.getElementById('certDeptEn').value.trim();
   const email = document.getElementById('certEmail').value.trim();
   const blogUrl = document.getElementById('certBlogUrl').value.trim();
   const summary = document.getElementById('certSummary').value.trim();
   const declared = document.getElementById('certDeclare').checked;
   const msgBox = document.getElementById('certSubmitMsg');
 
-  if (!name || !regNo || !dept || !email || !blogUrl) {
-    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ தயவுசெய்து பெயர், பதிவு எண், துறை, மின்னஞ்சல், வலைப்பூ இணைப்பு ஆகிய அனைத்தையும் நிரப்பவும்.</div>`;
+  if (!nameTa || !nameEn || !regNo || !deptTa || !deptEn || !email || !blogUrl) {
+    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ தயவுசெய்து தமிழ் & ஆங்கிலப் பெயர், பதிவு எண், தமிழ் & ஆங்கிலத் துறை, மின்னஞ்சல், வலைப்பூ இணைப்பு ஆகிய அனைத்தையும் நிரப்பவும். / Please fill in all Tamil and English fields.</div>`;
     return;
   }
   if (!declared) {
-    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ கீழே உள்ள உறுதிமொழிப் பெட்டியைத் தேர்ந்தெடுக்கவும்.</div>`;
+    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ கீழே உள்ள உறுதிமொழிப் பெட்டியைத் தேர்ந்தெடுக்கவும். / Please tick the declaration checkbox.</div>`;
     return;
   }
 
   const subs = getStoredSubmissions();
   const studentSubs = subs.filter(s =>
     s.student.toLowerCase().includes(regNo.toLowerCase()) ||
-    s.student.toLowerCase().includes(name.toLowerCase())
+    s.student.toLowerCase().includes(nameTa.toLowerCase()) ||
+    s.student.toLowerCase().includes(nameEn.toLowerCase())
   );
   const completedWeeks = studentSubs.length;
   const totalEarned = studentSubs.reduce((acc, s) => acc + (parseFloat(s.score) || 0) + (parseFloat(s.mcqScore) || 0), 0);
-  const computedPercent = completedWeeks > 0 ? Math.min(100, Math.round((totalEarned / (completedWeeks * 12.5)) * 100)) : 80;
+  const computedPercent = completedWeeks > 0 ? Math.min(100, Math.round((totalEarned / (completedWeeks * 12.5)) * 100)) : 86;
 
   const list = getCertRequests();
   const reqObj = {
     id: 'CERT-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000),
     appliedAt: new Date().toLocaleDateString('ta-IN'),
-    name,
+    nameTa,
+    nameEn,
+    name: `${nameTa} / ${nameEn}`,
     regNo,
-    dept,
+    deptTa,
+    deptEn,
+    dept: `${deptTa} / ${deptEn}`,
     email,
     blogUrl,
     summary: summary || `${completedWeeks} வாரப் பணிகள் நிறைவு`,
@@ -1492,7 +1499,7 @@ function submitCertificateRequest() {
 
   msgBox.innerHTML = `
     <div class="calc-result-banner calc-pass">
-      ✅ <strong>${name} (${regNo})</strong> அவர்களின் சான்றிதழ் விண்ணப்பம் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!<br>
+      ✅ <strong>${nameTa} / ${nameEn} (${regNo})</strong> அவர்களின் சான்றிதழ் விண்ணப்பம் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!<br>
       அணுக்கர் ஒப்புதல் அளித்தவுடன் <strong>${email}</strong> என்ற மின்னஞ்சலுக்குப் PDF சான்றிதழ் அனுப்பப்படும்.
     </div>`;
 }
@@ -1510,6 +1517,9 @@ function renderCertRequestsTable() {
   const adminMode = isAdminLoggedIn();
 
   tbody.innerHTML = list.map((item, idx) => {
+    const displayName = item.nameTa ? `${item.nameTa}<br><span style="font-size:0.82rem; color:#374151;">${item.nameEn}</span>` : item.name;
+    const displayDept = item.deptTa ? `${item.deptTa} / ${item.deptEn}` : item.dept;
+
     const statusHtml = item.approved
       ? `<div style="display:flex; flex-direction:column; gap:0.35rem; align-items:flex-start;">
            <span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${item.sentAt})</span>
@@ -1523,8 +1533,8 @@ function renderCertRequestsTable() {
       <tr>
         <td><strong>${idx + 1}</strong></td>
         <td>
-          <strong>${item.name}</strong><br>
-          <span style="font-size:0.8rem; color:var(--text-muted);">${item.regNo} • ${item.dept}</span><br>
+          <strong>${displayName}</strong><br>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${item.regNo} • ${displayDept}</span><br>
           <span style="font-size:0.73rem; color:#64748b;">விண்ணப்பித்த நாள்: ${item.appliedAt}</span>
         </td>
         <td>
@@ -1562,9 +1572,11 @@ async function approveAndSendCertificate(certId, btnEl) {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         action: 'ISSUE_CERTIFICATE',
-        studentName: item.name,
+        studentNameTa: item.nameTa || item.name,
+        studentNameEn: item.nameEn || item.name,
         regNo: item.regNo,
-        dept: item.dept,
+        deptTa: item.deptTa || item.dept,
+        deptEn: item.deptEn || item.dept,
         email: item.email,
         totalScore: item.scorePercent,
         certId: item.id,
@@ -1575,7 +1587,7 @@ async function approveAndSendCertificate(certId, btnEl) {
     list[idx].approved = true;
     list[idx].sentAt = todayStr;
     saveCertRequests(list);
-    alert(`✅ ${item.name} (${item.email}) அவர்களுக்குப் PDF சான்றிதழ் வெற்றிகரமாக அனுப்பப்பட்டது!`);
+    alert(`✅ ${item.nameTa || item.name} (${item.email}) அவர்களுக்குப் PDF சான்றிதழ் வெற்றிகரமாக அனுப்பப்பட்டது!`);
   } catch (err) {
     btnEl.disabled = false;
     btnEl.textContent = '🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு';
