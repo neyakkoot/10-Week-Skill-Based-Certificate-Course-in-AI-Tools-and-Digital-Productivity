@@ -60,32 +60,23 @@ body {
 .college-sub-strip {
   background: linear-gradient(90deg, var(--primary-dark), var(--primary));
   color: #fef3c7;
-  font-size: 0.78rem;
-  padding: 0.42rem 1rem;
+  font-size: 0.82rem;
+  padding: 0.55rem 1rem;
   border-radius: 10px 10px 0 0;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  text-align: center;
+  gap: 0.35rem;
 }
 
 .utility-links {
   display: flex;
-  gap: 1.1rem;
+  justify-content: center;
+  align-items: center;
+  gap: 1.35rem;
   flex-wrap: wrap;
-}
-
-.utility-links a {
-  color: #fffbeb;
-  text-decoration: none;
-  font-weight: 500;
-  opacity: 0.92;
-  transition: opacity 0.2s;
-}
-.utility-links a:hover {
-  opacity: 1;
-  text-decoration: underline;
 }
 
 /* 2. முதன்மைத் தலைப்புப் பட்டை (Sticky Glass Header) */
