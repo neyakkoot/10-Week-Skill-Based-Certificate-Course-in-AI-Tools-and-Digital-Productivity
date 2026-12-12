@@ -29,16 +29,31 @@ body {
   padding: 0 clamp(0.85rem, 2.5vw, 1.75rem);
 }
 
-/* 1. Top Utility Bar */
-.top-utility-bar {
+/* 1. College Header Banner */
+.college-top-banner {
+  background: #ffffff;
+  border-bottom: 2px solid var(--gold);
+}
+
+.college-banner-inner {
+  padding-top: 0.45rem;
+  padding-bottom: 0;
+}
+
+.college-header-img {
+  width: 100%;
+  max-height: 115px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.45rem;
+}
+
+.college-sub-strip {
   background: var(--primary-dark);
   color: #fde68a;
   font-size: 0.78rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.35);
-}
-
-.utility-inner {
+  padding: 0.38rem 0.85rem;
+  border-radius: 8px 8px 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
