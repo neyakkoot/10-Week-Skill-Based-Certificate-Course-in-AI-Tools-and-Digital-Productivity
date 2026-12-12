@@ -312,10 +312,11 @@ function switchViewTab(tabName) {
     calculateCourseResult();
   }
   if (tabName === 'submissions') {
-  renderSubmissionsTable();
-}
-if (tabName === 'certificate') {
-  renderCertRequestsTable();
+    renderSubmissionsTable();
+  }
+  if (tabName === 'certificate') {
+    renderCertRequestsTable();
+  }
 }
 
 // 2. Hero அட்டை வழியே குறிப்பிட்ட வாரத்திற்குச் செல்லுதல்
