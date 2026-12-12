@@ -1156,7 +1156,17 @@ async function submitStudentAssignment() {
   };
 
   const list = getStoredSubmissions();
-  list.unshift(newEntry);
+  const existingIdx = list.findIndex(item =>
+    item.student.trim().toLowerCase() === studentRaw.toLowerCase() &&
+    Number(item.weekNum) === Number(w.week)
+  );
+  if (existingIdx !== -1) {
+    newEntry.mcqScore = list[existingIdx].mcqScore ?? '';
+    newEntry.mcqMax = list[existingIdx].mcqMax ?? 10;
+    list[existingIdx] = newEntry;
+  } else {
+    list.unshift(newEntry);
+  }
   saveStoredSubmissions(list);
 
   const gsheetUrl = localStorage.getItem(GSHEET_URL_STORAGE_KEY);
