@@ -486,39 +486,240 @@ function openPortfolioForCurrentWeek() {
   switchViewTab('portfolio');
 }
 
-// 6. R-C-T-F கட்டளை உருவாக்கி & e-Portfolio பதிவு உருவாக்கி
+// 6. ஒவ்வொரு வாரத்திற்குமான R-C-T-F & வலைப்பூ (Blog) e-Portfolio தரவுகள்
+const WEEKLY_PORTFOLIO_PRESETS = [
+  {
+    week: 1,
+    role: 'Act as a patient computer science professor',
+    context: 'I am a Tamil-medium background college student learning AI for the first time',
+    task: 'Explain the difference between AI, Generative AI, and LLM in simple English with Tamil meanings',
+    format: 'Present in 5 short bullet points with one daily-life example',
+    beforePrompt: 'What is AI?',
+    blogTitle: 'வாரம் 1: செய்யறிவு (AI, GenAI & LLM) அறிமுகமும் இருமொழி ஒப்பீடும்',
+    labels: 'AI Course, Week 1, AI Literacy, e-Portfolio, SKACAS'
+  },
+  {
+    week: 2,
+    role: 'Act as a friendly science professor',
+    context: 'I am a Tamil-medium student studying B.Sc. in English medium',
+    task: 'Explain Photosynthesis in simple English with Tamil meanings for difficult words',
+    format: 'Present in 5 bullet points with one daily-life example',
+    beforePrompt: 'Explain Photosynthesis',
+    blogTitle: 'வாரம் 2: R-C-T-F கட்டளை வடிவமைப்பும் இருமொழிப் பாலம் பயிற்சியும்',
+    labels: 'AI Course, Week 2, Prompt Engineering, RCTF, e-Portfolio'
+  },
+  {
+    week: 3,
+    role: 'Act as an encouraging English language trainer',
+    context: 'I am a college student improving my academic English writing and speaking skills',
+    task: 'Check grammar in my English paragraph, rewrite it clearly, and explain each correction in Tamil',
+    format: 'Provide: 1) Corrected Paragraph, 2) Tamil Explanation List, 3) 5 Academic Words with meanings',
+    beforePrompt: 'Correct my English grammar',
+    blogTitle: 'வாரம் 3: செய்யறிவு வழி ஆங்கில இலக்கணத் திருத்தமும் சொற்களஞ்சியப் பெருக்கமும்',
+    labels: 'AI Course, Week 3, English Skills, Vocabulary, e-Portfolio'
+  },
+  {
+    week: 4,
+    role: 'Act as an experienced university subject mentor',
+    context: 'I am preparing for my semester examination from an English textbook',
+    task: 'Explain the core concept of the textbook passage in simple Tamil and create exam study notes',
+    format: 'Give Tamil summary, 5 exam key points in simple English, and 5 practice MCQs with answers',
+    beforePrompt: 'Summarize this chapter',
+    blogTitle: 'வாரம் 4: பாடப்பகுதி எளிமைப்படுத்தலும் மாதிரி வினாவிடை (Quiz) உருவாக்கமும்',
+    labels: 'AI Course, Week 4, Exam Preparation, Study Notes, e-Portfolio'
+  },
+  {
+    week: 5,
+    role: 'Act as an academic research guide using Google NotebookLM',
+    context: 'I have uploaded my subject PDF notes to analyze key concepts without hallucination',
+    task: 'Summarize the uploaded PDF into 3 main sections and extract a bilingual glossary',
+    format: '3 structured headings in simple English + a 10-word glossary table with Tamil meanings',
+    beforePrompt: 'Tell me about this PDF',
+    blogTitle: 'வாரம் 5: Google NotebookLM வழி ஆய்வுக் குறிப்புகளும் ஒலிச் சுருக்கமும்',
+    labels: 'AI Course, Week 5, NotebookLM, Research Skills, e-Portfolio'
+  },
+  {
+    week: 6,
+    role: 'Act as a presentation and spreadsheet productivity coach',
+    context: 'I am preparing a college seminar presentation and analyzing student marks in Google Sheets',
+    task: 'Create a 6-slide seminar outline with Tamil-mixed English speaker notes and Sheets formulas',
+    format: 'Slide-by-slide bullet outline + exact SUM, AVERAGE, and IF formulas for Google Sheets',
+    beforePrompt: 'Make a PPT and Excel formula',
+    blogTitle: 'வாரம் 6: கருத்தரங்க விளக்கக்காட்சி (PPT) மற்றும் Google Sheets சூத்திரப் பயிற்சி',
+    labels: 'AI Course, Week 6, Google Slides, Google Sheets, e-Portfolio'
+  },
+  {
+    week: 7,
+    role: 'Act as a business communication and web coding instructor',
+    context: 'I am a college student drafting a formal internship email and building my first HTML webpage',
+    task: 'Write a polite formal email to an HR Manager and generate clean HTML code for a student portfolio',
+    format: 'Formal email with Subject line + complete HTML code with simple Tamil explanations for each tag',
+    beforePrompt: 'Write email and HTML page',
+    blogTitle: 'வாரம் 7: முறையான மின்னஞ்சல் தொடர்பாடலும் தனிப்பட்ட HTML இணையப்பக்க உருவாக்கமும்',
+    labels: 'AI Course, Week 7, Formal Email, HTML Coding, e-Portfolio'
+  },
+  {
+    week: 8,
+    role: 'Act as a career counselor and HR interviewer',
+    context: 'I am a final-year/college fresher preparing an ATS-friendly resume and attending an interview',
+    task: 'Create a clean 1-page ATS resume using strong action verbs and conduct a 3-question mock interview',
+    format: 'Structured 1-page ATS resume outline + 3 interview questions with improvement feedback',
+    beforePrompt: 'Make my resume',
+    blogTitle: 'வாரம் 8: ATS சுயவிவரக் குறிப்பு (Resume) மற்றும் மாதிரி நேர்காணல் (Mock Interview)',
+    labels: 'AI Course, Week 8, ATS Resume, Mock Interview, e-Portfolio'
+  },
+  {
+    week: 9,
+    role: 'Act as a seminar presentation evaluator',
+    context: 'I am presenting my best e-Portfolio activity in the Week 9 Internal Assessment seminar',
+    task: 'Draft a 3-minute seminar script explaining my prompt, AI output, textbook verification, and edits',
+    format: 'Introduction, Tool & Prompt Demo, Fact Verification Proof, and Conclusion in simple English',
+    beforePrompt: 'Give seminar speech',
+    blogTitle: 'வாரம் 9: அக மதிப்பீடு – e-Portfolio கருத்தரங்கச் செயல்விளக்க அறிக்கை',
+    labels: 'AI Course, Week 9, Internal Assessment, Seminar, e-Portfolio'
+  },
+  {
+    week: 10,
+    role: 'Act as an external practical examiner',
+    context: 'I am preparing for the Week 10 External Practical Examination and Viva Voce',
+    task: 'Review my practical tasks (PPT, Formal Email, ATS Resume) and ask 5 Viva Voce questions',
+    format: 'Checklist of practical deliverables + 5 Viva questions with concise bilingual answers',
+    beforePrompt: 'Viva questions for AI course',
+    blogTitle: 'வாரம் 10: புற மதிப்பீடு – இறுதிச் செயல்முறைத் தேர்வு & வாய்மொழித் தேர்வு (Viva)',
+    labels: 'AI Course, Week 10, External Assessment, Viva Voce, e-Portfolio'
+  }
+];
+
+function initPortfolioWeekDropdown() {
+  const sel = document.getElementById('portfolioWeekSelector');
+  if (!sel) return;
+  sel.innerHTML = COURSE_WEEKS.map((w, idx) =>
+    `<option value="${idx}">${w.title}</option>`
+  ).join('');
+  onPortfolioWeekChange();
+}
+
+function onPortfolioWeekChange() {
+  const sel = document.getElementById('portfolioWeekSelector');
+  const idx = sel ? parseInt(sel.value, 10) : currentWeekIdx;
+  const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
+  const preset = WEEKLY_PORTFOLIO_PRESETS[idx] || WEEKLY_PORTFOLIO_PRESETS[0];
+
+  document.getElementById('rctfDynamicHeading').textContent = `🛠️ 1. வாரம் ${w.week} – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்`;
+  document.getElementById('blogDynamicHeading').textContent = `🌐 2. வாரம் ${w.week} – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி`;
+  document.getElementById('selectedWeekGoalBox').textContent = w.portfolioTask;
+
+  document.getElementById('rctfRole').value = preset.role;
+  document.getElementById('rctfContext').value = preset.context;
+  document.getElementById('rctfTask').value = preset.task;
+  document.getElementById('rctfFormat').value = preset.format;
+
+  document.getElementById('epBlogTitle').value = preset.blogTitle;
+  document.getElementById('epLabels').value = preset.labels;
+  document.getElementById('epBeforePrompt').value = preset.beforePrompt;
+
+  generateRctfPrompt();
+}
+
+function openPortfolioForCurrentWeek() {
+  switchViewTab('portfolio');
+  const sel = document.getElementById('portfolioWeekSelector');
+  if (sel) {
+    sel.value = String(currentWeekIdx);
+    onPortfolioWeekChange();
+  }
+}
+
 function generateRctfPrompt() {
   const r = document.getElementById('rctfRole').value.trim();
   const c = document.getElementById('rctfContext').value.trim();
-  const t = document.getElementById('rctfTask').value.trim() || 'Explain the selected topic in simple English with Tamil meanings for difficult words';
+  const t = document.getElementById('rctfTask').value.trim();
   const f = document.getElementById('rctfFormat').value.trim();
 
   const fullPrompt = `${r}. ${c}. ${t}. ${f}.`;
   document.getElementById('generatedPromptOutput').textContent = fullPrompt;
 }
 
-function generatePortfolioRecord() {
+function generateBlogPortfolioPost(mode = 'text') {
+  const sel = document.getElementById('portfolioWeekSelector');
+  const idx = sel ? parseInt(sel.value, 10) : 0;
+  const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
+
   const student = document.getElementById('epStudent').value.trim() || '[மாணவர் பெயர் / பதிவு எண்]';
-  const week = document.getElementById('epWeek').value.trim() || COURSE_WEEKS[currentWeekIdx].title;
-  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini';
-  const source = document.getElementById('epSource').value.trim() || '[பாடநூல் / நம்பகமான ஆதாரம்]';
-  const reflection = document.getElementById('epReflection').value.trim() || '[கற்றுக்கொண்டது மற்றும் செய்த திருத்தங்கள்]';
-  const promptUsed = document.getElementById('generatedPromptOutput').textContent.trim();
+  const dept = document.getElementById('epDept').value.trim() || '[துறை & வகுப்பு]';
+  const blogTitle = document.getElementById('epBlogTitle').value.trim() || w.title;
+  const blogUrl = document.getElementById('epBlogUrl').value.trim() || '[மாணவரின் வலைப்பூ இணைப்பு]';
+  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini / ChatGPT';
+  const labels = document.getElementById('epLabels').value.trim() || `AI Course, Week ${w.week}`;
+  const beforePrompt = document.getElementById('epBeforePrompt').value.trim() || '[சாதாரண Prompt]';
+  const afterPrompt = document.getElementById('generatedPromptOutput').textContent.trim();
+  const source = document.getElementById('epSource').value.trim() || '[சரிபார்க்கப் பயன்படுத்திய பாடநூல் / இணைய ஆதாரம்]';
+  const aiOutput = document.getElementById('epAiOutput').value.trim() || '[AI வழங்கிய வெளியீடு மற்றும் மாணவர் செய்த திருத்தங்கள்]';
+  const reflection = document.getElementById('epReflection').value.trim() || '[கற்றுக்கொண்டது மற்றும் அடுத்தமுறை மேம்படுத்த வேண்டியது]';
 
-  const record = `==================================================
-e-Portfolio வாராந்திரச் செயல்பாட்டுப் பதிவு
-==================================================
-1. மாணவர் விவரம் : ${student}
-2. வாரம் & தலைப்பு : ${week}
-3. AI கருவி       : ${tool}
-4. உள்ளிட்ட Prompt :
-   ${promptUsed}
-5. மூல ஆதாரச் சரிபார்ப்பு : ${source}
-6. திருத்தங்கள் & சுயபரிசீலனை :
+  if (mode === 'html') {
+    const htmlPost = `<!-- Blogger HTML View-இல் ஒட்ட வேண்டிய குறியீடு -->
+<div style="font-family: 'Noto Sans Tamil', sans-serif; line-height: 1.8; border: 1px solid #e5dccb; border-top: 4px solid #8b1e1e; border-radius: 10px; padding: 18px; background: #fffdf9;">
+  <h2 style="color: #8b1e1e; margin-top: 0;">${blogTitle}</h2>
+  <p><strong>மாணவர் பெயர் &amp; பதிவு எண்:</strong> ${student} | <strong>துறை:</strong> ${dept}</p>
+  <p><strong>பாடநெறி:</strong> செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் (10-Week Skill-Based Certificate Course)</p>
+  <p><strong>கற்றல் நோக்கம்:</strong> ${w.portfolioTask}</p>
+  <hr style="border: 0; border-top: 1px solid #e5dccb;" />
+  <h3>1. பயன்படுத்திய AI கருவி &amp; கட்டளை வடிவமைப்பு (R-C-T-F Prompt)</h3>
+  <ul>
+    <li><strong>பயன்படுத்திய AI கருவி:</strong> ${tool}</li>
+    <li><strong>திருத்தத்திற்கு முன் (சாதாரண Prompt):</strong> <code>${beforePrompt}</code></li>
+    <li><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong><br /><blockquote style="background:#faf6ee; padding:10px; border-left:4px solid #d97706;">${afterPrompt}</blockquote></li>
+  </ul>
+  <h3>2. AI வெளியீடு, மூல ஆதாரச் சரிபார்ப்பு &amp; திருத்தங்கள்</h3>
+  <ul>
+    <li><strong>சரிபார்க்கப் பயன்படுத்திய நம்பகமான ஆதாரம்:</strong> ${source}</li>
+    <li><strong>AI வெளியீடு &amp; செய்த திருத்தங்கள்:</strong> ${aiOutput}</li>
+  </ul>
+  <h3>3. சுயபரிசீலனைக் குறிப்பு (Self-Reflection)</h3>
+  <p>${reflection}</p>
+  <p style="font-size: 0.85rem; color: #5c5146;"><strong>வகைச்சொற்கள் (Labels):</strong> ${labels} | <strong>வலைப்பூ:</strong> ${blogUrl}</p>
+</div>`;
+    document.getElementById('portfolioOutputBox').textContent = htmlPost;
+    return;
+  }
+
+  const textPost = `================================================================
+வலைப்பூ இடுகைத் தலைப்பு (Blog Post Title):
+${blogTitle}
+
+வகைச்சொற்கள் (Labels / Tags): ${labels}
+================================================================
+
+1. மாணவர் விவரங்கள்:
+   • பெயர் & பதிவு எண் : ${student}
+   • துறை & வகுப்பு   : ${dept}
+   • வலைப்பூ இணைப்பு   : ${blogUrl}
+
+2. வார எண் & கற்றல் நோக்கம்:
+   • வாரம்            : ${w.title}
+   • கற்றல் நோக்கம்    : ${w.portfolioTask}
+
+3. AI கருவி & கட்டளை வடிவமைப்பு (R-C-T-F Prompt):
+   • பயன்படுத்திய கருவி : ${tool}
+   • திருத்தத்திற்கு முன் (சாதாரண Prompt):
+     "${beforePrompt}"
+   • திருத்தத்திற்குப் பின் (R-C-T-F Prompt):
+     "${afterPrompt}"
+
+4. மூல ஆதாரச் சரிபார்ப்பு & திருத்தங்கள்:
+   • சரிபார்க்கப் பயன்படுத்திய ஆதாரம் (பாடநூல் / இணையதளம்):
+     ${source}
+   • AI வெளியீடு & மாணவர் செய்த திருத்தங்கள்:
+     ${aiOutput}
+
+5. கற்றுக்கொண்டது & அடுத்தமுறை மேம்படுத்த வேண்டியது (சுயபரிசீலனை):
    ${reflection}
-==================================================`;
 
-  document.getElementById('portfolioOutputBox').textContent = record;
+[குறிப்பு: இப்பணி கல்வி நேர்மை விதிகளின்படி AI கருவியின் துணையுடன் உருவாக்கப்பட்டு, மூல ஆதாரங்களுடன் சரிபார்க்கப்பட்டது.]
+================================================================`;
+
+  document.getElementById('portfolioOutputBox').textContent = textPost;
 }
 
 function copyElementText(elId, btnEl) {
@@ -625,4 +826,5 @@ function closeOverviewModal() {
 
 // தொடக்க இயக்கம்
 selectWeek(0);
+initPortfolioWeekDropdown();
 calculateCourseResult();
