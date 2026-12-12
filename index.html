@@ -197,7 +197,15 @@
             <button class="p-tab" id="ptab-checklist" onclick="switchRightSubTab('checklist')">✅ e-Portfolio பணி</button>
           </div>
 
-          <div class="right-panel-body" id="rightPanelBody"></div>
+          <div id="quizStudentBar" style="display:none; background:#fffbeb; border-bottom:1px solid #fcd34d; padding:0.65rem 0.85rem; font-size:0.82rem;">
+          <strong style="color:var(--primary);">🎓 மாணவர் விவரம் (MCQ மதிப்பெண் பட்டியலில் சேர்க்க):</strong>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.35rem;">
+            <input type="text" id="quizStudentName" placeholder="மாணவர் பெயர் & பதிவு எண் (எ.கா: க. தமிழரசன் - 26BCOM045)" style="flex:1; min-width:190px; padding:0.38rem 0.55rem; border:1px solid #d6cbb8; border-radius:5px; font-size:0.82rem;" />
+            <input type="text" id="quizStudentDept" placeholder="துறை (எ.கா: I B.Com)" style="width:120px; padding:0.38rem 0.55rem; border:1px solid #d6cbb8; border-radius:5px; font-size:0.82rem;" />
+          </div>
+        </div>
+        <div class="right-panel-body" id="rightPanelBody"></div>
+          
         </section>
       </div>
     </div>
