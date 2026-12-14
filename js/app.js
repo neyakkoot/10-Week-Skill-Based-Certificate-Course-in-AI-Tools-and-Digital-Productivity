@@ -1,5 +1,6 @@
 // ==========================================
 // 10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி - முழுமையான தரவு & இயக்கம் (app.js)
+// (பெரிய திரையில் ஒரு நேரத்திற்கு ஒரு வினா வீதம் தோன்றும் தேர்வு அமைப்புடன்)
 // ==========================================
 
 const COURSE_WEEKS = [
@@ -24,18 +25,6 @@ const COURSE_WEEKS = [
       { label: 'தமிழ் மாதிரிக் கட்டளை', text: 'செய்யறிவு (AI) என்றால் என்ன? கல்லூரி மாணவர்களுக்குப் புரியும் வகையில் 5 எளிய வரிகளில் விளக்குக.' },
       { label: 'ஆங்கில மாதிரிக் கட்டளை', text: 'What is Artificial Intelligence? Explain in 5 simple sentences for a Tamil-medium background college student.' }
     ],
-    quiz: [
-      {
-        q: '1. செய்யறிவு சில நேரங்களில் இல்லாத அல்லது தவறான தகவல்களை உண்மை போல உருவாக்கும் குறைபாடு எவ்வாறு அழைக்கப்படுகிறது?',
-        options: ['Plagiarism', 'Hallucination', 'Automation', 'Compilation'],
-        ans: 1
-      },
-      {
-        q: '2. புதிய உரை, படம், ஒலி, கணினி நிரல்களை உருவாக்கும் செய்யறிவுப் பிரிவு எது?',
-        options: ['Generative AI (GenAI)', 'Traditional Database', 'Spreadsheet Formula', 'Operating System'],
-        ans: 0
-      }
-    ],
     portfolioTask: 'Gemini மற்றும் ChatGPT ஆகிய இரு கருவிகளிலும் ஒரே பாடத் தலைப்பைத் தமிழிலும் ஆங்கிலத்திலும் கேட்டுப் பெற்ற விடைகளின் ஒப்பீட்டு அட்டவணையை e-Portfolio-வில் பதிவேற்றுதல்.'
   },
   {
@@ -59,18 +48,6 @@ const COURSE_WEEKS = [
       { label: 'R-C-T-F மேம்படுத்தப்பட்ட கட்டளை', text: 'Act as a friendly science professor (Role). I am a Tamil-medium student studying B.Sc. in English medium (Context). Explain "Photosynthesis" in simple English with Tamil meanings for difficult words (Task). Present it in 5 bullet points with one daily-life example (Format).' },
       { label: 'இருமொழிப் பாலம் கட்டளை', text: 'நான் கீழே தமிழில் எழுதியுள்ள கருத்தைப் படித்து, கல்லூரித் தேர்வில் எழுதுவதற்கு ஏற்ற எளிய, இலக்கணப் பிழையற்ற ஆங்கிலப் பத்தியாக மாற்றித் தரவும்: [மாணவரின் தமிழ் உரை]' }
     ],
-    quiz: [
-      {
-        q: '1. சிறந்த கட்டளை வடிவமைப்பிற்கான R-C-T-F சூத்திரத்தில் "C" எதைக் குறிக்கிறது?',
-        options: ['Code (நிரல்)', 'Context (பின்னணி/சூழல்)', 'Copy (நகல்)', 'Chart (வரைபடம்)'],
-        ans: 1
-      },
-      {
-        q: '2. விடை அட்டவணை வடிவிலோ அல்லது 5 புள்ளிகளாகவோ வேண்டும் என்பதை R-C-T-F-இன் எந்தப் பகுதியில் குறிப்பிட வேண்டும்?',
-        options: ['Role', 'Context', 'Task', 'Format'],
-        ans: 3
-      }
-    ],
     portfolioTask: 'முதன்மைப் பாடத் தலைப்பு ஒன்றிற்கு சாதாரண Prompt மற்றும் R-C-T-F Prompt ஆகிய இரண்டிற்கும் கிடைத்த வெளியீடுகளின் வேறுபாட்டை ஆதாரத்துடன் பதிவேற்றுதல்.'
   },
   {
@@ -93,13 +70,6 @@ const COURSE_WEEKS = [
       { label: 'சொற்களஞ்சியப் பெருக்கக் கட்டளை', text: 'Give me 10 important English academic words used in college seminars. For each word, provide: 1) Tamil meaning, 2) A simple English sentence, and 3) How to use it in a classroom.' },
       { label: 'ஆங்கில உரையாடல் பயிற்சி', text: 'Let us have a 5-minute conversation in simple English about "My College Life". Ask me one question at a time. Wait for my reply, gently correct my English if needed, and then ask the next question.' }
     ],
-    quiz: [
-      {
-        q: '1. ஆங்கில இலக்கணப் பிழைகளை AI மூலம் திருத்தும்போது கற்றலுக்கு எது மிகவும் பயனுள்ள முறை?',
-        options: ['திருத்திய பத்தியை மட்டும் நகலெடுப்பது', 'ஒவ்வொரு திருத்தத்திற்கும் தமிழில் இலக்கண விளக்கம் கேட்டுப் புரிந்துகொள்வது', 'பிழைகளைக் கவனிக்காமல் விடுவது', 'ஆங்கிலம் எழுதுவதைத் தவிர்ப்பது'],
-        ans: 1
-      }
-    ],
     portfolioTask: 'மாணவர் எழுதிய மூல ஆங்கிலப் பத்தி, AI திருத்திய வடிவம் மற்றும் மாணவர் கற்றுக்கொண்ட 10 புதிய ஆங்கிலச் சொற்களின் பட்டியலைப் பதிவேற்றுதல்.'
   },
   {
@@ -120,13 +90,6 @@ const COURSE_WEEKS = [
       { label: 'பாட எளிமைப்படுத்தல் கட்டளை', text: 'Read the following textbook passage. First, explain the core concept in simple Tamil. Next, give 5 key points in simple English that I can write in my semester exam: [பாடப்பகுதி உரை]' },
       { label: 'மாதிரி வினாவிடை உருவாக்கம்', text: 'Based on the topic "[பாடத் தலைப்பு]", create 5 Multiple Choice Questions (MCQs) and 2 short-answer questions (5 marks) for exam practice. Provide the answers and brief explanations at the end.' }
     ],
-    quiz: [
-      {
-        q: '1. பாடநூல் பத்தியை AI மூலம் சுருக்கிய பிறகு மாணவர் செய்ய வேண்டிய மிக முக்கியப் பணி எது?',
-        options: ['சரிபார்க்காமல் அப்படியே மனப்பாடம் செய்வது', 'மூலப் பாடநூலுடன் ஒப்பிட்டு முக்கியத் தகவல்கள் விடுபடவில்லை என்பதைச் சரிபார்ப்பது', 'ஆதாரத்தை அழித்துவிடுவது', 'புதிய தலைப்பை மாற்றுவது'],
-        ans: 1
-      }
-    ],
     portfolioTask: 'ஒரு பாடப்பகுதியின் தமிழ் விளக்கம், 5 தேர்வுக் குறிப்புகள் மற்றும் 5 சுயமதிப்பீட்டு வினாவிடைகளைப் பாடநூல் சரிபார்ப்புக் குறிப்புடன் பதிவேற்றுதல்.'
   },
   {
@@ -145,13 +108,6 @@ const COURSE_WEEKS = [
     ],
     prompts: [
       { label: 'NotebookLM ஆய்வுக் கட்டளை', text: 'Summarize the uploaded document into 3 main sections in simple English and provide a glossary of 10 key terms with Tamil meanings.' }
-    ],
-    quiz: [
-      {
-        q: '1. Google NotebookLM கருவியின் தனிச்சிறப்பு என்ன?',
-        options: ['இணையத்தில் உள்ள வதந்திகளைத் தேடுவது', 'பயனர் பதிவேற்றும் PDF/ஆதாரங்களை மட்டுமே அடிப்படையாகக் கொண்டு மேற்கோள்களுடன் பதிலளிப்பது', 'காணொளி விளையாட்டுகளை உருவாக்குவது', 'கணினியை வடிவமைப்பது'],
-        ans: 1
-      }
     ],
     portfolioTask: 'NotebookLM-இல் பதிவேற்றிய PDF-இலிருந்து உருவாக்கப்பட்ட 3 பிரிவுச் சுருக்கம் மற்றும் 10 கலைச்சொற்கள் கொண்ட Study Guide திரையச்சு/பதிவைச் சமர்ப்பித்தல்.'
   },
@@ -172,13 +128,6 @@ const COURSE_WEEKS = [
     prompts: [
       { label: '6-Slide PPT உருவாக்கக் கட்டளை', text: 'Create a 6-slide presentation outline on the topic "[தலைப்பு]" for a college seminar. For each slide, give: 1) Slide Title, 2) 4 short bullet points in simple English, and 3) Speaker notes in Tamil-mixed English to help me present confidently.' },
       { label: 'Google Sheets சூத்திரக் கட்டளை', text: 'I have student marks in Google Sheets from column B2 to F2. Give me the exact formulas to calculate: 1) Total marks, 2) Average percentage, and 3) "Pass" if average is 40 or above, else "Fail".' }
-    ],
-    quiz: [
-      {
-        q: '1. Google Sheets-இல் B2 முதல் F2 வரையுள்ள மதிப்பெண்களின் சராசரி 40 அல்லது அதற்கு மேல் இருந்தால் "Pass" எனக் காட்ட உதவும் சரியான சூத்திரம் எது?',
-        options: ['=SUM(B2:F2)', '=IF(AVERAGE(B2:F2)>=40, "Pass", "Fail")', '=COUNT(B2:F2)', '=MAX(B2:F2)'],
-        ans: 1
-      }
     ],
     portfolioTask: 'உருவாக்கிய 6-Slide விளக்கக்காட்சியின் கோப்பு/இணைப்பு மற்றும் Google Sheets சூத்திரம் இயங்கியதற்கான ஆதாரத்தைப் பதிவேற்றுதல்.'
   },
@@ -202,13 +151,6 @@ const COURSE_WEEKS = [
       { label: 'சிறு தொழில் திட்டக் கட்டளை', text: 'Suggest 3 low-investment small business ideas suitable for college students in Coimbatore. Provide a 4-point action plan for the best idea.' },
       { label: 'எளிய HTML நிரல் கட்டளை', text: 'Write a simple HTML code for a student personal portfolio webpage with Name, Department, Skills, and Contact details. Explain each tag in simple Tamil.' }
     ],
-    quiz: [
-      {
-        q: '1. AI உதவியுடன் உருவாக்கிய HTML அல்லது Python நிரலை e-Portfolio-வில் சமர்ப்பிப்பதற்கு முன் என்ன செய்ய வேண்டும்?',
-        options: ['இயக்கிப் பார்க்காமலேயே சமர்ப்பிக்க வேண்டும்', 'உலாவியில் அல்லது நிரல் சூழலில் இயக்கிப் பிழையின்றிச் செயல்படுகிறதா எனச் சரிபார்க்க வேண்டும்', 'குறியீட்டை அழித்துவிட வேண்டும்', 'பிறர் பெயரை இட வேண்டும்'],
-        ans: 1
-      }
-    ],
     portfolioTask: 'முறையான ஆங்கில மின்னஞ்சல் வரைவு மற்றும் உலாவியில் இயக்கிச் சரிபார்க்கப்பட்ட மாணவர் சுயவிவர HTML கோப்பைப் பதிவேற்றுதல்.'
   },
   {
@@ -228,13 +170,6 @@ const COURSE_WEEKS = [
       { label: 'ATS Resume உருவாக்கக் கட்டளை', text: 'Act as a career counselor. Help me create a clean, ATS-friendly 1-page resume for a fresher. Here are my details: [பெயர், துறை, மதிப்பெண் விழுக்காடு, கணினித் திறன்கள், பங்கேற்ற பயிலரங்குகள்]. Use strong action verbs.' },
       { label: 'மாதிரி நேர்காணல் (Mock Interview)', text: 'Conduct a mock interview for an entry-level executive role. Ask me 3 questions one by one. After I answer all 3, give me feedback on my English clarity, confidence, and areas for improvement.' }
     ],
-    quiz: [
-      {
-        q: '1. வேலைவாய்ப்புத் துறையில் "ATS" என்பதன் விரிவாக்கம் என்ன?',
-        options: ['Automated Text System', 'Applicant Tracking System', 'Advanced Tamil Software', 'Academic Training Schedule'],
-        ans: 1
-      }
-    ],
     portfolioTask: '1-பக்க ATS-க்கு ஏற்ற Resume கோப்பு, Mock Interview பின்னூட்டம் மற்றும் 1 முதல் 8 வாரங்கள் வரையிலான முழுமையான e-Portfolio தொகுப்பைச் சமர்ப்பித்தல்.'
   },
   {
@@ -253,13 +188,6 @@ const COURSE_WEEKS = [
     ],
     prompts: [
       { label: 'கருத்தரங்க உரைத் தயாரிப்புக் கட்டளை', text: 'Help me prepare a 3-minute seminar presentation script in simple Tamil-mixed English explaining how I used AI tools, verified the facts with my textbook, and corrected the output for my e-Portfolio task: [செயல்பாட்டின் தலைப்பு]' }
-    ],
-    quiz: [
-      {
-        q: '1. ஒன்பதாம் வாரக் கருத்தரங்க மதிப்பீட்டிற்கு மொத்தம் எத்தனை மதிப்பெண்கள் ஒதுக்கப்பட்டுள்ளன?',
-        options: ['5 மதிப்பெண்கள்', '10 மதிப்பெண்கள்', '20 மதிப்பெண்கள்', '30 மதிப்பெண்கள்'],
-        ans: 1
-      }
     ],
     portfolioTask: 'வாரம் 9 கருத்தரங்கில் வழங்கிய செயல்விளக்கக் குறிப்புகளையும் இறுதி செய்யப்பட்ட 8 வார e-Portfolio இணைப்பையும் உறுதிப்படுத்துதல்.'
   },
@@ -282,13 +210,6 @@ const COURSE_WEEKS = [
     prompts: [
       { label: 'Viva Voce பயிற்சி வினாக்கள்', text: 'Ask me 5 Viva Voce questions in Tamil and English about Prompt Engineering (R-C-T-F), AI Hallucination, Fact Verification, and Academic Integrity to prepare for my final practical exam.' }
     ],
-    quiz: [
-      {
-        q: '1. சான்றிதழ் பெறுவதற்குப் புற மதிப்பீட்டில் (60 மதிப்பெண்களுக்கு) குறைந்தபட்சம் எத்தனை மதிப்பெண்கள் பெற வேண்டும்?',
-        options: ['16 மதிப்பெண்கள்', '20 மதிப்பெண்கள்', '24 மதிப்பெண்கள்', '30 மதிப்பெண்கள்'],
-        ans: 2
-      }
-    ],
     portfolioTask: 'பத்தாம் வார நேரடிச் செயல்முறைத் தேர்வில் உருவாக்கிய PPT, மின்னஞ்சல், Resume கோப்புகளை மதிப்பீட்டாளரிடம் சமர்ப்பித்தல்.'
   }
 ];
@@ -298,7 +219,7 @@ let currentFontSize = 1.06;
 let currentRightSubTab = 'prompts';
 let isSpeaking = false;
 
-// 1. தாவல் மாற்றம் (பாடக்குறிப்புகள் / e-Portfolio / மதிப்பீட்டு ரூப்ரிக்ஸ்)
+// 1. தாவல் மாற்றம்
 function switchViewTab(tabName) {
   document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
@@ -414,7 +335,7 @@ function changeWeek(delta) {
 }
 
 // =========================================================================
-// 5. வாராந்திர 30 பல்தேர்வு வினாக்கள் (300 MCQs) & தனிநபர் Random தேர்வு அமைப்பு
+// 5. வாராந்திர 30 பல்தேர்வு வினாக்கள் (300 MCQs) & பெரிய திரையில் 1-வினா தேர்வு அமைப்பு
 // =========================================================================
 
 const WEEKLY_MCQS_BANK = {
@@ -740,9 +661,13 @@ const WEEKLY_MCQS_BANK = {
   ]
 };
 
-// ஒரு மாணவருக்கு வழங்கப்பட்ட வினாக்கள் மற்றவருக்கு வராமல் தடுக்கும் & விடைகளை மாற்றும் அமைப்பு
+// ஒரு மாணவருக்கு வழங்கப்பட்ட வினாக்கள் மற்றவருக்கு வராமல் தடுக்கும் & பெரிய திரையில் 1-வினா தேர்வு அமைப்பு
 const USED_MCQ_STORAGE_KEY = 'skacas_ai_used_mcq_indices_v1';
-let currentActiveQuizSet = []; // தற்போதைய மாணவருக்கு ஒதுக்கப்பட்ட 10 வினாக்கள் (மாற்றியமைக்கப்பட்ட விடைகளுடன்)
+let currentActiveQuizSet = [];   // தற்போதைய மாணவருக்கு ஒதுக்கப்பட்ட 10 வினாக்கள்
+let currentQuizWeekNum = 1;      // தற்போதைய தேர்வு வாரம்
+let currentExamQuestionIdx = 0;  // தற்போது திரையில் தெரியும் வினா எண் (0 முதல் 9 வரை)
+let studentQuizAnswers = {};     // { 0: 2, 1: 0, ... } மாணவர் தேர்ந்தெடுத்த விடைகள்
+let isExamSubmitted = false;     // தேர்வு சமர்ப்பிக்கப்பட்டதா?
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -767,7 +692,6 @@ function markMcqIndicesAsUsed(weekNum, indices) {
     const allUsed = JSON.parse(localStorage.getItem(USED_MCQ_STORAGE_KEY) || '{}');
     const prev = Array.isArray(allUsed[weekNum]) ? allUsed[weekNum] : [];
     const combined = Array.from(new Set([...prev, ...indices]));
-    // 30 வினாக்களும் பயன்படுத்தப்பட்டுவிட்டால் அடுத்த சுழற்சிக்காக மீட்டமைத்தல்
     allUsed[weekNum] = combined.length >= 30 ? indices : combined;
     localStorage.setItem(USED_MCQ_STORAGE_KEY, JSON.stringify(allUsed));
   } catch (e) {}
@@ -777,19 +701,14 @@ function generateUniqueRandomQuizForStudent(weekNum, count = 10) {
   const bank = WEEKLY_MCQS_BANK[weekNum] || WEEKLY_MCQS_BANK[1];
   const usedIndices = getUsedMcqIndices(weekNum);
 
-  // ஏற்கெனவே மற்ற மாணவர்களுக்கு வந்த வினாக்களைத் தவிர்த்துப் புதிய வினாக்களைத் தேர்ந்தெடுத்தல்
   let availableIndices = bank.map((_, idx) => idx).filter(idx => !usedIndices.includes(idx));
-
-  // மீதமுள்ள புதிய வினாக்கள் 10-க்கும் குறைவாக இருந்தால் புதிய சுழற்சியைத் தொடங்குதல்
   if (availableIndices.length < count) {
     availableIndices = bank.map((_, idx) => idx);
   }
 
-  // 30 வினாக்களிலிருந்து சீரற்ற முறையில் (Random) 10 வினாக்களைத் தேர்ந்தெடுத்தல்
   const pickedIndices = shuffleArray(availableIndices).slice(0, count);
   markMcqIndicesAsUsed(weekNum, pickedIndices);
 
-  // ஒவ்வொரு வினாவின் 4 விடைக் குறிப்புகளையும் (Options) சீரற்ற முறையில் மாற்றியமைத்தல்
   currentActiveQuizSet = pickedIndices.map((origIdx, displayIdx) => {
     const item = bank[origIdx];
     const taggedOptions = item.opts.map((optText, oIdx) => ({
@@ -808,7 +727,366 @@ function generateUniqueRandomQuizForStudent(weekNum, count = 10) {
     };
   });
 
+  currentQuizWeekNum = weekNum;
+  currentExamQuestionIdx = 0;
+  studentQuizAnswers = {};
+  isExamSubmitted = false;
   return currentActiveQuizSet;
+}
+
+// --- பெரிய திரைத் தேர்வுச் சாளரத்தை (Big Screen Exam Modal) உருவாக்குதல் ---
+function ensureBigExamModalExists() {
+  if (document.getElementById('bigScreenExamModal')) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #bigScreenExamModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(17, 24, 39, 0.86);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #bigScreenExamModal.open {
+      display: flex;
+    }
+    .big-exam-box {
+      background: #fffdf9;
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      border-radius: 16px;
+      border: 2px solid #8b1e1e;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Noto Sans Tamil', sans-serif;
+    }
+    .big-exam-header {
+      background: linear-gradient(135deg, #8b1e1e, #5c1111);
+      color: #ffffff;
+      padding: 1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .big-exam-progress-wrap {
+      background: #f5efe6;
+      padding: 0.75rem 1.4rem;
+      border-bottom: 1px solid #e5dccb;
+    }
+    .big-exam-nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .q-dot-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .q-dot-btn.current {
+      border-color: #8b1e1e;
+      background: #8b1e1e;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+    .q-dot-btn.answered:not(.current) {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .q-dot-btn.wrong-review:not(.current) {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .big-exam-body {
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .big-exam-q-text {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+      background: #faf6ee;
+      padding: 1rem 1.2rem;
+      border-left: 5px solid #8b1e1e;
+      border-radius: 8px;
+    }
+    .big-exam-option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.75rem;
+      border: 2px solid #e5dccb;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      transition: all 0.15s ease;
+    }
+    .big-exam-option-card:hover {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+    .big-exam-option-card.selected {
+      border-color: #8b1e1e;
+      background: #fef2f2;
+      box-shadow: 0 3px 10px rgba(139, 30, 30, 0.12);
+    }
+    .big-exam-option-card.review-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      color: #14532d;
+    }
+    .big-exam-option-card.review-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+      color: #7f1d1d;
+    }
+    .big-exam-footer {
+      padding: 0.95rem 1.4rem;
+      background: #f8f4ec;
+      border-top: 1px solid #e5dccb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const modalHtml = `
+    <div id="bigScreenExamModal" role="dialog" aria-modal="true">
+      <div class="big-exam-box">
+        <div class="big-exam-header">
+          <div>
+            <div id="bigExamSubtitle" style="font-size:0.82rem; opacity:0.9;">10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி • சுயமதிப்பீட்டுத் தேர்வு</div>
+            <h2 id="bigExamTitle" style="margin:0.15rem 0 0; font-size:1.15rem;">வாரம் 1 – பல்தேர்வு வினாத்தாள்</h2>
+          </div>
+          <button onclick="closeBigExamModal()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.45); border-radius:8px; padding:0.4rem 0.85rem; font-weight:700; cursor:pointer;">✕ மூடு</button>
+        </div>
+
+        <div class="big-exam-progress-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:700; color:#4b5563;">
+            <span id="bigExamCounterText">வினா 1 / 10</span>
+            <span id="bigExamAnsweredCount">பதிலளித்தவை: 0 / 10</span>
+          </div>
+          <div id="bigExamNavDots" class="big-exam-nav-dots"></div>
+        </div>
+
+        <div id="bigExamBody" class="big-exam-body"></div>
+
+        <div id="bigExamFooter" class="big-exam-footer"></div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
+}
+
+function openBigExamModal(weekNum, regenerate = false) {
+  ensureBigExamModalExists();
+
+  if (regenerate || currentQuizWeekNum !== weekNum || currentActiveQuizSet.length === 0) {
+    generateUniqueRandomQuizForStudent(weekNum, 10);
+  }
+
+  const wObj = COURSE_WEEKS.find(w => w.week === weekNum) || COURSE_WEEKS[0];
+  const studentName = (document.getElementById('quizStudentName')?.value || document.getElementById('epStudent')?.value || '').trim();
+
+  document.getElementById('bigExamTitle').textContent = `${wObj.title} — சுயமதிப்பீட்டுத் தேர்வு`;
+  document.getElementById('bigExamSubtitle').textContent = studentName
+    ? `👤 மாணவர்: ${studentName} • ஒவ்வொரு வினாவாகத் தெரிவுசெய்து விடையளிக்கவும்`
+    : `🎲 தனிநபர் சீரற்ற வினாத்தாள் (10 வினாக்கள்) • ஒவ்வொரு வினாவாகத் தெரிவுசெய்து விடையளிக்கவும்`;
+
+  document.getElementById('bigScreenExamModal').classList.add('open');
+  renderBigExamQuestion();
+}
+
+function closeBigExamModal() {
+  const modal = document.getElementById('bigScreenExamModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function selectBigExamOption(qIdx, optIdx) {
+  if (isExamSubmitted) return;
+  studentQuizAnswers[qIdx] = optIdx;
+  renderBigExamQuestion();
+}
+
+function goToBigExamQuestion(qIdx) {
+  if (qIdx < 0 || qIdx >= currentActiveQuizSet.length) return;
+  currentExamQuestionIdx = qIdx;
+  renderBigExamQuestion();
+}
+
+function renderBigExamQuestion() {
+  const total = currentActiveQuizSet.length;
+  const qIdx = currentExamQuestionIdx;
+  const qItem = currentActiveQuizSet[qIdx];
+  if (!qItem) return;
+
+  const optionLetters = ['அ', 'ஆ', 'இ', 'ஈ'];
+  const answeredTotal = Object.keys(studentQuizAnswers).length;
+
+  document.getElementById('bigExamCounterText').textContent = isExamSubmitted
+    ? `விடை ஆய்வு: வினா ${qIdx + 1} / ${total}`
+    : `வினா ${qIdx + 1} / ${total}`;
+  document.getElementById('bigExamAnsweredCount').textContent = `பதிலளித்தவை: ${answeredTotal} / ${total}`;
+
+  // 1 முதல் 10 வரையிலான விரைவு எண் பொத்தான்கள்
+  const dotsHtml = currentActiveQuizSet.map((item, idx) => {
+    const isCurr = idx === qIdx;
+    const chosen = studentQuizAnswers[idx];
+    let cls = 'q-dot-btn';
+    if (isCurr) cls += ' current';
+    if (isExamSubmitted) {
+      cls += (chosen === item.ans) ? ' answered' : ' wrong-review';
+    } else if (chosen !== undefined) {
+      cls += ' answered';
+    }
+    return `<button type="button" class="${cls}" onclick="goToBigExamQuestion(${idx})">${idx + 1}</button>`;
+  }).join('');
+  document.getElementById('bigExamNavDots').innerHTML = dotsHtml;
+
+  // தற்போதைய ஒரு வினாவும் அதன் 4 தெரிவுகளும்
+  const chosenOpt = studentQuizAnswers[qIdx];
+  const optionsHtml = qItem.opts.map((optText, oIdx) => {
+    let cardClass = 'big-exam-option-card';
+    let statusBadge = '';
+
+    if (isExamSubmitted) {
+      if (oIdx === qItem.ans) {
+        cardClass += ' review-correct';
+        statusBadge = '<span style="margin-left:auto; font-weight:700; font-size:0.85rem;">✅ சரியான விடை</span>';
+      } else if (chosenOpt === oIdx && oIdx !== qItem.ans) {
+        cardClass += ' review-wrong';
+        statusBadge = '<span style="margin-left:auto; font-weight:700; font-size:0.85rem;">❌ உங்கள் தவறான விடை</span>';
+      }
+    } else if (chosenOpt === oIdx) {
+      cardClass += ' selected';
+    }
+
+    return `
+      <div class="${cardClass}" onclick="selectBigExamOption(${qIdx}, ${oIdx})">
+        <input type="radio" name="big_exam_radio_${qIdx}" ${chosenOpt === oIdx ? 'checked' : ''} ${isExamSubmitted ? 'disabled' : ''} style="margin-top:0.32rem; transform:scale(1.25); accent-color:#8b1e1e;" />
+        <div style="flex:1;">
+          <strong>(${optionLetters[oIdx]})</strong> ${optText}
+        </div>
+        ${statusBadge}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('bigExamBody').innerHTML = `
+    <div class="big-exam-q-text">
+      <span style="color:#8b1e1e; font-size:0.95rem; display:block; margin-bottom:0.3rem;">வினா ${qIdx + 1} / ${total}:</span>
+      ${qItem.q}
+    </div>
+    <div>${optionsHtml}</div>
+    <div id="bigExamSummaryBanner" style="margin-top:1rem;"></div>
+  `;
+
+  // கீழ்ப்பகுதி வழிசெலுத்தல் பொத்தான்கள்
+  const isFirst = qIdx === 0;
+  const isLast = qIdx === total - 1;
+
+  const submitOrRetakeBtn = isExamSubmitted
+    ? `<button type="button" class="tool-btn" style="padding:0.55rem 1rem; font-size:0.95rem;" onclick="openBigExamModal(${currentQuizWeekNum}, true)">🔄 புதிய வினாக்களுடன் மீண்டும் எழுது</button>`
+    : `<button type="button" class="btn-primary" style="padding:0.6rem 1.25rem; font-size:0.98rem; background:#166534; border-color:#166534;" onclick="submitBigScreenQuiz()">✅ தேர்வைச் சமர்ப்பி & மதிப்பெண் பெறு</button>`;
+
+  document.getElementById('bigExamFooter').innerHTML = `
+    <div style="display:flex; gap:0.6rem;">
+      <button type="button" class="tool-btn" style="padding:0.55rem 1rem; font-size:0.95rem;" ${isFirst ? 'disabled' : ''} onclick="goToBigExamQuestion(${qIdx - 1})">⬅️ முந்தைய வினா</button>
+      <button type="button" class="tool-btn" style="padding:0.55rem 1rem; font-size:0.95rem;" ${isLast ? 'disabled' : ''} onclick="goToBigExamQuestion(${qIdx + 1})">அடுத்த வினா ➡️</button>
+    </div>
+    <div>${submitOrRetakeBtn}</div>
+  `;
+
+  if (isExamSubmitted) {
+    renderBigExamFinalBanner();
+  }
+}
+
+function submitBigScreenQuiz() {
+  const total = currentActiveQuizSet.length;
+  const answeredCount = Object.keys(studentQuizAnswers).length;
+
+  if (answeredCount < total) {
+    const unansweredNums = [];
+    for (let i = 0; i < total; i++) {
+      if (studentQuizAnswers[i] === undefined) unansweredNums.push(i + 1);
+    }
+    const proceed = confirm(`நீங்கள் இன்னும் ${unansweredNums.length} வினாக்களுக்கு (வினா எண்: ${unansweredNums.join(', ')}) விடையளிக்கவில்லை. இப்போதே தேர்வைச் சமர்ப்பிக்க வேண்டுமா?`);
+    if (!proceed) {
+      goToBigExamQuestion(unansweredNums[0] - 1);
+      return;
+    }
+  }
+
+  isExamSubmitted = true;
+  let score = 0;
+  currentActiveQuizSet.forEach((item, idx) => {
+    if (studentQuizAnswers[idx] === item.ans) score++;
+  });
+
+  const studentName = (document.getElementById('quizStudentName')?.value || document.getElementById('epStudent')?.value || '').trim();
+  const studentDept = (document.getElementById('quizStudentDept')?.value || document.getElementById('epDept')?.value || 'குறிப்பிடப்படவில்லை').trim();
+
+  if (studentName) {
+    recordMcqScoreInSubmissions(studentName, studentDept, currentQuizWeekNum, score, total);
+  }
+
+  renderBigExamQuestion();
+  renderRightPanel();
+}
+
+function renderBigExamFinalBanner() {
+  const total = currentActiveQuizSet.length;
+  let score = 0;
+  currentActiveQuizSet.forEach((item, idx) => {
+    if (studentQuizAnswers[idx] === item.ans) score++;
+  });
+
+  const studentName = (document.getElementById('quizStudentName')?.value || document.getElementById('epStudent')?.value || '').trim();
+  const banner = document.getElementById('bigExamSummaryBanner');
+  if (!banner) return;
+
+  if (studentName) {
+    banner.innerHTML = `
+      <div style="background:#dcfce7; border:1.5px solid #86efac; color:#14532d; padding:0.9rem 1.1rem; border-radius:10px; font-size:0.96rem;">
+        🎉 <strong>${studentName}</strong> — வாரம் ${currentQuizWeekNum} தேர்வு மதிப்பெண்: <strong>${score} / ${total}</strong><br>
+        ✅ இம்மதிப்பெண் <strong>'மாணவர் ஒப்படைப்பு & மதிப்பெண்'</strong> பட்டியலில் சேர்க்கப்பட்டுள்ளது. மேலே உள்ள எண் பொத்தான்களை அழுத்தி ஒவ்வொரு வினாவின் சரியான விடையையும் சரிபார்க்கலாம்.
+      </div>
+    `;
+  } else {
+    banner.innerHTML = `
+      <div style="background:#fef3c7; border:1.5px solid #fcd34d; color:#92400e; padding:0.9rem 1.1rem; border-radius:10px; font-size:0.95rem;">
+        உங்கள் மதிப்பெண்: <strong>${score} / ${total}</strong><br>
+        ⚠️ இம்மதிப்பெண்ணை மாணவர் பட்டியலில் பதிவு செய்ய வலதுபுறப் பலகத்தில் <strong>மாணவர் பெயர் & பதிவு எண்ணை</strong> உள்ளிடவும்.
+      </div>
+    `;
+  }
 }
 
 function copyPromptText(promptIdx, btnEl) {
@@ -847,28 +1125,36 @@ function renderRightPanel() {
     `).join('');
   } else if (currentRightSubTab === 'quiz') {
     const wNum = w.week;
-    const questions = generateUniqueRandomQuizForStudent(wNum, 10);
-    const optionLetters = ['அ', 'ஆ', 'இ', 'ஈ'];
+    let scoreStatusHtml = '';
 
-    const qHtml = questions.map((qItem, qIdx) => `
-      <div class="quiz-card" data-qidx="${qIdx}">
-        <div class="quiz-q">${qItem.displayNum}. ${qItem.q}</div>
-        ${qItem.opts.map((opt, oIdx) => `
-          <label class="quiz-opt" style="display:flex; align-items:flex-start; gap:0.45rem; cursor:pointer;">
-            <input type="radio" name="q_${wNum}_${qIdx}" value="${oIdx}" style="margin-top:0.25rem;">
-            <span><strong>(${optionLetters[oIdx]})</strong> ${opt}</span>
-          </label>
-        `).join('')}
-      </div>
-    `).join('');
+    if (isExamSubmitted && currentQuizWeekNum === wNum) {
+      let score = 0;
+      currentActiveQuizSet.forEach((item, idx) => {
+        if (studentQuizAnswers[idx] === item.ans) score++;
+      });
+      scoreStatusHtml = `
+        <div style="background:#dcfce7; border:1px solid #86efac; color:#14532d; padding:0.7rem 0.85rem; border-radius:8px; margin-bottom:0.75rem; font-size:0.86rem; font-weight:700;">
+          ✅ வாரம் ${wNum} தேர்வு நிறைவடைந்தது! உங்கள் மதிப்பெண்: ${score} / ${currentActiveQuizSet.length}
+        </div>
+      `;
+    }
 
     body.innerHTML = `
-      <div style="font-size:0.83rem; font-weight:700; color:var(--primary); background:#fef2f2; border:1px solid #fecaca; padding:0.55rem 0.7rem; border-radius:8px; margin-bottom:0.65rem;">
-        🎲 வாரம் ${wNum} – தனிநபர் சீரற்ற வினாத்தாள் (30 வினாக்களிலிருந்து உங்களுக்கென 10 புதிய வினாக்கள் & மாற்றியமைக்கப்பட்ட விடைக் குறிப்புகள்)
+      <div class="step-box" style="background:#fffdf9;">
+        <strong class="step-title">🖥️ வாரம் ${wNum} – தனிநபர் சீரற்ற வினாத்தாள் (10 வினாக்கள்)</strong>
+        <p style="margin:0.45rem 0 0.75rem; font-size:0.86rem; line-height:1.6;">
+          30 வினாக்களிலிருந்து உங்களுக்கெனத் தேர்ந்தெடுக்கப்பட்ட 10 புதிய வினாக்கள், பெரிய திரையில் <strong>ஒரு நேரத்திற்கு ஒரு வினா வீதம்</strong> தெளிவாகத் தோன்றும்.
+        </p>
+        ${scoreStatusHtml}
+        <button class="btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;" onclick="openBigExamModal(${wNum}, true)">
+          🖥️ பெரிய திரையில் தேர்வைத் தொடங்கு (10 வினாக்கள்) →
+        </button>
+        ${isExamSubmitted && currentQuizWeekNum === wNum ? `
+          <button class="tool-btn" style="width:100%; margin-top:0.5rem; padding:0.55rem;" onclick="openBigExamModal(${wNum}, false)">
+            🔍 விடைகளைப் பெரிய திரையில் சரிபார்
+          </button>
+        ` : ''}
       </div>
-      ${qHtml}
-      <button class="btn-primary" style="width:100%;" onclick="submitWeeklyQuiz(${wNum})">✅ விடைகளைச் சரிபார் & பட்டியலில் சேர்</button>
-      <div id="quizResultBox" style="margin-top:0.75rem;"></div>
     `;
   } else if (currentRightSubTab === 'portfolio') {
     body.innerHTML = `
@@ -878,49 +1164,6 @@ function renderRightPanel() {
         <button class="btn-primary" style="width:100%;" onclick="openPortfolioForCurrentWeek()">✍️ இந்த வார e-Portfolio இடுகையை உருவாக்கு →</button>
       </div>
     `;
-  }
-}
-
-function submitWeeklyQuiz(weekNum) {
-  const questions = currentActiveQuizSet;
-  if (!questions || questions.length === 0) return;
-
-  let score = 0;
-
-  questions.forEach((qItem, qIdx) => {
-    const chosen = document.querySelector(`input[name="q_${weekNum}_${qIdx}"]:checked`);
-    const card = document.querySelector(`.quiz-card[data-qidx="${qIdx}"]`);
-    card.style.borderColor = '#e5dccb';
-    if (chosen && parseInt(chosen.value, 10) === qItem.ans) {
-      score++;
-      card.style.borderColor = '#16a34a';
-      card.style.background = '#f0fdf4';
-    } else {
-      card.style.borderColor = '#dc2626';
-      card.style.background = '#fef2f2';
-    }
-  });
-
-  const studentName = (document.getElementById('quizStudentName')?.value || document.getElementById('epStudent')?.value || '').trim();
-  const studentDept = (document.getElementById('quizStudentDept')?.value || document.getElementById('epDept')?.value || 'குறிப்பிடப்படவில்லை').trim();
-  const resBox = document.getElementById('quizResultBox');
-
-  if (studentName) {
-    recordMcqScoreInSubmissions(studentName, studentDept, weekNum, score, questions.length);
-    resBox.innerHTML = `
-      <div style="font-weight:700; color:#14532d; background:#dcfce7; border:1px solid #86efac; padding:0.65rem 0.8rem; border-radius:8px; font-size:0.85rem;">
-        🎉 ${studentName} — வாரம் ${weekNum} MCQ மதிப்பெண்: <strong>${score} / ${questions.length}</strong><br>
-        ✅ இம்மதிப்பெண் <strong>'மாணவர் ஒப்படைப்பு & மதிப்பெண்'</strong> பட்டியலில் வெற்றிகரமாக இணைக்கப்பட்டது!
-        <div style="margin-top:0.45rem;">
-          <button class="tool-btn" style="background:#fff; border-color:#166534; color:#166534;" onclick="switchViewTab('submissions')">📋 மாணவர் பட்டியலில் பார் →</button>
-        </div>
-      </div>`;
-  } else {
-    resBox.innerHTML = `
-      <div style="font-weight:700; color:#92400e; background:#fef3c7; border:1px solid #fcd34d; padding:0.65rem 0.8rem; border-radius:8px; font-size:0.84rem;">
-        உங்கள் மதிப்பெண்: <strong>${score} / ${questions.length}</strong><br>
-        ⚠️ இம்மதிப்பெண்ணை மாணவர் பட்டியலில் சேர்க்க மேலே உள்ள பெட்டியில் <strong>மாணவர் பெயர் & பதிவு எண்ணை</strong> உள்ளிட்டு மீண்டும் பொத்தானை அழுத்தவும்.
-      </div>`;
   }
 }
 
@@ -1334,7 +1577,7 @@ calculateCourseResult();
 // =========================================================================
 const SUBMISSIONS_STORAGE_KEY = 'skacas_ai_course_submissions_v1';
 const GSHEET_URL_STORAGE_KEY = 'skacas_ai_gsheet_webapp_url';
-const ADMIN_PASSCODE = 'SKACAS2026'; // அணுக்கர் கடவுச்சொல் (தேவைக்கேற்ப மாற்றிக் கொள்ளலாம்)
+const ADMIN_PASSCODE = 'SKACAS2026';
 const ADMIN_SESSION_KEY = 'skacas_ai_admin_logged_in';
 let activeGradingSubmissionId = null;
 
@@ -1353,7 +1596,6 @@ function saveStoredSubmissions(list) {
   } catch (e) {}
 }
 
-// --- அணுக்கர் (Admin) அங்கீகாரச் செயலிகள் ---
 function isAdminLoggedIn() {
   return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
 }
@@ -1390,7 +1632,6 @@ function updateAdminButtonUI() {
   }
 }
 
-// பக்கம் திறக்கும்போதே பொத்தானின் நிலையைச் சரியாகக் காட்ட
 document.addEventListener('DOMContentLoaded', updateAdminButtonUI);
 
 function toggleAdminAuth() {
@@ -1425,7 +1666,6 @@ function verifyAdminLogin() {
   }
 }
 
-// --- 1. மாணவர் ஒப்படைப்பைச் சமர்ப்பித்தல் (பொதுத் தளம் - கடவுச்சொல் தேவையில்லை) ---
 async function submitStudentAssignment() {
   const sel = document.getElementById('portfolioWeekSelector');
   const idx = sel ? parseInt(sel.value, 10) : 0;
@@ -1503,7 +1743,6 @@ async function submitStudentAssignment() {
   switchViewTab('submissions');
 }
 
-// --- 2. ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணையை வரைதல் ---
 function renderSubmissionsTable() {
   updateAdminButtonUI();
   const tbody = document.getElementById('submissionsTableBody');
@@ -1595,7 +1834,6 @@ function renderSubmissionsTable() {
   }).join('');
 }
 
-// --- 3. அட்டவணையிலிருந்தே விரைவாக மதிப்பெண் இடுதல் (அணுக்கர் மட்டும்) ---
 function quickUpdateScore(id, val) {
   if (!isAdminLoggedIn()) {
     alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மதிப்பெண் வழங்க இயலும்.');
@@ -1612,7 +1850,6 @@ function quickUpdateScore(id, val) {
   renderSubmissionsTable();
 }
 
-// --- 4. தனிச் சாளரத்தில் மாணவரின் முழு ஒப்படைப்பைத் திறந்து மதிப்பெண் வழங்குதல் (அணுக்கர் மட்டும்) ---
 function openSubmissionDetail(id) {
   if (!isAdminLoggedIn()) {
     alert('அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மதிப்பீடு செய்ய இயலும்.');
@@ -1683,14 +1920,13 @@ function deleteSubmission(id) {
   renderSubmissionsTable();
 }
 
-// --- 5. மதிப்பெண் பட்டியலை Excel / CSV கோப்பாகப் பதிவிறக்குதல் ---
 function exportSubmissionsCSV() {
   const list = getStoredSubmissions();
   if (list.length === 0) {
     alert('பதிவிறக்குவதற்கு ஒப்படைப்புகள் எதுவும் இல்லை.');
     return;
   }
-  const headers = ['வ.எண்', 'சமர்ப்பித்த நேரம்', 'மாணவர் பெயர் & பதிவு எண்', 'துறை', 'வாரம்', 'தலைப்பு', 'வலைப்பூ இணைப்பு', 'AI கருவி', 'மூல ஆதாரம்', 'மதிப்பெண்', 'அதிகபட்ச மதிப்பெண்', 'நிலை', 'கருத்து'];
+  const headers = ['வ.எண்', 'சமர்ப்பித்த நேரம்', 'மாணவர் பெயர் & பதிவு எண்', 'துறை', 'வாரம்', 'தலைப்பு', 'வலைப்பூ இணைப்பு', 'AI கருவி', 'மூல ஆதாரம்', 'MCQ மதிப்பெண்', 'மதிப்பெண்', 'அதிகபட்ச மதிப்பெண்', 'நிலை', 'கருத்து'];
   const rows = list.map((item, idx) => [
     idx + 1,
     item.submittedAt,
@@ -1701,6 +1937,7 @@ function exportSubmissionsCSV() {
     item.blogUrl,
     item.tool,
     item.source,
+    item.mcqScore !== undefined && item.mcqScore !== '' ? `${item.mcqScore}/${item.mcqMax || 10}` : '-',
     item.score,
     item.maxScore,
     item.status,
