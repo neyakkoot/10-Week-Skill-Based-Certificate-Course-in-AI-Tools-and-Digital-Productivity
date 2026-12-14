@@ -44,6 +44,26 @@ const ENROLLED_STORAGE_KEY =
     ? ENROLLED_STUDENTS_STORAGE_KEY
     : "skacas_ai_enrolled_students_39_v1";
 
+function isAdminUserLoggedIn() {
+  if (typeof window.isAdminLoggedIn === "boolean") {
+    return window.isAdminLoggedIn;
+  }
+  if (typeof window.checkAdminAuth === "function") {
+    return Boolean(window.checkAdminAuth());
+  }
+  const flagKeys = [
+    "isAdmin",
+    "adminLoggedIn",
+    "skacas_admin_auth",
+    "skacas_ai_admin_logged_in"
+  ];
+  for (const key of flagKeys) {
+    const val = localStorage.getItem(key) || sessionStorage.getItem(key);
+    if (val === "true" || val === "1") return true;
+  }
+  return false;
+}
+
 function normalizeStudentItem(item, index = 0) {
   const num = String(index + 1).padStart(3, "0");
   return {
@@ -93,6 +113,10 @@ window.getEnrolledStudentsList = function () {
 };
 
 window.saveEnrolledStudentsList = function (list) {
+  if (!isAdminUserLoggedIn()) {
+    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மாற்றங்களைச் சேமிக்க முடியும்.");
+    return;
+  }
   const normalized = (list || []).map((item, idx) => normalizeStudentItem(item, idx));
   try {
     localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(normalized));
@@ -100,6 +124,10 @@ window.saveEnrolledStudentsList = function (list) {
 };
 
 window.sortEnrolledStudentsAlphabetically = function () {
+  if (!isAdminUserLoggedIn()) {
+    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே வரிசைப்படுத்த முடியும்.");
+    return;
+  }
   const updated = sortAndReassignCourseIds(window.getEnrolledStudentsList());
   window.saveEnrolledStudentsList(updated);
   if (typeof renderEnrolledStudentsTable === "function") {
@@ -108,22 +136,83 @@ window.sortEnrolledStudentsAlphabetically = function () {
 };
 
 window.resetEnrolledStudentsToDefault = function () {
+  if (!isAdminUserLoggedIn()) {
+    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மீட்டமைக்க முடியும்.");
+    return;
+  }
   seedDefaultEnrolledStudents();
   if (typeof renderEnrolledStudentsTable === "function") {
     renderEnrolledStudentsTable();
   }
 };
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    window.getEnrolledStudentsList();
+window.syncEnrolledStudentsAdminVisibility = function () {
+  const section = document.getElementById("view-enrolledStudents");
+  const tbody = document.getElementById("enrolledStudentsTbody");
+  const badge = document.getElementById("enrolledCountBadge");
+  if (!section) return;
+
+  const isAdmin = isAdminUserLoggedIn();
+  const controlsWrap = section.querySelector(".article-main-card > div:nth-of-type(1)");
+  const addFormCard = section.querySelector(".article-main-card > .builder-card");
+  const tableWrap = section.querySelector(".article-main-card > .table-wrapper");
+  const sidebarCard = section.querySelector(".article-sidebar-card");
+
+  let lockedBox = document.getElementById("enrolledAdminLockedBox");
+  if (!lockedBox && section.querySelector(".article-main-card")) {
+    lockedBox = document.createElement("div");
+    lockedBox.id = "enrolledAdminLockedBox";
+    lockedBox.className = "builder-card";
+    lockedBox.style.cssText =
+      "background:#fffbeb; border-color:#f59e0b; padding:1.25rem; text-align:center; margin-top:0.75rem;";
+    lockedBox.innerHTML = `
+      <p style="font-weight:700; color:#92400e; margin-bottom:0.75rem;">
+        🔒 இந்த மாணவர் சேர்க்கைப் பட்டியல் அணுக்கர் (Admin) உள்நுழைவு செய்தவருக்கு மட்டுமே காண்பிக்கப்படும்.
+      </p>
+      <button type="button" class="pill-btn primary-pill" onclick="typeof toggleAdminAuth === 'function' ? toggleAdminAuth() : document.getElementById('adminLoginModal')?.style?.setProperty('display','flex')">
+        🔐 அணுக்கர் உள்நுழைவு
+      </button>
+    `;
+    section.querySelector(".article-main-card").appendChild(lockedBox);
+  }
+
+  if (isAdmin) {
+    if (controlsWrap) controlsWrap.style.display = "";
+    if (addFormCard) addFormCard.style.display = "";
+    if (tableWrap) tableWrap.style.display = "";
+    if (sidebarCard) sidebarCard.style.display = "";
+    if (lockedBox) lockedBox.style.display = "none";
     if (typeof renderEnrolledStudentsTable === "function") {
       renderEnrolledStudentsTable();
     }
+  } else {
+    if (controlsWrap) controlsWrap.style.display = "none";
+    if (addFormCard) addFormCard.style.display = "none";
+    if (tableWrap) tableWrap.style.display = "none";
+    if (sidebarCard) sidebarCard.style.display = "none";
+    if (lockedBox) lockedBox.style.display = "block";
+    if (badge) badge.textContent = "அணுக்கருக்கு மட்டும் (Admin Only)";
+    if (tbody) tbody.innerHTML = "";
+  }
+};
+
+document.addEventListener("click", (e) => {
+  if (
+    e.target.closest("#adminLoginModal button") ||
+    e.target.closest("#adminAuthBtn") ||
+    e.target.closest("#floating-admin-btn") ||
+    e.target.closest("#tab-enrolledStudents")
+  ) {
+    setTimeout(() => window.syncEnrolledStudentsAdminVisibility(), 50);
+  }
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    window.getEnrolledStudentsList();
+    window.syncEnrolledStudentsAdminVisibility();
   });
 } else {
   window.getEnrolledStudentsList();
-  if (typeof renderEnrolledStudentsTable === "function") {
-    renderEnrolledStudentsTable();
-  }
+  window.syncEnrolledStudentsAdminVisibility();
 }
