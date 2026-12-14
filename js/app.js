@@ -413,8 +413,6 @@ function changeWeek(delta) {
   selectWeek(currentWeekIdx + delta);
 }
 
-// 5. வலதுபுறப் பலகை (ஆய்வக Prompts / வாராந்திர MCQ / e-Portfolio பணி)
-
 // =========================================================================
 // 5. வாராந்திர 30 பல்தேர்வு வினாக்கள் (300 MCQs) & தனிநபர் Random தேர்வு அமைப்பு
 // =========================================================================
@@ -813,6 +811,15 @@ function generateUniqueRandomQuizForStudent(weekNum, count = 10) {
   return currentActiveQuizSet;
 }
 
+function copyPromptText(promptIdx, btnEl) {
+  const w = COURSE_WEEKS[currentWeekIdx];
+  if (!w || !w.prompts[promptIdx]) return;
+  navigator.clipboard.writeText(w.prompts[promptIdx].text);
+  const old = btnEl.textContent;
+  btnEl.textContent = '✅ நகலெடுக்கப்பட்டது';
+  setTimeout(() => { btnEl.textContent = old; }, 1500);
+}
+
 function switchRightSubTab(subTab) {
   currentRightSubTab = subTab;
   document.querySelectorAll('.p-tab').forEach(btn => btn.classList.remove('active'));
@@ -838,7 +845,7 @@ function renderRightPanel() {
         <div class="prompt-text">${p.text}</div>
       </div>
     `).join('');
-} else if (currentRightSubTab === 'quiz') {
+  } else if (currentRightSubTab === 'quiz') {
     const wNum = w.week;
     const questions = generateUniqueRandomQuizForStudent(wNum, 10);
     const optionLetters = ['அ', 'ஆ', 'இ', 'ஈ'];
@@ -863,8 +870,17 @@ function renderRightPanel() {
       <button class="btn-primary" style="width:100%;" onclick="submitWeeklyQuiz(${wNum})">✅ விடைகளைச் சரிபார் & பட்டியலில் சேர்</button>
       <div id="quizResultBox" style="margin-top:0.75rem;"></div>
     `;
+  } else if (currentRightSubTab === 'portfolio') {
+    body.innerHTML = `
+      <div class="step-box">
+        <strong class="step-title">📌 வாரம் ${w.week} – e-Portfolio செயல்பாட்டு இலக்கு</strong>
+        <p style="margin:0.4rem 0 0.75rem;">${w.portfolioTask}</p>
+        <button class="btn-primary" style="width:100%;" onclick="openPortfolioForCurrentWeek()">✍️ இந்த வார e-Portfolio இடுகையை உருவாக்கு →</button>
+      </div>
+    `;
   }
-  
+}
+
 function submitWeeklyQuiz(weekNum) {
   const questions = currentActiveQuizSet;
   if (!questions || questions.length === 0) return;
@@ -1391,6 +1407,7 @@ function toggleAdminAuth() {
     setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
   }
 }
+
 function closeAdminModal() {
   document.getElementById('adminLoginModal').classList.remove('open');
 }
@@ -1512,7 +1529,7 @@ function renderSubmissionsTable() {
     statsEl.textContent = `மொத்த ஒப்படைப்புகள்: ${allList.length} | மதிப்பிடப்பட்டவை: ${gradedCount} ${adminMode ? '• (அணுக்கர் நிலை)' : '• (மாணவர் பார்வை நிலை)'}`;
   }
 
-if (filtered.length === 0) {
+  if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--text-muted);">இதுவரை ஒப்படைப்புகள் எதுவும் பதிவாகவில்லை. <strong>'e-Portfolio & Prompt'</strong> தாவலில் விவரங்களை உள்ளிட்டு <strong>'✅ ஒப்படைப்பைச் சமர்ப்பி'</strong> பொத்தானை அழுத்தவும்.</td></tr>`;
     return;
   }
@@ -1716,6 +1733,7 @@ function saveGoogleSheetUrl() {
     alert('Google Sheet இணைப்பு நீக்கப்பட்டது.');
   }
 }
+
 // =========================================================================
 // 10. சான்றிதழ் விண்ணப்பம், அணுக்கர் ஒப்புதல் & தானியங்கி PDF மின்னஞ்சல் அனுப்புதல்
 // =========================================================================
