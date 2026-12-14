@@ -1074,17 +1074,38 @@ function isAdminLoggedIn() {
 
 function updateAdminButtonUI() {
   const btn = document.getElementById('adminAuthBtn');
-  if (!btn) return;
-  if (isAdminLoggedIn()) {
-    btn.textContent = '🔓 அணுக்கர் வெளியேறு (Admin Active)';
-    btn.style.background = '#166534';
-    btn.style.borderColor = '#166534';
-  } else {
-    btn.textContent = '🔐 அணுக்கர் உள்நுழைவு (Admin)';
-    btn.style.background = '#7c2d12';
-    btn.style.borderColor = '#7c2d12';
+  const floatBtn = document.getElementById('floating-admin-btn');
+  const active = isAdminLoggedIn();
+
+  if (btn) {
+    if (active) {
+      btn.textContent = '🔓 அணுக்கர் வெளியேறு (Admin Active)';
+      btn.style.background = '#166534';
+      btn.style.borderColor = '#166534';
+    } else {
+      btn.textContent = '🔐 அணுக்கர் உள்நுழைவு (Admin)';
+      btn.style.background = '#7c2d12';
+      btn.style.borderColor = '#7c2d12';
+    }
+  }
+
+  if (floatBtn) {
+    if (active) {
+      floatBtn.textContent = '🔓 அணுக்கர் வெளியேறு';
+      floatBtn.style.backgroundColor = '#166534';
+      floatBtn.style.borderColor = '#86efac';
+      floatBtn.title = 'அணுக்கர் அமர்விலிருந்து வெளியேற அழுத்தவும்';
+    } else {
+      floatBtn.textContent = '🔐 அணுக்கர் உள்நுழைவு';
+      floatBtn.style.backgroundColor = '#7c2d12';
+      floatBtn.style.borderColor = '#fbbf24';
+      floatBtn.title = 'அணுக்கர் உள்நுழைவு செய்ய அழுத்தவும்';
+    }
   }
 }
+
+// பக்கம் திறக்கும்போதே பொத்தானின் நிலையைச் சரியாகக் காட்ட
+document.addEventListener('DOMContentLoaded', updateAdminButtonUI);
 
 function toggleAdminAuth() {
   if (isAdminLoggedIn()) {
