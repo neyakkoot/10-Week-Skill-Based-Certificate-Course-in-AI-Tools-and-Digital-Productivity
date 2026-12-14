@@ -219,6 +219,28 @@ let currentFontSize = 1.06;
 let currentRightSubTab = 'prompts';
 let isSpeaking = false;
 
+// பாதுகாப்பான URL சரிபார்ப்பு
+function isSafeUrl(rawUrl) {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch (e) {
+    return false;
+  }
+}
+
+// HTML தப்பித்தல் (XSS தடுப்பு)
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // 1. தாவல் மாற்றம்
 function switchViewTab(tabName) {
   document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -261,12 +283,12 @@ function renderWeekList(items = COURSE_WEEKS, query = '') {
     const li = document.createElement('li');
     li.className = 'story-item' + (actualIdx === currentWeekIdx ? ' active' : '');
     const snippetHtml = query
-      ? `<div class="story-snippet">பொருத்தம்: ${item.part}</div>`
+      ? `<div class="story-snippet">பொருத்தம்: ${escapeHtml(item.part)}</div>`
       : '';
     li.innerHTML = `
       <div class="story-item-top">
         <span class="story-num">வாரம் ${String(item.week).padStart(2, '0')}</span>
-        <span>${item.shortTitle}</span>
+        <span>${escapeHtml(item.shortTitle)}</span>
       </div>
       ${snippetHtml}
     `;
@@ -276,9 +298,11 @@ function renderWeekList(items = COURSE_WEEKS, query = '') {
 }
 
 function filterWeeks() {
-  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const searchEl = document.getElementById('searchInput');
+  const statusEl = document.getElementById('weekCountStatus');
+  const q = (searchEl?.value || '').trim().toLowerCase();
   if (!q) {
-    document.getElementById('weekCountStatus').textContent = 'மொத்தம் 10 வாரங்கள்';
+    if (statusEl) statusEl.textContent = 'மொத்தம் 10 வாரங்கள்';
     renderWeekList(COURSE_WEEKS);
     return;
   }
@@ -286,7 +310,7 @@ function filterWeeks() {
     const blob = [w.title, w.shortTitle, ...w.theory, ...w.labSteps.map(s => s.desc), ...w.prompts.map(p => p.text)].join(' ').toLowerCase();
     return blob.includes(q);
   });
-  document.getElementById('weekCountStatus').textContent = `${filtered.length} வாரங்கள் பொருந்தின`;
+  if (statusEl) statusEl.textContent = `${filtered.length} வாரங்கள் பொருந்தின`;
   renderWeekList(filtered, q);
 }
 
@@ -297,32 +321,41 @@ function selectWeek(idx) {
   currentWeekIdx = idx;
   const w = COURSE_WEEKS[idx];
 
-  document.getElementById('weekBadge').textContent = `${w.part} • வாரம் ${w.week}`;
-  document.getElementById('weekTitle').textContent = w.title;
-  document.getElementById('weekIndicator').textContent = `வாரம் ${w.week} / 10`;
+  const badgeEl = document.getElementById('weekBadge');
+  const titleEl = document.getElementById('weekTitle');
+  const indEl = document.getElementById('weekIndicator');
+  const prevBtn = document.getElementById('prevWeekBtn');
+  const nextBtn = document.getElementById('nextWeekBtn');
+  const contentEl = document.getElementById('weekContent');
+
+  if (badgeEl) badgeEl.textContent = `${w.part} • வாரம் ${w.week}`;
+  if (titleEl) titleEl.textContent = w.title;
+  if (indEl) indEl.textContent = `வாரம் ${w.week} / 10`;
   const pBar = document.getElementById('weekProgressBar');
   if (pBar) pBar.style.width = `${w.week * 10}%`;
-  document.getElementById('prevWeekBtn').disabled = idx === 0;
-  document.getElementById('nextWeekBtn').disabled = idx === COURSE_WEEKS.length - 1;
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.disabled = idx === COURSE_WEEKS.length - 1;
 
   const theoryHtml = w.theory.map(t => `<li>${t}</li>`).join('');
   const labHtml = w.labSteps.map(s => `
     <div class="step-box">
-      <strong class="step-title">${s.step}</strong>
-      <div>${s.desc}</div>
+      <strong class="step-title">${escapeHtml(s.step)}</strong>
+      <div>${escapeHtml(s.desc)}</div>
     </div>
   `).join('');
 
-  document.getElementById('weekContent').innerHTML = `
-    <div class="lesson-block">
-      <h3>1. கருத்தியல் விளக்கம் (20 நிமிடங்கள்)</h3>
-      <ul>${theoryHtml}</ul>
-    </div>
-    <div class="lesson-block">
-      <h3>2. கணினி ஆய்வகச் செயல்முறைப் பயிற்சி (40 நிமிடங்கள்)</h3>
-      ${labHtml}
-    </div>
-  `;
+  if (contentEl) {
+    contentEl.innerHTML = `
+      <div class="lesson-block">
+        <h3>1. கருத்தியல் விளக்கம் (20 நிமிடங்கள்)</h3>
+        <ul>${theoryHtml}</ul>
+      </div>
+      <div class="lesson-block">
+        <h3>2. கணினி ஆய்வகச் செயல்முறைப் பயிற்சி (40 நிமிடங்கள்)</h3>
+        ${labHtml}
+      </div>
+    `;
+  }
 
   renderWeekList();
   renderRightPanel();
@@ -347,7 +380,7 @@ const WEEKLY_MCQS_BANK = {
     { q: 'AI, Generative AI, LLM ஆகியவற்றின் சரியான உள்ளடக்கப் படிநிலை எது?', opts: ['LLM → AI → GenAI', 'AI → Generative AI → LLM', 'GenAI → LLM → AI', 'மூன்றும் ஒன்றே'], ans: 1 },
     { q: 'செய்யறிவு இல்லாத உண்மைத் தகவல்களைக் கற்பனையாக உருவாக்கித் தரும் பிழை எவ்வாறு அழைக்கப்படுகிறது?', opts: ['Hallucination (மாயத்தோற்றப் பிழை)', 'Compilation', 'Encryption', 'Formatting'], ans: 0 },
     { q: 'AI வழங்கிய பதிலைக் கல்வி அல்லது ஆய்வில் பயன்படுத்துவதற்கு முன் மாணவர் என்ன செய்ய வேண்டும்?', opts: ['அப்படியே நகலெடுக்க வேண்டும்', 'பாடநூல் அல்லது நம்பகமான ஆதாரத்துடன் சரிபார்க்க வேண்டும்', 'யாருக்கும் காட்டக் கூடாது', 'பயன்படுத்துவதை நிறுத்த வேண்டும்'], ans: 1 },
-    { q: 'பொது AI கருவிகளில் (ChatGPT / Gemini) எவற்றை ஒருபோதும் பதிவேற்றக் கூடாது?', opts: ['பொது அறிவுக் கேள்விகள்', 'ஆதார் எண், வங்கி விவரங்கள், கடவுச்சொற்கள்', 'இலக்கண விதிகள்', 'பாடத் தலைப்புகள்'], ans: 1 },
+    { q: 'பொது AI கருவிகளில் (ChatGPT / Gemini) எவற்றை ஒருபோதும் பதிவேற்றக் கூடாது?', opts: ['பொது அறிவுக் கேள்விகள்', 'தனிப்பட்ட அடையாள எண்கள், வங்கி விவரங்கள், கடவுச்சொற்கள்', 'இலக்கண விதிகள்', 'பாடத் தலைப்புகள்'], ans: 1 },
     { q: 'மின்னஞ்சலில் தேவையற்ற விளம்பரங்களைப் பிரிக்கும் Spam Filter எந்தத் தொழில்நுட்பம்?', opts: ['பாரம்பரிய AI (Traditional AI)', '3D Printing', 'USB', 'Scanner'], ans: 0 },
     { q: 'பிறருடைய படைப்புகளை அப்படியே நகலெடுத்துத் தன் பெயரில் சமர்ப்பிக்கும் தவறு எவ்வாறு அழைக்கப்படுகிறது?', opts: ['Plagiarism (கருத்துத் திருட்டு)', 'Brainstorming', 'Translation', 'Debugging'], ans: 0 },
     { q: 'Google வரைபடத்தில் (Google Maps) போக்குவரத்து நெரிசலைக் கணித்து வழி காட்டுவது எதன் பயன்பாடு?', opts: ['செய்யறிவு (AI)', 'தட்டச்சுப் பொறி', 'ஒலிபெருக்கி', 'மின்விசிறி'], ans: 0 },
@@ -663,11 +696,11 @@ const WEEKLY_MCQS_BANK = {
 
 // ஒரு மாணவருக்கு வழங்கப்பட்ட வினாக்கள் மற்றவருக்கு வராமல் தடுக்கும் & பெரிய திரையில் 1-வினா தேர்வு அமைப்பு
 const USED_MCQ_STORAGE_KEY = 'skacas_ai_used_mcq_indices_v1';
-let currentActiveQuizSet = [];   // தற்போதைய மாணவருக்கு ஒதுக்கப்பட்ட 10 வினாக்கள்
-let currentQuizWeekNum = 1;      // தற்போதைய தேர்வு வாரம்
-let currentExamQuestionIdx = 0;  // தற்போது திரையில் தெரியும் வினா எண் (0 முதல் 9 வரை)
-let studentQuizAnswers = {};     // { 0: 2, 1: 0, ... } மாணவர் தேர்ந்தெடுத்த விடைகள்
-let isExamSubmitted = false;     // தேர்வு சமர்ப்பிக்கப்பட்டதா?
+let currentActiveQuizSet = [];
+let currentQuizWeekNum = 1;
+let currentExamQuestionIdx = 0;
+let studentQuizAnswers = {};
+let isExamSubmitted = false;
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -884,7 +917,7 @@ function ensureBigExamModalExists() {
             <div id="bigExamSubtitle" style="font-size:0.82rem; opacity:0.9;">10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி • சுயமதிப்பீட்டுத் தேர்வு</div>
             <h2 id="bigExamTitle" style="margin:0.15rem 0 0; font-size:1.15rem;">வாரம் 1 – பல்தேர்வு வினாத்தாள்</h2>
           </div>
-          <button onclick="closeBigExamModal()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.45); border-radius:8px; padding:0.4rem 0.85rem; font-weight:700; cursor:pointer;">✕ மூடு</button>
+          <button type="button" onclick="closeBigExamModal()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.45); border-radius:8px; padding:0.4rem 0.85rem; font-weight:700; cursor:pointer;">✕ மூடு</button>
         </div>
 
         <div class="big-exam-progress-wrap">
@@ -928,7 +961,8 @@ function closeBigExamModal() {
   if (modal) modal.classList.remove('open');
 }
 
-function selectBigExamOption(qIdx, optIdx) {
+function selectBigExamOption(qIdx, optIdx, event) {
+  if (event) event.stopPropagation();
   if (isExamSubmitted) return;
   studentQuizAnswers[qIdx] = optIdx;
   renderBigExamQuestion();
@@ -954,7 +988,6 @@ function renderBigExamQuestion() {
     : `வினா ${qIdx + 1} / ${total}`;
   document.getElementById('bigExamAnsweredCount').textContent = `பதிலளித்தவை: ${answeredTotal} / ${total}`;
 
-  // 1 முதல் 10 வரையிலான விரைவு எண் பொத்தான்கள்
   const dotsHtml = currentActiveQuizSet.map((item, idx) => {
     const isCurr = idx === qIdx;
     const chosen = studentQuizAnswers[idx];
@@ -969,7 +1002,6 @@ function renderBigExamQuestion() {
   }).join('');
   document.getElementById('bigExamNavDots').innerHTML = dotsHtml;
 
-  // தற்போதைய ஒரு வினாவும் அதன் 4 தெரிவுகளும்
   const chosenOpt = studentQuizAnswers[qIdx];
   const optionsHtml = qItem.opts.map((optText, oIdx) => {
     let cardClass = 'big-exam-option-card';
@@ -988,10 +1020,10 @@ function renderBigExamQuestion() {
     }
 
     return `
-      <div class="${cardClass}" onclick="selectBigExamOption(${qIdx}, ${oIdx})">
-        <input type="radio" name="big_exam_radio_${qIdx}" ${chosenOpt === oIdx ? 'checked' : ''} ${isExamSubmitted ? 'disabled' : ''} style="margin-top:0.32rem; transform:scale(1.25); accent-color:#8b1e1e;" />
+      <div class="${cardClass}" onclick="selectBigExamOption(${qIdx}, ${oIdx}, event)">
+        <input type="radio" name="big_exam_radio_${qIdx}" ${chosenOpt === oIdx ? 'checked' : ''} ${isExamSubmitted ? 'disabled' : ''} onclick="selectBigExamOption(${qIdx}, ${oIdx}, event)" style="margin-top:0.32rem; transform:scale(1.25); accent-color:#8b1e1e;" />
         <div style="flex:1;">
-          <strong>(${optionLetters[oIdx]})</strong> ${optText}
+          <strong>(${optionLetters[oIdx]})</strong> ${escapeHtml(optText)}
         </div>
         ${statusBadge}
       </div>
@@ -1001,13 +1033,12 @@ function renderBigExamQuestion() {
   document.getElementById('bigExamBody').innerHTML = `
     <div class="big-exam-q-text">
       <span style="color:#8b1e1e; font-size:0.95rem; display:block; margin-bottom:0.3rem;">வினா ${qIdx + 1} / ${total}:</span>
-      ${qItem.q}
+      ${escapeHtml(qItem.q)}
     </div>
     <div>${optionsHtml}</div>
     <div id="bigExamSummaryBanner" style="margin-top:1rem;"></div>
   `;
 
-  // கீழ்ப்பகுதி வழிசெலுத்தல் பொத்தான்கள்
   const isFirst = qIdx === 0;
   const isLast = qIdx === total - 1;
 
@@ -1075,7 +1106,7 @@ function renderBigExamFinalBanner() {
   if (studentName) {
     banner.innerHTML = `
       <div style="background:#dcfce7; border:1.5px solid #86efac; color:#14532d; padding:0.9rem 1.1rem; border-radius:10px; font-size:0.96rem;">
-        🎉 <strong>${studentName}</strong> — வாரம் ${currentQuizWeekNum} தேர்வு மதிப்பெண்: <strong>${score} / ${total}</strong><br>
+        🎉 <strong>${escapeHtml(studentName)}</strong> — வாரம் ${currentQuizWeekNum} தேர்வு மதிப்பெண்: <strong>${score} / ${total}</strong><br>
         ✅ இம்மதிப்பெண் <strong>'மாணவர் ஒப்படைப்பு & மதிப்பெண்'</strong> பட்டியலில் சேர்க்கப்பட்டுள்ளது. மேலே உள்ள எண் பொத்தான்களை அழுத்தி ஒவ்வொரு வினாவின் சரியான விடையையும் சரிபார்க்கலாம்.
       </div>
     `;
@@ -1092,7 +1123,9 @@ function renderBigExamFinalBanner() {
 function copyPromptText(promptIdx, btnEl) {
   const w = COURSE_WEEKS[currentWeekIdx];
   if (!w || !w.prompts[promptIdx]) return;
-  navigator.clipboard.writeText(w.prompts[promptIdx].text);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(w.prompts[promptIdx].text).catch(() => {});
+  }
   const old = btnEl.textContent;
   btnEl.textContent = '✅ நகலெடுக்கப்பட்டது';
   setTimeout(() => { btnEl.textContent = old; }, 1500);
@@ -1117,10 +1150,10 @@ function renderRightPanel() {
     body.innerHTML = w.prompts.map((p, i) => `
       <div class="prompt-card">
         <div class="prompt-card-top">
-          <span class="prompt-label">💡 ${p.label}</span>
-          <button class="tool-btn" style="padding:0.2rem 0.55rem; font-size:0.75rem;" onclick="copyPromptText(${i}, this)">📋 நகலெடு</button>
+          <span class="prompt-label">💡 ${escapeHtml(p.label)}</span>
+          <button type="button" class="tool-btn" style="padding:0.2rem 0.55rem; font-size:0.75rem;" onclick="copyPromptText(${i}, this)">📋 நகலெடு</button>
         </div>
-        <div class="prompt-text">${p.text}</div>
+        <div class="prompt-text">${escapeHtml(p.text)}</div>
       </div>
     `).join('');
   } else if (currentRightSubTab === 'quiz') {
@@ -1146,11 +1179,11 @@ function renderRightPanel() {
           30 வினாக்களிலிருந்து உங்களுக்கெனத் தேர்ந்தெடுக்கப்பட்ட 10 புதிய வினாக்கள், பெரிய திரையில் <strong>ஒரு நேரத்திற்கு ஒரு வினா வீதம்</strong> தெளிவாகத் தோன்றும்.
         </p>
         ${scoreStatusHtml}
-        <button class="btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;" onclick="openBigExamModal(${wNum}, true)">
+        <button type="button" class="btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;" onclick="openBigExamModal(${wNum}, true)">
           🖥️ பெரிய திரையில் தேர்வைத் தொடங்கு (10 வினாக்கள்) →
         </button>
         ${isExamSubmitted && currentQuizWeekNum === wNum ? `
-          <button class="tool-btn" style="width:100%; margin-top:0.5rem; padding:0.55rem;" onclick="openBigExamModal(${wNum}, false)">
+          <button type="button" class="tool-btn" style="width:100%; margin-top:0.5rem; padding:0.55rem;" onclick="openBigExamModal(${wNum}, false)">
             🔍 விடைகளைப் பெரிய திரையில் சரிபார்
           </button>
         ` : ''}
@@ -1160,8 +1193,8 @@ function renderRightPanel() {
     body.innerHTML = `
       <div class="step-box">
         <strong class="step-title">📌 வாரம் ${w.week} – e-Portfolio செயல்பாட்டு இலக்கு</strong>
-        <p style="margin:0.4rem 0 0.75rem;">${w.portfolioTask}</p>
-        <button class="btn-primary" style="width:100%;" onclick="openPortfolioForCurrentWeek()">✍️ இந்த வார e-Portfolio இடுகையை உருவாக்கு →</button>
+        <p style="margin:0.4rem 0 0.75rem;">${escapeHtml(w.portfolioTask)}</p>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="openPortfolioForCurrentWeek()">✍️ இந்த வார e-Portfolio இடுகையை உருவாக்கு →</button>
       </div>
     `;
   }
@@ -1314,7 +1347,7 @@ function initPortfolioWeekDropdown() {
   const sel = document.getElementById('portfolioWeekSelector');
   if (!sel) return;
   sel.innerHTML = COURSE_WEEKS.map((w, idx) =>
-    `<option value="${idx}">${w.title}</option>`
+    `<option value="${idx}">${escapeHtml(w.title)}</option>`
   ).join('');
   onPortfolioWeekChange();
 }
@@ -1325,18 +1358,22 @@ function onPortfolioWeekChange() {
   const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
   const preset = WEEKLY_PORTFOLIO_PRESETS[idx] || WEEKLY_PORTFOLIO_PRESETS[0];
 
-  document.getElementById('rctfDynamicHeading').textContent = `🛠️ 1. வாரம் ${w.week} – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்`;
-  document.getElementById('blogDynamicHeading').textContent = `🌐 2. வாரம் ${w.week} – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி`;
-  document.getElementById('selectedWeekGoalBox').textContent = w.portfolioTask;
+  const rctfHeading = document.getElementById('rctfDynamicHeading');
+  const blogHeading = document.getElementById('blogDynamicHeading');
+  const goalBox = document.getElementById('selectedWeekGoalBox');
 
-  document.getElementById('rctfRole').value = preset.role;
-  document.getElementById('rctfContext').value = preset.context;
-  document.getElementById('rctfTask').value = preset.task;
-  document.getElementById('rctfFormat').value = preset.format;
+  if (rctfHeading) rctfHeading.textContent = `🛠️ 1. வாரம் ${w.week} – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்`;
+  if (blogHeading) blogHeading.textContent = `🌐 2. வாரம் ${w.week} – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி`;
+  if (goalBox) goalBox.textContent = w.portfolioTask;
 
-  document.getElementById('epBlogTitle').value = preset.blogTitle;
-  document.getElementById('epLabels').value = preset.labels;
-  document.getElementById('epBeforePrompt').value = preset.beforePrompt;
+  if (document.getElementById('rctfRole')) document.getElementById('rctfRole').value = preset.role;
+  if (document.getElementById('rctfContext')) document.getElementById('rctfContext').value = preset.context;
+  if (document.getElementById('rctfTask')) document.getElementById('rctfTask').value = preset.task;
+  if (document.getElementById('rctfFormat')) document.getElementById('rctfFormat').value = preset.format;
+
+  if (document.getElementById('epBlogTitle')) document.getElementById('epBlogTitle').value = preset.blogTitle;
+  if (document.getElementById('epLabels')) document.getElementById('epLabels').value = preset.labels;
+  if (document.getElementById('epBeforePrompt')) document.getElementById('epBeforePrompt').value = preset.beforePrompt;
 
   generateRctfPrompt();
 }
@@ -1351,13 +1388,14 @@ function openPortfolioForCurrentWeek() {
 }
 
 function generateRctfPrompt() {
-  const r = document.getElementById('rctfRole').value.trim();
-  const c = document.getElementById('rctfContext').value.trim();
-  const t = document.getElementById('rctfTask').value.trim();
-  const f = document.getElementById('rctfFormat').value.trim();
+  const r = (document.getElementById('rctfRole')?.value || '').trim();
+  const c = (document.getElementById('rctfContext')?.value || '').trim();
+  const t = (document.getElementById('rctfTask')?.value || '').trim();
+  const f = (document.getElementById('rctfFormat')?.value || '').trim();
 
-  const fullPrompt = `${r}. ${c}. ${t}. ${f}.`;
-  document.getElementById('generatedPromptOutput').textContent = fullPrompt;
+  const fullPrompt = [r, c, t, f].filter(Boolean).join('. ') + ( [r, c, t, f].filter(Boolean).length ? '.' : '' );
+  const outEl = document.getElementById('generatedPromptOutput');
+  if (outEl) outEl.textContent = fullPrompt;
 }
 
 function buildPortfolioHtmlContent() {
@@ -1365,48 +1403,50 @@ function buildPortfolioHtmlContent() {
   const idx = sel ? parseInt(sel.value, 10) : 0;
   const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
 
-  const student = document.getElementById('epStudent').value.trim() || '[மாணவர் பெயர் / பதிவு எண்]';
-  const dept = document.getElementById('epDept').value.trim() || '[துறை & வகுப்பு]';
-  const blogTitle = document.getElementById('epBlogTitle').value.trim() || w.title;
-  const blogUrl = document.getElementById('epBlogUrl').value.trim() || 'https://meyveendu.blogspot.com/';
-  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini';
-  const labels = document.getElementById('epLabels').value.trim() || `AI Course, Week ${w.week}`;
-  const beforePrompt = document.getElementById('epBeforePrompt').value.trim() || '[சாதாரண Prompt]';
-  const afterPrompt = document.getElementById('generatedPromptOutput').textContent.trim();
-  const source = document.getElementById('epSource').value.trim() || '[சரிபார்க்கப் பயன்படுத்திய ஆதாரம்]';
-  const aiOutput = document.getElementById('epAiOutput').value.trim() || '[AI வெளியீடு மற்றும் திருத்தங்கள்]';
-  const reflection = document.getElementById('epReflection').value.trim() || '[சுயபரிசீலனைக் குறிப்பு]';
+  const student = (document.getElementById('epStudent')?.value || '').trim() || '[மாணவர் பெயர் / பதிவு எண்]';
+  const dept = (document.getElementById('epDept')?.value || '').trim() || '[துறை & வகுப்பு]';
+  const blogTitle = (document.getElementById('epBlogTitle')?.value || '').trim() || w.title;
+  const rawBlogUrl = (document.getElementById('epBlogUrl')?.value || '').trim() || 'https://meyveendu.blogspot.com/';
+  const safeBlogUrl = isSafeUrl(rawBlogUrl) ? rawBlogUrl : 'https://meyveendu.blogspot.com/';
+  const tool = (document.getElementById('epTool')?.value || '').trim() || 'Google Gemini';
+  const labels = (document.getElementById('epLabels')?.value || '').trim() || `AI Course, Week ${w.week}`;
+  const beforePrompt = (document.getElementById('epBeforePrompt')?.value || '').trim() || '[சாதாரண Prompt]';
+  const afterPrompt = (document.getElementById('generatedPromptOutput')?.textContent || '').trim();
+  const source = (document.getElementById('epSource')?.value || '').trim() || '[சரிபார்க்கப் பயன்படுத்திய ஆதாரம்]';
+  const aiOutput = (document.getElementById('epAiOutput')?.value || '').trim() || '[AI வெளியீடு மற்றும் திருத்தங்கள்]';
+  const reflection = (document.getElementById('epReflection')?.value || '').trim() || '[சுயபரிசீலனைக் குறிப்பு]';
 
   const htmlBody = `<div style="font-family: 'Noto Sans Tamil', sans-serif; line-height: 1.8; border: 1px solid #e5dccb; border-top: 4px solid #8b1e1e; border-radius: 10px; padding: 18px; background: #fffdf9;">
-  <h2 style="color: #8b1e1e; margin-top: 0;">${blogTitle}</h2>
-  <p><strong>மாணவர் பெயர் &amp; பதிவு எண்:</strong> ${student} | <strong>துறை:</strong> ${dept}</p>
+  <h2 style="color: #8b1e1e; margin-top: 0;">${escapeHtml(blogTitle)}</h2>
+  <p><strong>மாணவர் பெயர் &amp; பதிவு எண்:</strong> ${escapeHtml(student)} | <strong>துறை:</strong> ${escapeHtml(dept)}</p>
   <p><strong>பாடநெறி:</strong> செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் (10-Week Skill-Based Certificate Course)</p>
-  <p><strong>கற்றல் நோக்கம்:</strong> ${w.portfolioTask}</p>
+  <p><strong>கற்றல் நோக்கம்:</strong> ${escapeHtml(w.portfolioTask)}</p>
   <hr style="border: 0; border-top: 1px solid #e5dccb;" />
   <h3>1. பயன்படுத்திய AI கருவி &amp; கட்டளை வடிவமைப்பு (R-C-T-F Prompt)</h3>
   <ul>
-    <li><strong>பயன்படுத்திய AI கருவி:</strong> ${tool}</li>
-    <li><strong>திருத்தத்திற்கு முன் (சாதாரண Prompt):</strong> <code>${beforePrompt}</code></li>
-    <li><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong><br /><blockquote style="background:#faf6ee; padding:10px; border-left:4px solid #d97706;">${afterPrompt}</blockquote></li>
+    <li><strong>பயன்படுத்திய AI கருவி:</strong> ${escapeHtml(tool)}</li>
+    <li><strong>திருத்தத்திற்கு முன் (சாதாரண Prompt):</strong> <code>${escapeHtml(beforePrompt)}</code></li>
+    <li><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong><br /><blockquote style="background:#faf6ee; padding:10px; border-left:4px solid #d97706;">${escapeHtml(afterPrompt)}</blockquote></li>
   </ul>
   <h3>2. AI வெளியீடு, மூல ஆதாரச் சரிபார்ப்பு &amp; திருத்தங்கள்</h3>
   <ul>
-    <li><strong>சரிபார்க்கப் பயன்படுத்திய நம்பகமான ஆதாரம்:</strong> ${source}</li>
-    <li><strong>AI வெளியீடு &amp; செய்த திருத்தங்கள்:</strong> ${aiOutput}</li>
+    <li><strong>சரிபார்க்கப் பயன்படுத்திய நம்பகமான ஆதாரம்:</strong> ${escapeHtml(source)}</li>
+    <li><strong>AI வெளியீடு &amp; செய்த திருத்தங்கள்:</strong> ${escapeHtml(aiOutput)}</li>
   </ul>
   <h3>3. சுயபரிசீலனைக் குறிப்பு (Self-Reflection)</h3>
-  <p>${reflection}</p>
-  <p style="font-size: 0.85rem; color: #5c5146;"><strong>வகைச்சொற்கள் (Labels):</strong> ${labels} | <strong>வலைப்பூ:</strong> <a href="${blogUrl}" target="_blank">${blogUrl}</a></p>
+  <p>${escapeHtml(reflection)}</p>
+  <p style="font-size: 0.85rem; color: #5c5146;"><strong>வகைச்சொற்கள் (Labels):</strong> ${escapeHtml(labels)} | <strong>வலைப்பூ:</strong> <a href="${escapeHtml(safeBlogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeBlogUrl)}</a></p>
 </div>`;
 
-  return { w, student, dept, blogTitle, blogUrl, tool, labels, beforePrompt, afterPrompt, source, aiOutput, reflection, htmlBody };
+  return { w, student, dept, blogTitle, blogUrl: safeBlogUrl, tool, labels, beforePrompt, afterPrompt, source, aiOutput, reflection, htmlBody };
 }
 
 function publishDirectlyToBlogger() {
   const data = buildPortfolioHtmlContent();
-  document.getElementById('portfolioOutputBox').textContent = data.htmlBody;
+  const outBox = document.getElementById('portfolioOutputBox');
+  if (outBox) outBox.textContent = data.htmlBody;
 
-  if (navigator.clipboard) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(data.htmlBody).catch(() => {});
   }
 
@@ -1415,15 +1455,17 @@ function publishDirectlyToBlogger() {
 
   const statusEl = document.getElementById('bloggerAutoStatus');
   if (statusEl) {
-    statusEl.innerHTML = `✅ Blogger புதிய இடுகைப் பக்கம் திறக்கப்பட்டுள்ளது! அதில் தலைப்பும் முழு வடிவமைப்பும் தானாக நிரம்பியிருக்கும். <strong>Labels</strong> பகுதியில் <code>${data.labels}</code> என்பதைச் சேர்த்து <strong>Publish</strong> பொத்தானை அழுத்தவும்.`;
+    statusEl.innerHTML = `✅ Blogger புதிய இடுகைப் பக்கம் திறக்கப்பட்டுள்ளது! அதில் தலைப்பும் முழு வடிவமைப்பும் தானாக நிரம்பியிருக்கும். <strong>Labels</strong> பகுதியில் <code>${escapeHtml(data.labels)}</code> என்பதைச் சேர்த்து <strong>Publish</strong> பொத்தானை அழுத்தவும்.`;
   }
 }
 
 function generateBlogPortfolioPost(mode = 'text') {
   const data = buildPortfolioHtmlContent();
+  const outBox = document.getElementById('portfolioOutputBox');
+  if (!outBox) return;
 
   if (mode === 'html') {
-    document.getElementById('portfolioOutputBox').textContent = `<!-- Blogger HTML View-இல் ஒட்ட வேண்டிய குறியீடு -->\n${data.htmlBody}`;
+    outBox.textContent = `<!-- Blogger HTML View-இல் ஒட்ட வேண்டிய குறியீடு -->\n${data.htmlBody}`;
     return;
   }
 
@@ -1462,12 +1504,15 @@ ${data.blogTitle}
 [குறிப்பு: இப்பணி கல்வி நேர்மை விதிகளின்படி AI கருவியின் துணையுடன் உருவாக்கப்பட்டு, மூல ஆதாரங்களுடன் சரிபார்க்கப்பட்டது.]
 ================================================================`;
 
-  document.getElementById('portfolioOutputBox').textContent = textPost;
+  outBox.textContent = textPost;
 }
 
 function copyElementText(elId, btnEl) {
-  const txt = document.getElementById(elId).textContent;
-  navigator.clipboard.writeText(txt);
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(el.textContent).catch(() => {});
+  }
   const old = btnEl.textContent;
   btnEl.textContent = '✅ நகலெடுக்கப்பட்டது';
   setTimeout(() => { btnEl.textContent = old; }, 1500);
@@ -1475,22 +1520,23 @@ function copyElementText(elId, btnEl) {
 
 // 7. சான்றிதழ் மதிப்பெண் கணிப்பான் (அக 40 + புற 60 = 100)
 function calculateCourseResult() {
-  const p = parseFloat(document.getElementById('mPortfolio').value) || 0;
-  const mcq = parseFloat(document.getElementById('mMcq').value) || 0;
-  const sem = parseFloat(document.getElementById('mSeminar').value) || 0;
+  const p = parseFloat(document.getElementById('mPortfolio')?.value) || 0;
+  const mcq = parseFloat(document.getElementById('mMcq')?.value) || 0;
+  const sem = parseFloat(document.getElementById('mSeminar')?.value) || 0;
   const internalTotal = +(p + mcq + sem).toFixed(2);
 
-  const ppt = parseFloat(document.getElementById('mPpt').value) || 0;
-  const email = parseFloat(document.getElementById('mEmail').value) || 0;
-  const resume = parseFloat(document.getElementById('mResume').value) || 0;
-  const aiVer = parseFloat(document.getElementById('mAiVerify').value) || 0;
-  const viva = parseFloat(document.getElementById('mViva').value) || 0;
+  const ppt = parseFloat(document.getElementById('mPpt')?.value) || 0;
+  const email = parseFloat(document.getElementById('mEmail')?.value) || 0;
+  const resume = parseFloat(document.getElementById('mResume')?.value) || 0;
+  const aiVer = parseFloat(document.getElementById('mAiVerify')?.value) || 0;
+  const viva = parseFloat(document.getElementById('mViva')?.value) || 0;
   const externalTotal = +(ppt + email + resume + aiVer + viva).toFixed(2);
 
   const grandTotal = +(internalTotal + externalTotal).toFixed(2);
   const isPass = internalTotal >= 16 && externalTotal >= 24 && grandTotal >= 50;
 
   const banner = document.getElementById('calcResultBanner');
+  if (!banner) return;
   banner.className = 'calc-result-banner ' + (isPass ? 'calc-pass' : 'calc-fail');
   banner.innerHTML = isPass
     ? `✅ தேர்ச்சி (சான்றிதழ் தகுதி உண்டு) — அக மதிப்பீடு: ${internalTotal}/40 | புற மதிப்பீடு: ${externalTotal}/60 | மொத்தம்: ${grandTotal}/100`
@@ -1507,7 +1553,10 @@ function toggleSpeak() {
     stopSpeaking();
     return;
   }
-  const text = document.getElementById('weekContent').innerText;
+  const contentEl = document.getElementById('weekContent');
+  const text = contentEl ? contentEl.innerText : '';
+  if (!text) return;
+
   const utt = new SpeechSynthesisUtterance(text);
   utt.lang = 'ta-IN';
   utt.rate = 0.96;
@@ -1516,8 +1565,10 @@ function toggleSpeak() {
 
   isSpeaking = true;
   const btn = document.getElementById('speakBtn');
-  btn.textContent = '⏹️ வாசிப்பை நிறுத்து';
-  btn.classList.add('speaking');
+  if (btn) {
+    btn.textContent = '⏹️ வாசிப்பை நிறுத்து';
+    btn.classList.add('speaking');
+  }
   window.speechSynthesis.speak(utt);
 }
 
@@ -1532,9 +1583,11 @@ function stopSpeaking() {
 }
 
 function copyWeekNotes() {
-  const title = document.getElementById('weekTitle').textContent;
-  const body = document.getElementById('weekContent').innerText;
-  navigator.clipboard.writeText(`${title}\n\n${body}`);
+  const title = document.getElementById('weekTitle')?.textContent || '';
+  const body = document.getElementById('weekContent')?.innerText || '';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(`${title}\n\n${body}`).catch(() => {});
+  }
   alert('இந்த வாரத்தின் பாடக்குறிப்புகள் நகலெடுக்கப்பட்டன.');
 }
 
@@ -1547,30 +1600,27 @@ function toggleSidebar(forceState) {
   switchViewTab('lessons');
   const container = document.getElementById('appContainer');
   const btn = document.getElementById('sidebarToggleBtn');
+  if (!container) return;
   const shouldOpen = typeof forceState === 'boolean' ? forceState : !container.classList.contains('sidebar-open');
   container.classList.toggle('sidebar-open', shouldOpen);
-  btn.classList.toggle('active-toggle', shouldOpen);
+  if (btn) btn.classList.toggle('active-toggle', shouldOpen);
 }
 
 function toggleAiExpand() {
   const container = document.getElementById('appContainer');
   const btn = document.getElementById('aiExpandBtn');
+  if (!container) return;
   const expanded = container.classList.toggle('ai-expanded');
-  btn.textContent = expanded ? '⤡ சுருக்கு' : '⤢ விரிவாக்கு';
+  if (btn) btn.textContent = expanded ? '⤡ சுருக்கு' : '⤢ விரிவாக்கு';
 }
 
 function openOverviewModal() {
-  document.getElementById('overviewModal').classList.add('open');
+  document.getElementById('overviewModal')?.classList.add('open');
 }
 
 function closeOverviewModal() {
-  document.getElementById('overviewModal').classList.remove('open');
+  document.getElementById('overviewModal')?.classList.remove('open');
 }
-
-// தொடக்க இயக்கம்
-selectWeek(0);
-initPortfolioWeekDropdown();
-calculateCourseResult();
 
 // =========================================================================
 // 9. மாணவர் ஒப்படைப்புச் சமர்ப்பிப்பு (பொது) & மதிப்பெண் வழங்கல் (அணுக்கர் மட்டும்)
@@ -1632,8 +1682,6 @@ function updateAdminButtonUI() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', updateAdminButtonUI);
-
 function toggleAdminAuth() {
   if (isAdminLoggedIn()) {
     sessionStorage.removeItem(ADMIN_SESSION_KEY);
@@ -1642,27 +1690,30 @@ function toggleAdminAuth() {
     renderCertRequestsTable();
     alert('அணுக்கர் (Admin) அமர்விலிருந்து வெளியேறிவிட்டீர்கள்.');
   } else {
-    document.getElementById('adminPassInput').value = '';
-    document.getElementById('adminLoginError').textContent = '';
-    document.getElementById('adminLoginModal').classList.add('open');
-    setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+    const passInput = document.getElementById('adminPassInput');
+    const errEl = document.getElementById('adminLoginError');
+    if (passInput) passInput.value = '';
+    if (errEl) errEl.textContent = '';
+    document.getElementById('adminLoginModal')?.classList.add('open');
+    setTimeout(() => passInput?.focus(), 100);
   }
 }
 
 function closeAdminModal() {
-  document.getElementById('adminLoginModal').classList.remove('open');
+  document.getElementById('adminLoginModal')?.classList.remove('open');
 }
 
 function verifyAdminLogin() {
-  const entered = document.getElementById('adminPassInput').value.trim();
+  const entered = (document.getElementById('adminPassInput')?.value || '').trim();
+  const errEl = document.getElementById('adminLoginError');
   if (entered === ADMIN_PASSCODE) {
     sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
     closeAdminModal();
     updateAdminButtonUI();
     renderSubmissionsTable();
     renderCertRequestsTable();
-  } else {
-    document.getElementById('adminLoginError').textContent = '❌ தவறான கடவுச்சொல்! அணுக்கர் கடவுச்சொல்லைச் சரியாக உள்ளிடவும்.';
+  } else if (errEl) {
+    errEl.textContent = '❌ தவறான கடவுச்சொல்! அணுக்கர் கடவுச்சொல்லைச் சரியாக உள்ளிடவும்.';
   }
 }
 
@@ -1671,22 +1722,24 @@ async function submitStudentAssignment() {
   const idx = sel ? parseInt(sel.value, 10) : 0;
   const w = COURSE_WEEKS[idx] || COURSE_WEEKS[0];
 
-  const studentRaw = document.getElementById('epStudent').value.trim();
+  const studentEl = document.getElementById('epStudent');
+  const studentRaw = (studentEl?.value || '').trim();
   if (!studentRaw) {
     alert('தயவுசெய்து மாணவர் பெயர் மற்றும் பதிவு எண்ணை உள்ளிடவும்.');
-    document.getElementById('epStudent').focus();
+    studentEl?.focus();
     return;
   }
 
-  const dept = document.getElementById('epDept').value.trim() || 'குறிப்பிடப்படவில்லை';
-  const blogTitle = document.getElementById('epBlogTitle').value.trim() || w.title;
-  const blogUrl = document.getElementById('epBlogUrl').value.trim() || '';
-  const tool = document.getElementById('epTool').value.trim() || 'Google Gemini';
-  const beforePrompt = document.getElementById('epBeforePrompt').value.trim() || '';
-  const afterPrompt = document.getElementById('generatedPromptOutput').textContent.trim();
-  const source = document.getElementById('epSource').value.trim() || 'குறிப்பிடப்படவில்லை';
-  const aiOutput = document.getElementById('epAiOutput').value.trim() || '';
-  const reflection = document.getElementById('epReflection').value.trim() || '';
+  const dept = (document.getElementById('epDept')?.value || '').trim() || 'குறிப்பிடப்படவில்லை';
+  const blogTitle = (document.getElementById('epBlogTitle')?.value || '').trim() || w.title;
+  const rawBlogUrl = (document.getElementById('epBlogUrl')?.value || '').trim();
+  const blogUrl = isSafeUrl(rawBlogUrl) ? rawBlogUrl : '';
+  const tool = (document.getElementById('epTool')?.value || '').trim() || 'Google Gemini';
+  const beforePrompt = (document.getElementById('epBeforePrompt')?.value || '').trim() || '';
+  const afterPrompt = (document.getElementById('generatedPromptOutput')?.textContent || '').trim();
+  const source = (document.getElementById('epSource')?.value || '').trim() || 'குறிப்பிடப்படவில்லை';
+  const aiOutput = (document.getElementById('epAiOutput')?.value || '').trim() || '';
+  const reflection = (document.getElementById('epReflection')?.value || '').trim() || '';
 
   const newEntry = {
     id: 'SUB-' + Date.now(),
@@ -1723,21 +1776,22 @@ async function submitStudentAssignment() {
   }
   saveStoredSubmissions(list);
 
-  const gsheetUrl = localStorage.getItem(GSHEET_URL_STORAGE_KEY);
-  if (gsheetUrl) {
+  const gsheetUrl = (localStorage.getItem(GSHEET_URL_STORAGE_KEY) || '').trim();
+  if (isSafeUrl(gsheetUrl)) {
     try {
       await fetch(gsheetUrl, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newEntry)
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'SAVE_SUBMISSION', submission: newEntry })
       });
-    } catch (e) {}
+    } catch (e) {
+      // நெட்வொர்க் அல்லது CORS கட்டுப்பாடு இருந்தால் உள்ளூர் சேமிப்பு பாதுகாப்பாக இருக்கும்
+    }
   }
 
   const statusEl = document.getElementById('bloggerAutoStatus');
   if (statusEl) {
-    statusEl.innerHTML = `✅ <strong>${studentRaw}</strong> அவர்களின் <strong>வாரம் ${w.week}</strong> ஒப்படைப்பு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!`;
+    statusEl.innerHTML = `✅ <strong>${escapeHtml(studentRaw)}</strong> அவர்களின் <strong>வாரம் ${w.week}</strong> ஒப்படைப்பு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!`;
   }
 
   switchViewTab('submissions');
@@ -1774,48 +1828,49 @@ function renderSubmissionsTable() {
   }
 
   tbody.innerHTML = filtered.map((item, idx) => {
-    const blogLinkHtml = item.blogUrl
-      ? `<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; font-size:0.8rem;">🔗 வலைப்பூ இணைப்பைத் திற ↗</a>`
+    const safeUrl = isSafeUrl(item.blogUrl) ? item.blogUrl : '';
+    const blogLinkHtml = safeUrl
+      ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; font-size:0.8rem;">🔗 வலைப்பூ இணைப்பைத் திற ↗</a>`
       : `<span style="font-size:0.78rem; color:var(--text-muted);">இணைப்பு இல்லை</span>`;
 
     const hasMcq = item.mcqScore !== undefined && item.mcqScore !== '' && item.mcqScore !== null;
     const mcqBadge = hasMcq
-      ? `<span style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; padding:0.22rem 0.6rem; border-radius:999px; font-weight:700; font-size:0.82rem;">📝 ${item.mcqScore} / ${item.mcqMax || 10}</span>`
+      ? `<span style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; padding:0.22rem 0.6rem; border-radius:999px; font-weight:700; font-size:0.82rem;">📝 ${escapeHtml(item.mcqScore)} / ${escapeHtml(item.mcqMax || 10)}</span>`
       : `<span style="background:#f3f4f6; color:#6b7280; padding:0.2rem 0.5rem; border-radius:999px; font-size:0.75rem;">எழுதவில்லை</span>`;
 
     const isGraded = item.score !== '' && item.score !== null;
     const scoreBadge = isGraded
-      ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.2rem 0.55rem; border-radius:999px; font-weight:700;">${item.score} / ${item.maxScore}</span>`
+      ? `<span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.2rem 0.55rem; border-radius:999px; font-weight:700;">${escapeHtml(item.score)} / ${escapeHtml(item.maxScore)}</span>`
       : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.76rem;">மதிப்பிடப்படவில்லை</span>`;
 
     const gradingControlsHtml = adminMode
       ? `<div style="display:flex; gap:0.3rem; align-items:center; margin-top:0.35rem;">
-           <input type="number" min="0" max="${item.maxScore}" step="0.25" value="${item.score}" placeholder="0 - ${item.maxScore}"
-             onchange="quickUpdateScore('${item.id}', this.value)"
+           <input type="number" min="0" max="${escapeHtml(item.maxScore)}" step="0.25" value="${escapeHtml(item.score)}" placeholder="0 - ${escapeHtml(item.maxScore)}"
+             onchange="quickUpdateScore('${escapeHtml(item.id)}', this.value)"
              style="width:70px; padding:0.28rem 0.4rem; border:1px solid #d6cbb8; border-radius:5px; font-weight:700;" />
-           <button class="pill-btn primary-pill" style="padding:0.26rem 0.6rem; font-size:0.75rem;" onclick="openSubmissionDetail('${item.id}')">ஆய்வு</button>
+           <button type="button" class="pill-btn primary-pill" style="padding:0.26rem 0.6rem; font-size:0.75rem;" onclick="openSubmissionDetail('${escapeHtml(item.id)}')">ஆய்வு</button>
          </div>`
       : `<div style="font-size:0.73rem; color:#6b7280; margin-top:0.3rem;">🔒 அணுக்கர் மட்டும்</div>`;
 
     const actionColHtml = adminMode
-      ? `<button class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;" onclick="deleteSubmission('${item.id}')">🗑️ நீக்கு</button>`
+      ? `<button type="button" class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;" onclick="deleteSubmission('${escapeHtml(item.id)}')">🗑️ நீக்கு</button>`
       : `<span style="font-size:0.73rem; color:#6b7280;">🔒 பாதுகாக்கப்பட்டது</span>`;
 
     return `
       <tr>
         <td><strong>${idx + 1}</strong></td>
         <td>
-          <strong>${item.student}</strong><br>
-          <span style="font-size:0.8rem; color:var(--text-muted);">${item.dept}</span><br>
-          <span style="font-size:0.73rem; color:#6b7280;">🕒 ${item.submittedAt}</span>
+          <strong>${escapeHtml(item.student)}</strong><br>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(item.dept)}</span><br>
+          <span style="font-size:0.73rem; color:#6b7280;">🕒 ${escapeHtml(item.submittedAt)}</span>
         </td>
         <td>
-          <span class="badge">வாரம் ${item.weekNum}</span><br>
-          <strong style="font-size:0.85rem;">${item.blogTitle}</strong>
+          <span class="badge">வாரம் ${escapeHtml(item.weekNum)}</span><br>
+          <strong style="font-size:0.85rem;">${escapeHtml(item.blogTitle)}</strong>
         </td>
         <td>
-          <div style="font-size:0.82rem; margin-bottom:0.25rem;"><strong>கருவி:</strong> ${item.tool} | <strong>ஆதாரம்:</strong> ${item.source}</div>
-          <div style="font-size:0.8rem; color:#374151; margin-bottom:0.25rem;">${(item.aiOutput || item.reflection || '').slice(0, 90)}</div>
+          <div style="font-size:0.82rem; margin-bottom:0.25rem;"><strong>கருவி:</strong> ${escapeHtml(item.tool)} | <strong>ஆதாரம்:</strong> ${escapeHtml(item.source)}</div>
+          <div style="font-size:0.8rem; color:#374151; margin-bottom:0.25rem;">${escapeHtml((item.aiOutput || item.reflection || '').slice(0, 90))}</div>
           ${blogLinkHtml}
         </td>
         <td style="text-align:center;">
@@ -1826,7 +1881,7 @@ function renderSubmissionsTable() {
           ${gradingControlsHtml}
         </td>
         <td>
-          <div style="font-size:0.75rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${item.status}</div>
+          <div style="font-size:0.75rem; font-weight:600; color:${isGraded ? '#166534' : '#9a3412'}; margin-bottom:0.35rem;">${escapeHtml(item.status)}</div>
           ${actionColHtml}
         </td>
       </tr>
@@ -1842,8 +1897,12 @@ function quickUpdateScore(id, val) {
   const list = getStoredSubmissions();
   const idx = list.findIndex(i => i.id === id);
   if (idx === -1) return;
-  list[idx].score = val === '' ? '' : parseFloat(val);
-  if (val !== '') {
+  const num = parseFloat(val);
+  const maxS = parseFloat(list[idx].maxScore) || 10;
+  if (val === '' || Number.isNaN(num)) {
+    list[idx].score = '';
+  } else {
+    list[idx].score = Math.min(maxS, Math.max(0, num));
     list[idx].status = 'மதிப்பிடப்பட்டது (Evaluated)';
   }
   saveStoredSubmissions(list);
@@ -1861,31 +1920,39 @@ function openSubmissionDetail(id) {
 
   activeGradingSubmissionId = id;
   const contentBox = document.getElementById('modalSubmissionContent');
-  contentBox.innerHTML = `
-    <div style="background:var(--parchment); padding:0.9rem 1.1rem; border-radius:8px; border:1px solid var(--border);">
-      <p><strong>👤 மாணவர் பெயர் & பதிவு எண்:</strong> ${item.student} (${item.dept})</p>
-      <p><strong>📅 வாரம் & தலைப்பு:</strong> ${item.weekTitle} — <em>${item.blogTitle}</em></p>
-      <p><strong>🔗 வலைப்பூ இணைப்பு:</strong> ${item.blogUrl ? `<a href="${item.blogUrl}" target="_blank">${item.blogUrl} ↗</a>` : 'வழங்கப்படவில்லை'}</p>
-      <p><strong>🤖 பயன்படுத்திய AI கருவி:</strong> ${item.tool}</p>
-      <hr style="margin:0.6rem 0; border:0; border-top:1px solid var(--border);" />
-      <p><strong>திருத்தத்திற்கு முன் Prompt:</strong> <code>${item.beforePrompt || '-'}</code></p>
-      <p style="margin-top:0.4rem;"><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong></p>
-      <pre style="background:#fff; padding:0.65rem; border-left:3.5px solid var(--accent); border-radius:5px; white-space:pre-wrap; font-size:0.84rem;">${item.afterPrompt}</pre>
-      <p style="margin-top:0.5rem;"><strong>📚 சரிபார்க்கப் பயன்படுத்திய மூல ஆதாரம்:</strong> ${item.source}</p>
-      <p style="margin-top:0.4rem;"><strong>📝 AI வெளியீடு & மாணவர் செய்த திருத்தங்கள்:</strong><br>${item.aiOutput || '-'}</p>
-      <p style="margin-top:0.4rem;"><strong>💡 சுயபரிசீலனைக் குறிப்பு:</strong><br>${item.reflection || '-'}</p>
-    </div>
-  `;
+  const safeUrl = isSafeUrl(item.blogUrl) ? item.blogUrl : '';
+  if (contentBox) {
+    contentBox.innerHTML = `
+      <div style="background:var(--parchment); padding:0.9rem 1.1rem; border-radius:8px; border:1px solid var(--border);">
+        <p><strong>👤 மாணவர் பெயர் & பதிவு எண்:</strong> ${escapeHtml(item.student)} (${escapeHtml(item.dept)})</p>
+        <p><strong>📅 வாரம் & தலைப்பு:</strong> ${escapeHtml(item.weekTitle)} — <em>${escapeHtml(item.blogTitle)}</em></p>
+        <p><strong>🔗 வலைப்பூ இணைப்பு:</strong> ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeUrl)} ↗</a>` : 'வழங்கப்படவில்லை'}</p>
+        <p><strong>🤖 பயன்படுத்திய AI கருவி:</strong> ${escapeHtml(item.tool)}</p>
+        <hr style="margin:0.6rem 0; border:0; border-top:1px solid var(--border);" />
+        <p><strong>திருத்தத்திற்கு முன் Prompt:</strong> <code>${escapeHtml(item.beforePrompt || '-')}</code></p>
+        <p style="margin-top:0.4rem;"><strong>திருத்தத்திற்குப் பின் (R-C-T-F Prompt):</strong></p>
+        <pre style="background:#fff; padding:0.65rem; border-left:3.5px solid var(--accent); border-radius:5px; white-space:pre-wrap; font-size:0.84rem;">${escapeHtml(item.afterPrompt)}</pre>
+        <p style="margin-top:0.5rem;"><strong>📚 சரிபார்க்கப் பயன்படுத்திய மூல ஆதாரம்:</strong> ${escapeHtml(item.source)}</p>
+        <p style="margin-top:0.4rem;"><strong>📝 AI வெளியீடு & மாணவர் செய்த திருத்தங்கள்:</strong><br>${escapeHtml(item.aiOutput || '-')}</p>
+        <p style="margin-top:0.4rem;"><strong>💡 சுயபரிசீலனைக் குறிப்பு:</strong><br>${escapeHtml(item.reflection || '-')}</p>
+      </div>
+    `;
+  }
 
-  document.getElementById('gradeScoreInput').max = item.maxScore;
-  document.getElementById('gradeScoreInput').value = item.score;
-  document.getElementById('gradeStatusSelect').value = item.status;
-  document.getElementById('gradeRemarksInput').value = item.remarks || '';
-  document.getElementById('submissionDetailModal').classList.add('open');
+  const scoreInput = document.getElementById('gradeScoreInput');
+  const statusSelect = document.getElementById('gradeStatusSelect');
+  const remarksInput = document.getElementById('gradeRemarksInput');
+  if (scoreInput) {
+    scoreInput.max = item.maxScore;
+    scoreInput.value = item.score;
+  }
+  if (statusSelect) statusSelect.value = item.status;
+  if (remarksInput) remarksInput.value = item.remarks || '';
+  document.getElementById('submissionDetailModal')?.classList.add('open');
 }
 
 function closeSubmissionModal() {
-  document.getElementById('submissionDetailModal').classList.remove('open');
+  document.getElementById('submissionDetailModal')?.classList.remove('open');
   activeGradingSubmissionId = null;
 }
 
@@ -1899,10 +1966,12 @@ function saveSubmissionGrade() {
   const idx = list.findIndex(i => i.id === activeGradingSubmissionId);
   if (idx === -1) return;
 
-  const rawScore = document.getElementById('gradeScoreInput').value;
-  list[idx].score = rawScore === '' ? '' : parseFloat(rawScore);
-  list[idx].status = document.getElementById('gradeStatusSelect').value;
-  list[idx].remarks = document.getElementById('gradeRemarksInput').value.trim();
+  const rawScore = document.getElementById('gradeScoreInput')?.value ?? '';
+  const num = parseFloat(rawScore);
+  const maxS = parseFloat(list[idx].maxScore) || 10;
+  list[idx].score = (rawScore === '' || Number.isNaN(num)) ? '' : Math.min(maxS, Math.max(0, num));
+  list[idx].status = document.getElementById('gradeStatusSelect')?.value || 'மதிப்பிடப்பட்டது (Evaluated)';
+  list[idx].remarks = (document.getElementById('gradeRemarksInput')?.value || '').trim();
 
   saveStoredSubmissions(list);
   closeSubmissionModal();
@@ -1957,18 +2026,23 @@ function toggleCloudSyncSettings() {
   if (!box) return;
   box.style.display = box.style.display === 'none' ? 'block' : 'none';
   const saved = localStorage.getItem(GSHEET_URL_STORAGE_KEY) || '';
-  document.getElementById('googleSheetWebAppUrl').value = saved;
+  const input = document.getElementById('googleSheetWebAppUrl');
+  if (input) input.value = saved;
 }
 
 function saveGoogleSheetUrl() {
-  const url = document.getElementById('googleSheetWebAppUrl').value.trim();
-  if (url) {
-    localStorage.setItem(GSHEET_URL_STORAGE_KEY, url);
-    alert('Google Sheet Web App இணைப்பு சேமிக்கப்பட்டது!');
-  } else {
+  const url = (document.getElementById('googleSheetWebAppUrl')?.value || '').trim();
+  if (!url) {
     localStorage.removeItem(GSHEET_URL_STORAGE_KEY);
     alert('Google Sheet இணைப்பு நீக்கப்பட்டது.');
+    return;
   }
+  if (!isSafeUrl(url)) {
+    alert('தயவுசெய்து சரியான https:// இணைப்பை உள்ளிடவும்.');
+    return;
+  }
+  localStorage.setItem(GSHEET_URL_STORAGE_KEY, url);
+  alert('Google Sheet Web App இணைப்பு சேமிக்கப்பட்டது!');
 }
 
 // =========================================================================
@@ -1991,19 +2065,25 @@ function saveCertRequests(list) {
 }
 
 function submitCertificateRequest() {
-  const nameTa = document.getElementById('certNameTa').value.trim();
-  const nameEn = document.getElementById('certNameEn').value.trim();
-  const regNo = document.getElementById('certRegNo').value.trim().toUpperCase();
-  const deptTa = document.getElementById('certDeptTa').value.trim();
-  const deptEn = document.getElementById('certDeptEn').value.trim();
-  const email = document.getElementById('certEmail').value.trim();
-  const blogUrl = document.getElementById('certBlogUrl').value.trim();
-  const summary = document.getElementById('certSummary').value.trim();
-  const declared = document.getElementById('certDeclare').checked;
+  const nameTa = (document.getElementById('certNameTa')?.value || '').trim();
+  const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
+  const regNo = (document.getElementById('certRegNo')?.value || '').trim().toUpperCase();
+  const deptTa = (document.getElementById('certDeptTa')?.value || '').trim();
+  const deptEn = (document.getElementById('certDeptEn')?.value || '').trim();
+  const email = (document.getElementById('certEmail')?.value || '').trim();
+  const rawBlogUrl = (document.getElementById('certBlogUrl')?.value || '').trim();
+  const summary = (document.getElementById('certSummary')?.value || '').trim();
+  const declared = Boolean(document.getElementById('certDeclare')?.checked);
   const msgBox = document.getElementById('certSubmitMsg');
 
-  if (!nameTa || !nameEn || !regNo || !deptTa || !deptEn || !email || !blogUrl) {
+  if (!msgBox) return;
+
+  if (!nameTa || !nameEn || !regNo || !deptTa || !deptEn || !email || !rawBlogUrl) {
     msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ தயவுசெய்து தமிழ் & ஆங்கிலப் பெயர், பதிவு எண், தமிழ் & ஆங்கிலத் துறை, மின்னஞ்சல், வலைப்பூ இணைப்பு ஆகிய அனைத்தையும் நிரப்பவும். / Please fill in all Tamil and English fields.</div>`;
+    return;
+  }
+  if (!isSafeUrl(rawBlogUrl)) {
+    msgBox.innerHTML = `<div class="calc-result-banner calc-fail">⚠️ தயவுசெய்து http:// அல்லது https:// உடன் தொடங்கும் சரியான e-Portfolio வலைப்பூ இணைப்பை உள்ளிடவும்.</div>`;
     return;
   }
   if (!declared) {
@@ -2033,7 +2113,7 @@ function submitCertificateRequest() {
     deptEn,
     dept: `${deptTa} / ${deptEn}`,
     email,
-    blogUrl,
+    blogUrl: rawBlogUrl,
     summary: summary || `${completedWeeks} வாரப் பணிகள் நிறைவு`,
     scorePercent: computedPercent,
     approved: false,
@@ -2045,8 +2125,8 @@ function submitCertificateRequest() {
 
   msgBox.innerHTML = `
     <div class="calc-result-banner calc-pass">
-      ✅ <strong>${nameTa} / ${nameEn} (${regNo})</strong> அவர்களின் சான்றிதழ் விண்ணப்பம் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!<br>
-      அணுக்கர் ஒப்புதல் அளித்தவுடன் <strong>${email}</strong> என்ற மின்னஞ்சலுக்குப் PDF சான்றிதழ் அனுப்பப்படும்.
+      ✅ <strong>${escapeHtml(nameTa)} / ${escapeHtml(nameEn)} (${escapeHtml(regNo)})</strong> அவர்களின் சான்றிதழ் விண்ணப்பம் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!<br>
+      அணுக்கர் ஒப்புதல் அளித்தவுடன் <strong>${escapeHtml(email)}</strong> என்ற மின்னஞ்சலுக்குப் PDF சான்றிதழ் அனுப்பப்படும்.
     </div>`;
 }
 
@@ -2063,16 +2143,19 @@ function renderCertRequestsTable() {
   const adminMode = isAdminLoggedIn();
 
   tbody.innerHTML = list.map((item, idx) => {
-    const displayName = item.nameTa ? `${item.nameTa}<br><span style="font-size:0.82rem; color:#374151;">${item.nameEn}</span>` : item.name;
-    const displayDept = item.deptTa ? `${item.deptTa} / ${item.deptEn}` : item.dept;
+    const displayName = item.nameTa
+      ? `${escapeHtml(item.nameTa)}<br><span style="font-size:0.82rem; color:#374151;">${escapeHtml(item.nameEn)}</span>`
+      : escapeHtml(item.name);
+    const displayDept = item.deptTa ? `${escapeHtml(item.deptTa)} / ${escapeHtml(item.deptEn)}` : escapeHtml(item.dept);
+    const safeBlogUrl = isSafeUrl(item.blogUrl) ? item.blogUrl : '';
 
     const statusHtml = item.approved
       ? `<div style="display:flex; flex-direction:column; gap:0.35rem; align-items:flex-start;">
-           <span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${item.sentAt})</span>
-           ${adminMode ? `<button class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.73rem;" onclick="approveAndSendCertificate('${item.id}', this)">🔄 மீண்டும் அனுப்பு</button>` : ''}
+           <span style="background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ அனுப்பப்பட்டது (${escapeHtml(item.sentAt)})</span>
+           ${adminMode ? `<button type="button" class="tool-btn" style="padding:0.22rem 0.55rem; font-size:0.73rem;" onclick="approveAndSendCertificate('${escapeHtml(item.id)}', this)">🔄 மீண்டும் அனுப்பு</button>` : ''}
          </div>`
       : adminMode
-        ? `<button class="btn-primary" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="approveAndSendCertificate('${item.id}', this)">🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு</button>`
+        ? `<button type="button" class="btn-primary" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="approveAndSendCertificate('${escapeHtml(item.id)}', this)">🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு</button>`
         : `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:0.25rem 0.65rem; border-radius:999px; font-size:0.78rem;">⏳ அணுக்கர் ஒப்புதலுக்காகக் காத்திருக்கிறது</span>`;
 
     return `
@@ -2080,16 +2163,16 @@ function renderCertRequestsTable() {
         <td><strong>${idx + 1}</strong></td>
         <td>
           <strong>${displayName}</strong><br>
-          <span style="font-size:0.8rem; color:var(--text-muted);">${item.regNo} • ${displayDept}</span><br>
-          <span style="font-size:0.73rem; color:#64748b;">விண்ணப்பித்த நாள்: ${item.appliedAt}</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(item.regNo)} • ${displayDept}</span><br>
+          <span style="font-size:0.73rem; color:#64748b;">விண்ணப்பித்த நாள்: ${escapeHtml(item.appliedAt)}</span>
         </td>
         <td>
-          <div style="font-size:0.82rem;">📧 ${item.email}</div>
-          <a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">🔗 e-Portfolio வலைப்பூ ↗</a>
+          <div style="font-size:0.82rem;">📧 ${escapeHtml(item.email)}</div>
+          ${safeBlogUrl ? `<a href="${escapeHtml(safeBlogUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">🔗 e-Portfolio வலைப்பூ ↗</a>` : '<span style="font-size:0.78rem; color:var(--text-muted);">இணைப்பு இல்லை</span>'}
         </td>
         <td>
-          <strong>${item.scorePercent}%</strong><br>
-          <span style="font-size:0.76rem; color:var(--text-muted);">${item.summary}</span>
+          <strong>${escapeHtml(item.scorePercent)}%</strong><br>
+          <span style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(item.summary)}</span>
         </td>
         <td>${statusHtml}</td>
       </tr>
@@ -2107,8 +2190,11 @@ async function approveAndSendCertificate(certId, btnEl) {
   if (idx === -1) return;
 
   const item = list[idx];
-  btnEl.disabled = true;
-  btnEl.textContent = '⏳ சான்றிதழ் அனுப்பப்படுகிறது...';
+  const originalText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ சான்றிதழ் அனுப்பப்படுகிறது...';
+  }
 
   const todayStr = new Date().toLocaleDateString('ta-IN');
   try {
@@ -2133,12 +2219,21 @@ async function approveAndSendCertificate(certId, btnEl) {
     list[idx].approved = true;
     list[idx].sentAt = todayStr;
     saveCertRequests(list);
-    alert(`✅ ${item.nameTa || item.name} (${item.email}) அவர்களுக்குப் PDF சான்றிதழ் வெற்றிகரமாக அனுப்பப்பட்டது!`);
+    alert(`✅ ${item.nameTa || item.name} (${item.email}) அவர்களுக்குப் PDF சான்றிதழ் கோரிக்கை அனுப்பப்பட்டது! (மின்னஞ்சல் வருகையைச் சரிபார்க்கவும்)`);
   } catch (err) {
-    btnEl.disabled = false;
-    btnEl.textContent = '🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு';
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = originalText || '🎓 அனுமதி நல்கு & மின்னஞ்சல் அனுப்பு';
+    }
     alert('மின்னஞ்சல் அனுப்புவதில் பிழை ஏற்பட்டது: ' + err.message);
   }
 }
 
-document.addEventListener('DOMContentLoaded', renderCertRequestsTable);
+// ஒரே ஒரு முறை DOM தயாரானதும் தொடக்கச் சார்புகளை இயக்குதல்
+document.addEventListener('DOMContentLoaded', () => {
+  selectWeek(0);
+  initPortfolioWeekDropdown();
+  calculateCourseResult();
+  updateAdminButtonUI();
+  renderCertRequestsTable();
+});
