@@ -860,6 +860,30 @@ body {
   margin-bottom: 0.35rem;
 }
 
+/* வலதுபுற மேல் மூலையில் மிதக்கும் அணுக்கர் பொத்தான் */
+.floating-admin-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: 2px solid #fbbf24;
+  background-color: #7c2d12;
+  color: #ffffff;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-admin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;
