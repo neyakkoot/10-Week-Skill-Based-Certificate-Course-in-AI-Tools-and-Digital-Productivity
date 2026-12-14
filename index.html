@@ -9,203 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- தனி Style கோப்பு இணைப்பு -->
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* வாராந்திர அட்டைகள் கட்டம் (வாரம் 1 – 10) */
-    .weekly-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      padding: 16px 0 6px 0;
-      font-family: "Noto Sans Tamil", "Latha", sans-serif;
-    }
-
-    .week-card {
-      background: #ffffff;
-      border: 1px solid #e5dccb;
-      border-top: 5px solid #8b1e1e;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .week-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(139, 30, 30, 0.12);
-    }
-
-    .week-card.active-week-card {
-      border-color: #d97706;
-      background: #fffdf9;
-      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.16);
-    }
-
-    .week-badge {
-      display: inline-block;
-      background: #faf4ea;
-      color: #8b1e1e;
-      border: 1px solid #d97706;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .week-card-title {
-      margin: 0 0 6px 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #5c1111;
-      line-height: 1.4;
-    }
-
-    .week-card-topic {
-      margin: 0 0 16px 0;
-      font-size: 13px;
-      color: #57534e;
-      line-height: 1.4;
-    }
-
-    .week-card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-      flex-wrap: wrap;
-    }
-
-    .btn-slide,
-    .btn-mcq,
-    .btn-note {
-      flex: 1 1 auto;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .btn-slide {
-      background: #8b1e1e;
-      color: #ffffff;
-    }
-
-    .btn-slide:hover {
-      background: #5c1111;
-    }
-
-    .btn-mcq {
-      background: #faf4ea;
-      color: #5c1111;
-      border: 1.5px solid #d97706;
-    }
-
-    .btn-mcq:hover {
-      background: #fef3c7;
-    }
-
-    .btn-note {
-      background: #f8fafc;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      flex-basis: 100%;
-    }
-
-    .btn-note:hover {
-      background: #f1f5f9;
-    }
-
-    .cert-gate-box {
-      background: #fffbeb;
-      border: 1.5px dashed #f59e0b;
-      border-radius: 10px;
-      padding: 1.15rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .week-progress-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.75rem;
-    }
-
-    .wp-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #64748b;
-    }
-
-    .wp-pill.done {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #15803d;
-    }
-
-    .wp-pill.missing {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-
-/* வலதுபுற மூலையில் மிதக்கும் அணுக்கர் பொத்தான் */
-    .floating-admin-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      padding: 12px 20px;
-      border-radius: 50px;
-      border: 2px solid #fbbf24;
-      background-color: #7c2d12;
-      color: #ffffff;
-      font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .floating-admin-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .roster-form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.7rem;
-      margin-top: 0.75rem;
-    }
-
-    .roster-form-grid input {
-      width: 100%;
-      padding: 0.5rem 0.7rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      background: #ffffff;
-      font-family: inherit;
-    }
-  </style>
 </head>
 <body>
 
@@ -217,6 +22,7 @@
         <span>🎓 கணித்தமிழ்ப் பேரவை</span>
         <span>ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)</span>
         <div class="utility-links">
+          <a href="#course-schedule-calendar">10 வார நாட்காட்டி | </a>
           <a href="#course-workspace" onclick="switchViewTab('lessons')">10 வாரப் பாடக்குறிப்புகள் | </a>
           <a href="#course-workspace" onclick="switchViewTab('portfolio')">e-Portfolio &amp; தூண்டல் (Prompt) கட்டமைப்பான் | </a>
           <a href="#course-workspace" onclick="switchViewTab('evaluation')">மதிப்பீட்டு முறை &amp; ரூப்ரிக்சு | </a>
@@ -252,7 +58,7 @@
     </div>
   </header>
 
-  <!-- 3. முகப்பு அறிமுகப் பகுதி (Hero Banner) -->
+  <!-- 3. முகப்பு அறிமுகப் பகுதி & வாராந்திர அட்டைகள் -->
   <section class="hero-banner">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -274,11 +80,13 @@
           <button class="pill-btn outline-btn" onclick="switchViewTab('evaluation')">
             100 மதிப்பெண் ரூப்ரிக்ஸ் &amp; கணிப்பான் →
           </button>
+          <button class="pill-btn outline-btn" onclick="document.getElementById('course-schedule-calendar').scrollIntoView({behavior:'smooth'});">
+            🗓️ வாராந்திரத் தேதிகள்
+          </button>
         </div>
 
         <!-- வாராந்திர நழுவம் & பலவுள் தெரிவு வினா அட்டைகள் -->
         <div class="weekly-cards-grid" id="weeklyCardsGrid">
-          <!-- வாரம் ஒன்று -->
           <div class="week-card active-week-card" data-week="1">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 1</span>
@@ -292,7 +100,6 @@
             </div>
           </div>
 
-          <!-- வாரம் இரண்டு -->
           <div class="week-card" data-week="2">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 2</span>
@@ -306,7 +113,6 @@
             </div>
           </div>
 
-          <!-- வாரம் மூன்று -->
           <div class="week-card" data-week="3">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 3</span>
@@ -320,7 +126,6 @@
             </div>
           </div>
 
-          <!-- வாரம் நான்கு -->
           <div class="week-card" data-week="4">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 4</span>
@@ -334,7 +139,6 @@
             </div>
           </div>
 
-          <!-- வாரம் ஐந்து -->
           <div class="week-card" data-week="5">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 5</span>
@@ -348,7 +152,6 @@
             </div>
           </div>
 
-          <!-- வாரம் ஆறு -->
           <div class="week-card" data-week="6">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 6</span>
@@ -362,7 +165,6 @@
             </div>
           </div>
 
-          <!-- வாரம் ஏழு -->
           <div class="week-card" data-week="7">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 7</span>
@@ -376,7 +178,6 @@
             </div>
           </div>
 
-          <!-- வாரம் எட்டு -->
           <div class="week-card" data-week="8">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 8</span>
@@ -390,7 +191,6 @@
             </div>
           </div>
 
-          <!-- வாரம் ஒன்பது -->
           <div class="week-card" data-week="9">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 9</span>
@@ -404,7 +204,6 @@
             </div>
           </div>
 
-          <!-- வாரம் பத்து -->
           <div class="week-card" data-week="10">
             <div>
               <span class="week-badge">பாடக் குறிப்பு • வாரம் 10</span>
@@ -432,6 +231,22 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- #course-workspace பகுதிக்குச் சற்று முன்பாக 10 வாரப் பயிற்சி நாட்காட்டி -->
+  <section id="course-schedule-calendar" class="course-calendar-section">
+    <div class="calendar-card-shell">
+      <div class="calendar-top-bar">
+        <div>
+          <h2 class="calendar-heading">🗓️ 10 வாரப் பயிற்சி நாட்காட்டி</h2>
+          <p class="calendar-sub">மாணவர்கள் வந்தவுடன் ஒவ்வொரு வாரத்தின் பயிற்சித் தேதிகளைப் பார்த்து, நேரடியாகப் பாடம் அல்லது வினாடி வினாவைத் தொடங்கலாம்.</p>
+        </div>
+        <span style="background:#fef2f2; color:#7f1d1d; border:1px solid #fecaca; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700;">
+          10 வார அட்டவணை
+        </span>
+      </div>
+      <div id="courseCalendarGrid" class="calendar-grid"></div>
     </div>
   </section>
 
@@ -987,8 +802,10 @@
     </div>
   </footer>
 
-  <!-- வலதுபுற மூலையில் மிதக்கும் அணுக்கர் பொத்தான் -->
-  <button id="floating-admin-btn" class="floating-admin-btn" onclick="toggleAdminAuth()">🔐 அணுக்கர் உள்நுழைவு</button>
+  <!-- வலதுபுற மேல் மூலையில் சிறிய அணுக்கர் பொத்தான் -->
+  <button type="button" id="floating-admin-btn" class="floating-admin-btn" onclick="toggleAdminAuth()">
+    🔐 அணுக்கர் உள்நுழைவு
+  </button>
 
   <!-- Modal 1: பாடநெறி விவரம் -->
   <div id="overviewModal" class="modal-backdrop" onclick="if(event.target===this) closeOverviewModal()">
@@ -1059,22 +876,46 @@
     </div>
   </div>
 
-  <!-- வாராந்திர நழுவம் / MCQ / பாடக்குறிப்பு ஒருங்கிணைப்பு & சேர்க்கைப் பட்டியல் -->
   <script>
     const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_39_v1';
 
+    const courseScheduleDates = [
+      { week: 1, date: "திசம்பர் 30, 2026", topic: "AI அடிப்படை, GenAI, LLM & Chatbots" },
+      { week: 2, date: "சனவரி 28, 2027", topic: "R-C-T-F Prompt வடிவமைப்பு & சரிபார்ப்பு" },
+      { week: 3, date: "பிப்ரவரி 04, 2027", topic: "ஆங்கிலவழிப் பாடக் கற்றல் & கலைச்சொல்" },
+      { week: 4, date: "பிப்ரவரி 18, 2027", topic: "தேர்வுத் தயாரிப்பு, MCQ & வினாக்குறிப்புகள்" },
+      { week: 5, date: "பிப்ரவரி 25, 2027", topic: "NotebookLM ஆய்வுப் பயிற்சி & ஆதாரம்" },
+      { week: 6, date: "மார்ச் 04, 2027", topic: "Docs, Sheets & Slides உற்பத்தித்திறன்" },
+      { week: 7, date: "மார்ச் 12, 2027", topic: "வணிகத் திறன் & அடிப்படை நிரல் (Python/Web)" },
+      { week: 8, date: "மார்ச் 29, 2027", topic: "ATS Resume & e-Portfolio ஆவணப்படுத்தல்" },
+      { week: 9, date: "ஏப்ரல் 05, 2027", topic: "மாணவர் கருத்தரங்கம் & செயல்திட்ட விளக்கம்" },
+      { week: 10, date: "மார்ச் 13, 2027", topic: "செயல்முறைத் தேர்வு & Viva Voce (60 மதிப்பெண்)" }
+    ];
+
     const weekQuizUrls = {
-      1: "#mcq-week-1",
-      2: "#mcq-week-2",
-      3: "#mcq-week-3",
-      4: "#mcq-week-4",
-      5: "#mcq-week-5",
-      6: "#mcq-week-6",
-      7: "#mcq-week-7",
-      8: "#mcq-week-8",
-      9: "#mcq-week-9",
-      10: "#mcq-week-10"
+      1: "#mcq-week-1", 2: "#mcq-week-2", 3: "#mcq-week-3", 4: "#mcq-week-4",
+      5: "#mcq-week-5", 6: "#mcq-week-6", 7: "#mcq-week-7", 8: "#mcq-week-8",
+      9: "#mcq-week-9", 10: "#mcq-week-10"
     };
+
+    function renderCourseCalendar() {
+      const grid = document.getElementById("courseCalendarGrid");
+      if (!grid) return;
+
+      grid.innerHTML = courseScheduleDates.map(item => `
+        <div class="cal-day-box" data-calendar-week="${item.week}">
+          <div>
+            <span class="cal-week-tag">வாரம் ${item.week}</span>
+            <div class="cal-date-text">📅 ${item.date}</div>
+            <div class="cal-topic-text">${item.topic}</div>
+          </div>
+          <div class="cal-action-row">
+            <button type="button" class="cal-btn" onclick="openWeekLesson(${item.week})">📖 பாடம்</button>
+            <button type="button" class="cal-btn" onclick="openWeekQuiz(${item.week})">📝 வினா</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
     function highlightWeekCard(weekNumber) {
       document.querySelectorAll('#weeklyCardsGrid .week-card').forEach(card => {
@@ -1084,36 +925,20 @@
 
     function openWeekLesson(weekNumber) {
       const idx = Number(weekNumber) - 1;
-      if (typeof switchViewTab === 'function') {
-        switchViewTab('lessons');
-      }
-      if (typeof selectWeek === 'function') {
-        selectWeek(idx);
-      }
+      if (typeof switchViewTab === 'function') switchViewTab('lessons');
+      if (typeof selectWeek === 'function') selectWeek(idx);
       highlightWeekCard(weekNumber);
-
       const workspace = document.getElementById('course-workspace');
-      if (workspace) {
-        workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      if (workspace) workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function openWeekQuiz(weekNumber) {
       const idx = Number(weekNumber) - 1;
       highlightWeekCard(weekNumber);
-
-      if (typeof switchViewTab === 'function') {
-        switchViewTab('lessons');
-      }
-      if (typeof selectWeek === 'function') {
-        selectWeek(idx);
-      }
-      if (typeof loadQuizForWeek === 'function') {
-        loadQuizForWeek(weekNumber);
-      }
-      if (typeof switchRightSubTab === 'function') {
-        switchRightSubTab('quiz');
-      }
+      if (typeof switchViewTab === 'function') switchViewTab('lessons');
+      if (typeof selectWeek === 'function') selectWeek(idx);
+      if (typeof loadQuizForWeek === 'function') loadQuizForWeek(weekNumber);
+      if (typeof switchRightSubTab === 'function') switchRightSubTab('quiz');
 
       const targetUrl = weekQuizUrls[weekNumber];
       if (targetUrl && targetUrl.startsWith('http')) {
@@ -1123,9 +948,7 @@
       }
 
       const aiPanel = document.getElementById('aiPanel') || document.getElementById('course-workspace');
-      if (aiPanel) {
-        aiPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (aiPanel) aiPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function getEnrolledStudentsList() {
@@ -1170,11 +993,8 @@
       );
 
       const entry = { courseId, name, regNo, studentClass, email };
-      if (existingIdx !== -1) {
-        list[existingIdx] = entry;
-      } else {
-        list.push(entry);
-      }
+      if (existingIdx !== -1) list[existingIdx] = entry;
+      else list.push(entry);
 
       saveEnrolledStudentsList(list);
       clearEnrolledForm();
@@ -1203,9 +1023,7 @@
       const q = (document.getElementById('searchEnrolledInput')?.value || '').trim().toLowerCase();
       const allList = getEnrolledStudentsList();
 
-      if (badge) {
-        badge.textContent = `பதிவு செய்யப்பட்ட மாணவர்கள்: ${allList.length} / 39`;
-      }
+      if (badge) badge.textContent = `பதிவு செய்யப்பட்ட மாணவர்கள்: ${allList.length} / 39`;
 
       const filtered = allList.filter(item =>
         !q ||
@@ -1268,6 +1086,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderCourseCalendar();
       renderEnrolledStudentsTable();
       renderCertWeekProgressPills();
       if (typeof currentWeekIndex !== 'undefined') {
