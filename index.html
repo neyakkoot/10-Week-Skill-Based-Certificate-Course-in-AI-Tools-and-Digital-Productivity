@@ -78,6 +78,30 @@
       font-weight: 600;
       font-size: 0.86rem;
     }
+
+    /* வலதுபுற மூலையில் மிதக்கும் அணுக்கர் பொத்தான் */
+    .floating-admin-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 2px solid #fbbf24;
+      background-color: #7c2d12;
+      color: #ffffff;
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-admin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -85,7 +109,7 @@
   <!-- 1. கல்லூரி முகப்புப் பட்டை (College Header Banner - மாற்றமின்றி) -->
   <div class="college-top-banner">
     <div class="container college-banner-inner">
-      <img src="College Header/SKACAS.jpg" alt="ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)" class="college-header-img" />
+      <img src="College Header/College Logo - SKACAS.png" alt="ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)" class="college-header-img" />
       <div class="college-sub-strip">
         <span>🎓 கணித்தமிழ்ப் பேரவை</span>
         <span>ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)</span>
@@ -992,5 +1016,10 @@
       }
     });
   </script>
+
+  <!-- அனைத்துப் பக்கங்களிலும் வலதுபுறக் கீழ் மூலையில் மிதக்கும் அணுக்கர் பொத்தான் -->
+  <button id="floating-admin-btn" onclick="toggleAdminAuth()" class="floating-admin-btn" title="அணுக்கர்">
+    🔐 அணுக்கர்
+  </button>
 </body>
 </html>
