@@ -379,7 +379,7 @@
             <div class="builder-grid">
               <div>
                 <label style="font-size:0.82rem; font-weight:700;">மாணவர் பெயர் &amp; பதிவெண் *</label>
-                <input type="text" id="epStudent" placeholder="எ.கா: மு. தமிழரசன் (25BCS012 / KTP-AI-2027-01)" />
+                <input type="text" id="epStudent" placeholder="எ.கா: மு. தமிழரசன் (25BCS012 / SKACAS-KTP-AI-2027-001)" />
               </div>
               <div>
                 <label style="font-size:0.82rem; font-weight:700;">துறை &amp; வகுப்பு *</label>
@@ -546,63 +546,74 @@
       </div>
     </div>
 
-    <!-- தாவல் 4: சேர்க்கை பெற்ற மாணவர்கள் (39) -->
+    <!-- தாவல் 4: சேர்க்கை பெற்ற மாணவர்கள் (அணுக்கருக்கு மட்டும்) -->
     <div id="view-enrolledStudents" class="view-section">
       <div class="container editorial-article-layout">
         <div class="article-main-card">
-          <span class="section-tag">👥 மாணவர் சேர்க்கைப் பதிவேடு (39 மாணவர்கள்)</span>
+          <span class="section-tag">👥 மாணவர் சேர்க்கைப் பதிவேடு (அணுக்கருக்கு மட்டும்)</span>
           <h2 class="article-title">சேர்க்கை பெற்ற மாணவர்கள் பட்டியல் — கணித்தமிழ்ப் பேரவை</h2>
           <p class="article-lead">
-            <strong>“செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன்”</strong> 10 வாரத் திறன் மேம்பாட்டுப் பயிற்சியில் சேர்க்கை பெற்ற 39 மாணவர்களின் விவரங்களை இங்கே தேடலாம், புதிய மாணவர் விவரங்களைச் சேர்க்கலாம், மற்றும் CSV வடிவில் பதிவிறக்கலாம்.
+            <strong>“செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன்”</strong> 10 வாரத் திறன் மேம்பாட்டுப் பயிற்சியில் சேர்க்கை பெற்ற மாணவர்களின் விவரங்கள் <strong>அணுக்கர் (Admin)</strong> உள்நுழைவு செய்தவருக்கு மட்டுமே காண்பிக்கப்படும்.
           </p>
 
-          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
-            <input type="text" id="searchEnrolledInput" class="search-box" style="max-width:340px; margin-bottom:0;" placeholder="பெயர், பதிவெண், வகுப்பு அல்லது மின்னஞ்சல் தேடுக..." oninput="renderEnrolledStudentsTable()" />
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <span id="enrolledCountBadge" class="badge">பதிவு செய்யப்பட்ட மாணவர்கள்: 0 / 39</span>
-              <button class="tool-btn" style="padding:0.35rem 0.7rem;" onclick="exportEnrolledStudentsCSV()">📥 CSV பதிவிறக்கு</button>
-            </div>
+          <div id="enrolledAdminLockedNotice" class="builder-card" style="margin-bottom:1.1rem; background:#fffbeb; border-color:#f59e0b; padding:1.25rem; text-align:center;">
+            <p style="font-weight:700; color:#92400e; margin-bottom:0.75rem;">
+              🔒 இந்தப் பட்டியல் அணுக்கருக்கு (Admin) மட்டுமே காட்டப்படும். பட்டியலைப் பார்க்கவும் நிர்வகிக்கவும் அணுக்கர் உள்நுழைவு செய்யவும்.
+            </p>
+            <button type="button" class="pill-btn primary-pill" onclick="typeof toggleAdminAuth === 'function' ? toggleAdminAuth() : document.getElementById('adminLoginModal')?.style?.setProperty('display','flex')">
+              🔐 அணுக்கர் உள்நுழைவு (Admin)
+            </button>
           </div>
 
-          <div class="builder-card" style="margin-bottom:1.1rem; background:#f8fafc;">
-            <strong style="font-size:0.86rem; color:var(--primary);">➕ மாணவர் சேர்க்கை விவரம் சேர்க்க / புதுப்பிக்க:</strong>
-            <div class="roster-form-grid">
-              <input type="text" id="rosterCourseId" placeholder="பாடநெறி எண் (எ.கா: KTP-AI-2027-01)" />
-              <input type="text" id="rosterName" placeholder="மாணவர் பெயர் *" />
-              <input type="text" id="rosterRegNo" placeholder="கல்லூரிப் பதிவெண் *" />
-              <input type="text" id="rosterClass" placeholder="வகுப்பு / துறை *" />
-              <input type="email" id="rosterEmail" placeholder="மின்னஞ்சல் முகவரி" />
+          <div id="enrolledAdminContentWrap" style="display:none;">
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <input type="text" id="searchEnrolledInput" class="search-box" style="max-width:340px; margin-bottom:0;" placeholder="பெயர், பதிவெண் அல்லது வகுப்பு தேடுக..." oninput="renderEnrolledStudentsTable()" />
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+                <span id="enrolledCountBadge" class="badge">பதிவு செய்யப்பட்ட மாணவர்கள்: 0</span>
+                <button type="button" class="tool-btn" style="padding:0.35rem 0.7rem;" onclick="sortEnrolledStudentsAlphabetically()">🔤 அகர வரிசைப்படுத்து</button>
+                <button type="button" class="tool-btn" style="padding:0.35rem 0.7rem;" onclick="exportEnrolledStudentsCSV()">📥 CSV பதிவிறக்கு</button>
+              </div>
             </div>
-            <div style="margin-top:0.65rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="btn-primary" style="padding:0.48rem 1rem; font-size:0.84rem;" onclick="addOrUpdateEnrolledStudent()">✅ பட்டியலில் சேர்</button>
-              <button class="tool-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="clearEnrolledForm()">↺ காலி செய்</button>
-            </div>
-          </div>
 
-          <div class="table-wrapper">
-            <table class="rubric-table">
-              <thead>
-                <tr>
-                  <th>வ.எண்</th>
-                  <th>பாடநெறிப் பதிவெண்</th>
-                  <th>மாணவர் பெயர்</th>
-                  <th>கல்லூரிப் பதிவெண்</th>
-                  <th>வகுப்பு / துறை</th>
-                  <th>மின்னஞ்சல்</th>
-                  <th>செயல்</th>
-                </tr>
-              </thead>
-              <tbody id="enrolledStudentsTbody"></tbody>
-            </table>
+            <div class="builder-card" style="margin-bottom:1.1rem; background:#f8fafc;">
+              <strong style="font-size:0.86rem; color:var(--primary);">➕ மாணவர் சேர்க்கை விவரம் சேர்க்க / புதுப்பிக்க:</strong>
+              <div class="roster-form-grid">
+                <input type="text" id="rosterCourseId" placeholder="பாடநெறி எண் (எ.கா: SKACAS-KTP-AI-2027-001)" />
+                <input type="text" id="rosterName" placeholder="மாணவர் பெயர் *" />
+                <input type="text" id="rosterRegNo" placeholder="கல்லூரிப் பதிவெண் *" />
+                <input type="text" id="rosterClass" placeholder="வகுப்பு / துறை *" />
+              </div>
+              <div style="margin-top:0.65rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="padding:0.48rem 1rem; font-size:0.84rem;" onclick="addOrUpdateEnrolledStudent()">✅ பட்டியலில் சேர்</button>
+                <button type="button" class="tool-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="clearEnrolledForm()">↺ காலி செய்</button>
+                <button type="button" class="tool-btn" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="resetEnrolledStudentsToDefault()">♻️ இயல்புப் பட்டியல் மீட்டமை</button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="rubric-table">
+                <thead>
+                  <tr>
+                    <th>வ.எண்</th>
+                    <th>பாடநெறிப் பதிவெண்</th>
+                    <th>மாணவர் பெயர்</th>
+                    <th>கல்லூரிப் பதிவெண்</th>
+                    <th>வகுப்பு / துறை</th>
+                    <th>செயல்</th>
+                  </tr>
+                </thead>
+                <tbody id="enrolledStudentsTbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
         <aside class="article-sidebar-card">
           <h3 style="color:var(--primary); margin-bottom:0.6rem;">📌 சேர்க்கை மேலாண்மை</h3>
           <ul class="sidebar-notes">
-            <li>மொத்தச் சேர்க்கை இலக்கு: <strong>39 மாணவர்கள்</strong>.</li>
-            <li>பாடநெறிப் பதிவெண் <code>KTP-AI-2027-01</code> முதல் <code>KTP-AI-2027-39</code> வரை வரிசைப்படுத்தலாம்.</li>
-            <li>உலாவியின் உள்ளூர் நினைவகத்தில் (localStorage) சேமிக்கப்படும் பட்டியலை CSV கோப்பாகவும் எடுத்துக் கொள்ளலாம்.</li>
+            <li>இந்தப் பட்டியல் <strong>அணுக்கர் (Admin)</strong> உள்நுழைவு செய்தவருக்கு மட்டுமே திரையில் காட்டப்படும்.</li>
+            <li>மாணவர் பெயர்கள் அகர வரிசையிலும் <code>SKACAS-KTP-AI-2027-001</code> முதல் வரிசைப்படுத்தப்பட்டுள்ளன.</li>
+            <li>புதிய மாணவரைச் சேர்த்தால் பட்டியலை அகர வரிசைப்படுத்தி CSV கோப்பாகப் பதிவிறக்கலாம்.</li>
           </ul>
         </aside>
       </div>
@@ -898,6 +909,42 @@
       9: "#mcq-week-9", 10: "#mcq-week-10"
     };
 
+    function isAdminUserLoggedIn() {
+      if (typeof window.isAdminLoggedIn === "boolean") {
+        return window.isAdminLoggedIn;
+      }
+      if (typeof window.checkAdminAuth === "function") {
+        return Boolean(window.checkAdminAuth());
+      }
+      const flagKeys = [
+        "isAdmin",
+        "adminLoggedIn",
+        "skacas_admin_auth",
+        "skacas_ai_admin_logged_in"
+      ];
+      for (const key of flagKeys) {
+        const val = localStorage.getItem(key) || sessionStorage.getItem(key);
+        if (val === "true" || val === "1") return true;
+      }
+      return false;
+    }
+
+    function syncEnrolledStudentsAdminVisibility() {
+      const notice = document.getElementById("enrolledAdminLockedNotice");
+      const contentWrap = document.getElementById("enrolledAdminContentWrap");
+      const tbody = document.getElementById("enrolledStudentsTbody");
+      const badge = document.getElementById("enrolledCountBadge");
+      const isAdmin = isAdminUserLoggedIn();
+
+      if (notice) notice.style.display = isAdmin ? "none" : "block";
+      if (contentWrap) contentWrap.style.display = isAdmin ? "block" : "none";
+
+      if (!isAdmin) {
+        if (tbody) tbody.innerHTML = "";
+        if (badge) badge.textContent = "அணுக்கருக்கு மட்டும்";
+      }
+    }
+
     function renderCourseCalendar() {
       const grid = document.getElementById("courseCalendarGrid");
       if (!grid) return;
@@ -952,6 +999,7 @@
     }
 
     function getEnrolledStudentsList() {
+      if (!isAdminUserLoggedIn()) return [];
       try {
         const raw = localStorage.getItem(ENROLLED_STUDENTS_STORAGE_KEY);
         return raw ? JSON.parse(raw) : [];
@@ -961,22 +1009,28 @@
     }
 
     function saveEnrolledStudentsList(list) {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே சேமிக்க முடியும்.");
+        return;
+      }
       try {
         localStorage.setItem(ENROLLED_STUDENTS_STORAGE_KEY, JSON.stringify(list));
       } catch (e) {}
     }
 
     function addOrUpdateEnrolledStudent() {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மாணவர் விவரங்களைச் சேர்க்க முடியும்.");
+        return;
+      }
       const courseIdInput = document.getElementById('rosterCourseId');
       const nameInput = document.getElementById('rosterName');
       const regNoInput = document.getElementById('rosterRegNo');
       const classInput = document.getElementById('rosterClass');
-      const emailInput = document.getElementById('rosterEmail');
 
       const name = (nameInput?.value || '').trim();
       const regNo = (regNoInput?.value || '').trim().toUpperCase();
       const studentClass = (classInput?.value || '').trim();
-      const email = (emailInput?.value || '').trim();
 
       if (!name || !regNo || !studentClass) {
         alert('தயவுசெய்து மாணவர் பெயர், கல்லூரிப் பதிவெண் மற்றும் வகுப்பு / துறை ஆகியவற்றை உள்ளிடவும்.');
@@ -984,15 +1038,15 @@
       }
 
       const list = getEnrolledStudentsList();
-      const nextNum = String(list.length + 1).padStart(2, '0');
-      const courseId = (courseIdInput?.value || '').trim() || `KTP-AI-2027-${nextNum}`;
+      const nextNum = String(list.length + 1).padStart(3, '0');
+      const courseId = (courseIdInput?.value || '').trim() || `SKACAS-KTP-AI-2027-${nextNum}`;
 
       const existingIdx = list.findIndex(item =>
         item.regNo.toUpperCase() === regNo ||
         item.courseId.toUpperCase() === courseId.toUpperCase()
       );
 
-      const entry = { courseId, name, regNo, studentClass, email };
+      const entry = { courseId, name, regNo, studentClass };
       if (existingIdx !== -1) list[existingIdx] = entry;
       else list.push(entry);
 
@@ -1002,13 +1056,17 @@
     }
 
     function clearEnrolledForm() {
-      ['rosterCourseId', 'rosterName', 'rosterRegNo', 'rosterClass', 'rosterEmail'].forEach(id => {
+      ['rosterCourseId', 'rosterName', 'rosterRegNo', 'rosterClass'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
     }
 
     function deleteEnrolledStudent(regNo) {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே நீக்க முடியும்.");
+        return;
+      }
       if (!confirm(`${regNo} பதிவெண் கொண்ட மாணவர் விவரத்தை நீக்க வேண்டுமா?`)) return;
       const updated = getEnrolledStudentsList().filter(item => item.regNo !== regNo);
       saveEnrolledStudentsList(updated);
@@ -1016,6 +1074,9 @@
     }
 
     function renderEnrolledStudentsTable() {
+      syncEnrolledStudentsAdminVisibility();
+      if (!isAdminUserLoggedIn()) return;
+
       const tbody = document.getElementById('enrolledStudentsTbody');
       const badge = document.getElementById('enrolledCountBadge');
       if (!tbody) return;
@@ -1023,19 +1084,18 @@
       const q = (document.getElementById('searchEnrolledInput')?.value || '').trim().toLowerCase();
       const allList = getEnrolledStudentsList();
 
-      if (badge) badge.textContent = `பதிவு செய்யப்பட்ட மாணவர்கள்: ${allList.length} / 39`;
+      if (badge) badge.textContent = `பதிவு செய்யப்பட்ட மாணவர்கள்: ${allList.length}`;
 
       const filtered = allList.filter(item =>
         !q ||
         item.courseId.toLowerCase().includes(q) ||
         item.name.toLowerCase().includes(q) ||
         item.regNo.toLowerCase().includes(q) ||
-        item.studentClass.toLowerCase().includes(q) ||
-        (item.email || '').toLowerCase().includes(q)
+        item.studentClass.toLowerCase().includes(q)
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.3rem; color:var(--text-muted);">சேர்க்கை பெற்ற 39 மாணவர்களின் பட்டியல் இன்னும் உள்ளிடப்படவில்லை (அல்லது தேடலுக்குப் பொருத்தம் இல்லை). மேலே உள்ள படிவம் மூலம் மாணவர் விவரங்களைச் சேர்க்கலாம் அல்லது CSV கோப்பைப் பதிவிறக்கலாம்.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.3rem; color:var(--text-muted);">மாணவர் பட்டியல் காலியாக உள்ளது அல்லது தேடலுக்குப் பொருத்தம் இல்லை.</td></tr>`;
         return;
       }
 
@@ -1046,28 +1106,31 @@
           <td><strong>${item.name}</strong></td>
           <td>${item.regNo}</td>
           <td>${item.studentClass}</td>
-          <td>${item.email || '-'}</td>
-          <td><button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${item.regNo}')">நீக்கு</button></td>
+          <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${item.regNo}')">நீக்கு</button></td>
         </tr>
       `).join('');
     }
 
     function exportEnrolledStudentsCSV() {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே CSV பதிவிறக்க முடியும்.");
+        return;
+      }
       const list = getEnrolledStudentsList();
       if (list.length === 0) {
         alert('பதிவிறக்குவதற்கு மாணவர் விவரங்கள் எதுவும் இல்லை.');
         return;
       }
-      const headers = ['வ.எண்', 'பாடநெறிப் பதிவெண்', 'மாணவர் பெயர்', 'கல்லூரிப் பதிவெண்', 'வகுப்பு / துறை', 'மின்னஞ்சல்'];
+      const headers = ['வ.எண்', 'பாடநெறிப் பதிவெண்', 'மாணவர் பெயர்', 'கல்லூரிப் பதிவெண்', 'வகுப்பு / துறை'];
       const rows = list.map((item, idx) => [
-        idx + 1, item.courseId, item.name, item.regNo, item.studentClass, item.email || ''
+        idx + 1, item.courseId, item.name, item.regNo, item.studentClass
       ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
 
       const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'SKACAS_Enrolled_Students_39.csv';
+      link.download = 'SKACAS_Enrolled_Students_Alphabetical.csv';
       link.click();
     }
 
@@ -1085,6 +1148,17 @@
       container.innerHTML = pillsHtml;
     }
 
+    document.addEventListener('click', (e) => {
+      if (
+        e.target.closest('#adminLoginModal button') ||
+        e.target.closest('#adminAuthBtn') ||
+        e.target.closest('#floating-admin-btn') ||
+        e.target.closest('#tab-enrolledStudents')
+      ) {
+        setTimeout(() => renderEnrolledStudentsTable(), 60);
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       renderCourseCalendar();
       renderEnrolledStudentsTable();
@@ -1095,7 +1169,7 @@
     });
   </script>
 
-  <script src="js/app.js"></script>
   <script src="js/enrolled-students.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
