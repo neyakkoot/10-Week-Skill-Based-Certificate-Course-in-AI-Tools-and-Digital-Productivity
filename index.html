@@ -11,86 +11,121 @@
 
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* கூடுதல் உள்ளமைக்கப்பட்ட மேம்பாடுகள் (css/style.css உடன் இணக்கமானவை) */
     html {
       scroll-behavior: smooth;
     }
 
-    /* ஒவ்வொரு வாரத்திற்கும் தனித்தனி அட்டை (10 வார அட்டைகள் கட்டம்) */
+    /* வாராந்திர அட்டைகள் கட்டம் (வாரம் 1 – 10) */
     .weekly-cards-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      padding: 16px 0 6px 0;
+      font-family: "Noto Sans Tamil", "Latha", sans-serif;
     }
 
-    @media (max-width: 1100px) {
-      .weekly-cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      .weekly-cards-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .week-single-card {
+    .week-card {
+      background: #ffffff;
+      border: 1px solid #e5dccb;
+      border-top: 5px solid #8b1e1e;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.35rem;
-      padding: 0.75rem 0.85rem;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .week-single-card:hover {
-      border-color: var(--primary, #1e3a8a);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    .week-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(139, 30, 30, 0.12);
     }
 
-    .week-single-card.active {
+    .week-card.active-week-card {
       border-color: #d97706;
-      background: #fffbeb;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.16);
+      background: #fffdf9;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.16);
     }
 
-    .week-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--primary, #1e3a8a);
-    }
-
-    .week-card-num {
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 0.14rem 0.5rem;
+    .week-badge {
+      display: inline-block;
+      background: #faf4ea;
+      color: #8b1e1e;
+      border: 1px solid #d97706;
       border-radius: 999px;
-      font-size: 0.72rem;
+      padding: 4px 12px;
+      font-size: 12px;
       font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .week-card-title {
-      font-size: 0.84rem;
+      margin: 0 0 6px 0;
+      font-size: 18px;
       font-weight: 700;
-      color: #0f172a;
-      line-height: 1.35;
+      color: #5c1111;
+      line-height: 1.4;
     }
 
-    .week-card-sub {
-      font-size: 0.74rem;
-      color: #475569;
-      line-height: 1.3;
+    .week-card-topic {
+      margin: 0 0 16px 0;
+      font-size: 13px;
+      color: #57534e;
+      line-height: 1.4;
+    }
+
+    .week-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .btn-slide,
+    .btn-mcq,
+    .btn-note {
+      flex: 1 1 auto;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-slide {
+      background: #8b1e1e;
+      color: #ffffff;
+    }
+
+    .btn-slide:hover {
+      background: #5c1111;
+    }
+
+    .btn-mcq {
+      background: #faf4ea;
+      color: #5c1111;
+      border: 1.5px solid #d97706;
+    }
+
+    .btn-mcq:hover {
+      background: #fef3c7;
+    }
+
+    .btn-note {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      flex-basis: 100%;
+    }
+
+    .btn-note:hover {
+      background: #f1f5f9;
     }
 
     .cert-gate-box {
@@ -174,7 +209,7 @@
 </head>
 <body>
 
-  <!-- 1. கல்லூரி முகப்புப் பட்டை (College Header Banner) -->
+  <!-- 1. கல்லூரி முகப்புப் பட்டை -->
   <div class="college-top-banner">
     <div class="container college-banner-inner">
       <img src="College Header/College Logo - SKACAS.png" alt="ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)" class="college-header-img" />
@@ -241,67 +276,147 @@
           </button>
         </div>
 
-        <!-- ஒவ்வொரு வாரத்திற்கும் தனித்தனி 10 அட்டைகள் -->
-        <div class="weekly-cards-grid" id="weeklySingleCardsGrid">
-          <button type="button" class="week-single-card active" data-week-index="0" onclick="selectIndividualWeekCard(0, this)">
-            <div class="week-card-top"><span>🧠</span><span class="week-card-num">வாரம் 1</span></div>
-            <div class="week-card-title">AI அடிப்படை &amp; Chatbots</div>
-            <div class="week-card-sub">AI, GenAI, LLM அறிமுகம்</div>
-          </button>
+        <!-- வாராந்திர நழுவம் & பலவுள் தெரிவு வினா அட்டைகள் -->
+        <div class="weekly-cards-grid" id="weeklyCardsGrid">
+          <!-- வாரம் ஒன்று -->
+          <div class="week-card active-week-card" data-week="1">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 1</span>
+              <h3 class="week-card-title">வாரம் ஒன்று</h3>
+              <p class="week-card-topic">AI அடிப்படை, GenAI, LLM &amp; Chatbots</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1ySDqS5iL0i9Xz10RWteESrxpxrMGrJ_nxnf2rAJsurE/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(1)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(1)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="1" onclick="selectIndividualWeekCard(1, this)">
-            <div class="week-card-top"><span>✍️</span><span class="week-card-num">வாரம் 2</span></div>
-            <div class="week-card-title">R-C-T-F Prompt வடிவமைப்பு</div>
-            <div class="week-card-sub">தெளிவான கட்டளை &amp; சரிபார்ப்பு</div>
-          </button>
+          <!-- வாரம் இரண்டு -->
+          <div class="week-card" data-week="2">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 2</span>
+              <h3 class="week-card-title">வாரம் இரண்டு</h3>
+              <p class="week-card-topic">R-C-T-F Prompt வடிவமைப்பு &amp; சரிபார்ப்பு</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1YuBxVhlHUMCYT9tpnqa2p92AH-JiDOr5pJr2R_RLjgc/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(2)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(2)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="2" onclick="selectIndividualWeekCard(2, this)">
-            <div class="week-card-top"><span>📘</span><span class="week-card-num">வாரம் 3</span></div>
-            <div class="week-card-title">ஆங்கிலவழிப் பாடக் கற்றல்</div>
-            <div class="week-card-sub">தமிழ் விளக்கம் &amp; கலைச்சொல்</div>
-          </button>
+          <!-- வாரம் மூன்று -->
+          <div class="week-card" data-week="3">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 3</span>
+              <h3 class="week-card-title">வாரம் மூன்று</h3>
+              <p class="week-card-topic">ஆங்கிலவழிப் பாடக் கற்றல் &amp; கலைச்சொல்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1_ijbpJz3ayoy14VPMwIfc1zkg1_EylhCeaX4vEaJa8I/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(3)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(3)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="3" onclick="selectIndividualWeekCard(3, this)">
-            <div class="week-card-top"><span>📝</span><span class="week-card-num">வாரம் 4</span></div>
-            <div class="week-card-title">தேர்வுத் தயாரிப்பு &amp; வினாக்கள்</div>
-            <div class="week-card-sub">MCQ, 2/5/10 மதிப்பெண் குறிப்புகள்</div>
-          </button>
+          <!-- வாரம் நான்கு -->
+          <div class="week-card" data-week="4">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 4</span>
+              <h3 class="week-card-title">வாரம் நான்கு</h3>
+              <p class="week-card-topic">தேர்வுத் தயாரிப்பு, MCQ &amp; வினாக்குறிப்புகள்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/10RgTEdOlEyRmzC3QH9XWV4ouguytva7_RuU_TE8P3qg/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(4)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(4)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="4" onclick="selectIndividualWeekCard(4, this)">
-            <div class="week-card-top"><span>🔬</span><span class="week-card-num">வாரம் 5</span></div>
-            <div class="week-card-title">NotebookLM ஆய்வுப் பயிற்சி</div>
-            <div class="week-card-sub">பாடக்குறிப்பு, FAQ &amp; ஆதாரம்</div>
-          </button>
+          <!-- வாரம் ஐந்து -->
+          <div class="week-card" data-week="5">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 5</span>
+              <h3 class="week-card-title">வாரம் ஐந்து</h3>
+              <p class="week-card-topic">NotebookLM ஆய்வுப் பயிற்சி &amp; ஆதாரம்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1-eoZT8aFeKQ_DEWIiavqK2ReDjdeoZuzKWEmNBycOUQ/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(5)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(5)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="5" onclick="selectIndividualWeekCard(5, this)">
-            <div class="week-card-top"><span>📊</span><span class="week-card-num">வாரம் 6</span></div>
-            <div class="week-card-title">Docs, Sheets &amp; Slides</div>
-            <div class="week-card-sub">அலுவலக ஆவணம் &amp; விளக்கக்காட்சி</div>
-          </button>
+          <!-- வாரம் ஆறு -->
+          <div class="week-card" data-week="6">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 6</span>
+              <h3 class="week-card-title">வாரம் ஆறு</h3>
+              <p class="week-card-topic">Docs, Sheets &amp; Slides உற்பத்தித்திறன்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1bxOhBIwdPOEde_CbH106-KGBtMC3l_H44PhapztO-bw/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(6)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(6)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="6" onclick="selectIndividualWeekCard(6, this)">
-            <div class="week-card-top"><span>💼</span><span class="week-card-num">வாரம் 7</span></div>
-            <div class="week-card-title">வணிகம் &amp; அடிப்படை நிரல்</div>
-            <div class="week-card-sub">உற்பத்தித்திறன் &amp; Python/Web</div>
-          </button>
+          <!-- வாரம் ஏழு -->
+          <div class="week-card" data-week="7">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 7</span>
+              <h3 class="week-card-title">வாரம் ஏழு</h3>
+              <p class="week-card-topic">வணிகத் திறன் &amp; அடிப்படை நிரல் (Python/Web)</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/13evH00G1u5Mz31XTLFD-TX6vSVVbpkMPJ7Ac3SCRr5Q/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(7)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(7)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="7" onclick="selectIndividualWeekCard(7, this)">
-            <div class="week-card-top"><span>📄</span><span class="week-card-num">வாரம் 8</span></div>
-            <div class="week-card-title">ATS Resume &amp; e-Portfolio</div>
-            <div class="week-card-sub">வேலைவாய்ப்பு CV &amp; Blog பதிவு</div>
-          </button>
+          <!-- வாரம் எட்டு -->
+          <div class="week-card" data-week="8">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 8</span>
+              <h3 class="week-card-title">வாரம் எட்டு</h3>
+              <p class="week-card-topic">ATS Resume &amp; e-Portfolio ஆவணப்படுத்தல்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="https://docs.google.com/presentation/d/1Bo-8wYdbOn6TDvkQtZNYFXrYotkCrTaKS9XivSl8lPs/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">நழுவம்</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(8)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(8)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="8" onclick="selectIndividualWeekCard(8, this)">
-            <div class="week-card-top"><span>🎤</span><span class="week-card-num">வாரம் 9</span></div>
-            <div class="week-card-title">மாணவர் கருத்தரங்கம்</div>
-            <div class="week-card-sub">செயல்திட்ட விளக்கம் &amp; மதிப்பீடு</div>
-          </button>
+          <!-- வாரம் ஒன்பது -->
+          <div class="week-card" data-week="9">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 9</span>
+              <h3 class="week-card-title">வாரம் ஒன்பது</h3>
+              <p class="week-card-topic">மாணவர் கருத்தரங்கம் &amp; செயல்திட்ட விளக்கம்</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="#course-workspace" onclick="openWeekLesson(9); return false;">நழுவம் / குறிப்பு</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(9)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(9)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
 
-          <button type="button" class="week-single-card" data-week-index="9" onclick="selectIndividualWeekCard(9, this)">
-            <div class="week-card-top"><span>🏆</span><span class="week-card-num">வாரம் 10</span></div>
-            <div class="week-card-title">செயல்முறை &amp; Viva தேர்வு</div>
-            <div class="week-card-sub">60 மதிப்பெண் இறுதித் தேர்வு</div>
-          </button>
+          <!-- வாரம் பத்து -->
+          <div class="week-card" data-week="10">
+            <div>
+              <span class="week-badge">பாடக் குறிப்பு • வாரம் 10</span>
+              <h3 class="week-card-title">வாரம் பத்து</h3>
+              <p class="week-card-topic">செயல்முறைத் தேர்வு &amp; Viva Voce (60 மதிப்பெண்)</p>
+            </div>
+            <div class="week-card-actions">
+              <a class="btn-slide" href="#course-workspace" onclick="openWeekLesson(10); return false;">நழுவம் / குறிப்பு</a>
+              <button type="button" class="btn-mcq" onclick="openWeekQuiz(10)">பலவுள் தெரிவு வினா</button>
+              <button type="button" class="btn-note" onclick="openWeekLesson(10)">📖 பாடக்குறிப்பைப் படிக்க</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -320,13 +435,12 @@
     </div>
   </section>
 
-  <!-- 4. முதன்மைச் செயல்பாட்டுப் பகுதி (அனைத்துத் தாவல்களும்) -->
+  <!-- 4. முதன்மைச் செயல்பாட்டுப் பகுதி -->
   <div id="course-workspace">
 
     <!-- தாவல் 1: 10 வாரப் பாடக்குறிப்புகள் & ஆய்வகப் பயிற்சி -->
     <div id="view-lessons" class="view-section active">
       <div class="app-container sidebar-open" id="appContainer">
-        <!-- இடதுபுறம்: 10 வாரப் பட்டியல் -->
         <aside class="sidebar" id="sidebar">
           <div class="sidebar-header">
             <span>📅 10 வாரப் பாடத்திட்டம்</span>
@@ -340,7 +454,6 @@
           <ul id="weekList" class="story-list"></ul>
         </aside>
 
-        <!-- நடுப்பகுதி: விரிவான பாடக்குறிப்பு & ஆய்வகப் படிகள் வாசிப்பான் -->
         <main class="reader-panel">
           <div class="reader-card">
             <div class="story-meta">
@@ -371,7 +484,6 @@
           </div>
         </main>
 
-        <!-- வலதுபுறம்: ஆய்வக மாதிரிக் கட்டளைகள் (Prompts), வினாடி வினா & e-Portfolio -->
         <aside class="ai-panel" id="aiPanel">
           <div class="ai-header-card">
             <div class="ai-header-text">
@@ -417,7 +529,6 @@
             <div id="selectedWeekGoalBox" style="margin-top:0.65rem; font-size:0.85rem; color:#78350f; background:#ffffff; padding:0.65rem 0.85rem; border-radius:8px; border:1px solid #fde68a;"></div>
           </div>
 
-          <!-- 1. R-C-T-F கட்டமைப்பான் -->
           <div class="builder-card" style="margin-bottom:1.35rem;">
             <h3 id="rctfDynamicHeading" style="color:var(--primary); margin-bottom:0.75rem;">🛠️ 1. வாரம் 1 – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்</h3>
             <div class="builder-grid">
@@ -448,7 +559,6 @@
             </div>
           </div>
 
-          <!-- 2. வலைப்பூ e-Portfolio இடுகை உருவாக்கி & சமர்ப்பிப்பு -->
           <div class="builder-card">
             <h3 id="blogDynamicHeading" style="color:var(--primary); margin-bottom:0.75rem;">🌐 2. வாரம் 1 – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி</h3>
             <div class="builder-grid">
@@ -949,28 +1059,72 @@
     </div>
   </div>
 
-  <!-- 10 தனித்தனி வார அட்டைகள், மாணவர் சேர்க்கைப் பட்டியல் (39) & சான்றிதழ் நிலை -->
+  <!-- வாராந்திர நழுவம் / MCQ / பாடக்குறிப்பு ஒருங்கிணைப்பு & சேர்க்கைப் பட்டியல் -->
   <script>
     const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_39_v1';
 
-    function syncActiveWeekCard(weekIndex) {
-      document.querySelectorAll('#weeklySingleCardsGrid .week-single-card').forEach((card, idx) => {
-        card.classList.toggle('active', idx === Number(weekIndex));
+    const weekQuizUrls = {
+      1: "#mcq-week-1",
+      2: "#mcq-week-2",
+      3: "#mcq-week-3",
+      4: "#mcq-week-4",
+      5: "#mcq-week-5",
+      6: "#mcq-week-6",
+      7: "#mcq-week-7",
+      8: "#mcq-week-8",
+      9: "#mcq-week-9",
+      10: "#mcq-week-10"
+    };
+
+    function highlightWeekCard(weekNumber) {
+      document.querySelectorAll('#weeklyCardsGrid .week-card').forEach(card => {
+        card.classList.toggle('active-week-card', Number(card.dataset.week) === Number(weekNumber));
       });
     }
 
-    function selectIndividualWeekCard(weekIndex, btnEl) {
+    function openWeekLesson(weekNumber) {
+      const idx = Number(weekNumber) - 1;
       if (typeof switchViewTab === 'function') {
         switchViewTab('lessons');
       }
       if (typeof selectWeek === 'function') {
-        selectWeek(weekIndex);
+        selectWeek(idx);
       }
-      syncActiveWeekCard(weekIndex);
+      highlightWeekCard(weekNumber);
 
       const workspace = document.getElementById('course-workspace');
       if (workspace) {
         workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openWeekQuiz(weekNumber) {
+      const idx = Number(weekNumber) - 1;
+      highlightWeekCard(weekNumber);
+
+      if (typeof switchViewTab === 'function') {
+        switchViewTab('lessons');
+      }
+      if (typeof selectWeek === 'function') {
+        selectWeek(idx);
+      }
+      if (typeof loadQuizForWeek === 'function') {
+        loadQuizForWeek(weekNumber);
+      }
+      if (typeof switchRightSubTab === 'function') {
+        switchRightSubTab('quiz');
+      }
+
+      const targetUrl = weekQuizUrls[weekNumber];
+      if (targetUrl && targetUrl.startsWith('http')) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      } else if (targetUrl) {
+        window.location.hash = targetUrl;
+      }
+
+      const aiPanel = document.getElementById('aiPanel') || document.getElementById('course-workspace');
+      if (aiPanel) {
+        aiPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
@@ -1117,7 +1271,7 @@
       renderEnrolledStudentsTable();
       renderCertWeekProgressPills();
       if (typeof currentWeekIndex !== 'undefined') {
-        syncActiveWeekCard(currentWeekIndex);
+        highlightWeekCard(Number(currentWeekIndex) + 1);
       }
     });
   </script>
