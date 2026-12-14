@@ -3,10 +3,12 @@
 
 கல்லூரி மாணவர்கள் செய்யறிவுக் கருவிகளைக் (AI Tools) கொண்டு பாடங்களை எளிதில் புரிந்துகொள்ளவும், ஆங்கிலத் தொடர்பாடல், ஆய்வுக் கட்டுரை உருவாக்கம், அலுவலக மென்பொருள் திறன், அடிப்படை நிரலாக்கம், வேலைவாய்ப்புத் திறன்களை வளர்த்துக்கொள்ளவும் வடிவமைக்கப்பட்ட திறன் அடிப்படையிலான சான்றிதழ் பாடநெறிக்கான (Skill-Based Certificate Course) ஊடாடும் இணையத்தளம்.
 
-🌐 **நேரடி இணையத்தள இணைப்பு (Live Website):**  
-
-`https://neyakkoot.github.io/10-Week-Skill-Based-Certificate-Course-in-AI-Tools-and-Digital-Productivity/`
-
+<p>🌐 நேரடி இணையத்தள இணைப்பு (Live Website):</p>
+<p>
+  <a href="https://neyakkoot.github.io/10-Week-Skill-Based-Certificate-Course-in-AI-Tools-and-Digital-Productivity/" target="_blank" rel="noopener noreferrer">
+    10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity
+  </a>
+</p>
 ---
 
 ## 📋 பாடநெறி விவரங்கள் (Course Overview)
