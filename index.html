@@ -3,826 +3,1186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் — 10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி | AI Tools & Digital Productivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-bg: #eff6ff;
+      --accent: #0d9488;
+      --accent-bg: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
 
-  <link rel="stylesheet" href="css/style.css" />
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Fixed Top-Right Admin Button (Visible on all views/scroll positions) */
+    .floating-admin-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 95;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .floating-admin-btn:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 3.2rem 1.25rem 2.2rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .college-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.38rem 0.88rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #dbeafe;
+      font-size: 0.96rem;
+      max-width: 850px;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 11.5rem 0.75rem 1.25rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    /* Main Sections */
+    main {
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 72px;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0f766e;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-bg);
+      border-color: var(--primary-light);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.68rem;
+      font-size: 0.8rem;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.32rem;
+      color: #1e293b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Week Cards & Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .week-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .week-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .week-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .tag-jan { background: #e0f2fe; color: #0369a1; }
+    .tag-feb { background: #f0fdf4; color: #15803d; }
+    .tag-exam { background: #fef3c7; color: #b45309; }
+
+    .week-card h3 {
+      font-size: 1.02rem;
+      color: #0f172a;
+      margin-top: 0.35rem;
+    }
+
+    .week-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .week-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Active Week Panel */
+    .active-panel {
+      background: linear-gradient(to right, #eff6ff, #f8fafc);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .active-panel h3 {
+      color: var(--primary);
+      font-size: 1.12rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .sample-prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-top: 0.65rem;
+      white-space: pre-wrap;
+    }
+
+    /* MCQ Box */
+    .mcq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      background: #ffffff;
+    }
+
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #0f172a;
+    }
+
+    .mcq-options {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.48rem 0.7rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .mcq-option:hover {
+      background: #f8fafc;
+    }
+
+    .mcq-option.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .mcq-option.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    /* Certificate Lock Gate UI */
+    .cert-gate-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .week-progress-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .wp-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+    }
+
+    .wp-pill.done {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+
+    .wp-pill.missing {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 0.68rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-warn { background: #fee2e2; color: #991b1b; }
+
+    /* Status & Alert Messages */
+    .status-text {
+      font-size: 0.84rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .status-ok { color: var(--success); }
+    .status-err { color: var(--danger); }
+    .status-muted { color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box.admin-modal-wide {
+      max-width: 1120px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+
+    @media (max-width: 640px) {
+      .floating-admin-btn {
+        top: 10px;
+        right: 10px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.78rem;
+      }
+      .nav-links {
+        padding-right: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<!-- 1. கல்லூரி முகப்புப் பட்டை (College Header Banner) -->
-  <div class="college-top-banner">
-    <div class="container college-banner-inner">
-      <img src="College Header/SKACAS.jpg" alt="ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)" class="college-header-img" />
-      <div class="college-sub-strip">
-        <span>🎓 கணித்தமிழ்ப் பேரவை</span>
-        <span>ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)</span>
-        <div class="utility-links">
-          <a href="#course-workspace" onclick="switchViewTab('lessons')">10 வாரப் பாடக்குறிப்புகள் | </a>
-          <a href="#course-workspace" onclick="switchViewTab('portfolio')">e-Portfolio & தூண்டல் (Prompt) கட்டமைப்பான் | </a>
-          <a href="#course-workspace" onclick="switchViewTab('evaluation')">மதிப்பீட்டு முறை & ரூப்ரிக்சு | </a>
-          <a href="#coordinator-footer">ஒருங்கிணைப்பாளர்கள்</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <!-- 2. முதன்மைத் தலைப்புப் பட்டை -->
-  <header class="editorial-header">
-    <div class="container header-inner">
-      <div class="brand-cluster">
-        <button class="pill-btn outline-btn active-toggle" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ 10 வாரப் பட்டியல்</button>
-        <a href="#" class="brand-logo" onclick="switchViewTab('lessons'); return false;">
-          <div class="brand-emblem">🤖</div>
-          <div>
-            <span class="brand-title">செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன்</span>
-            <span class="brand-sub">10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity</span>
-          </div>
-        </a>
-      </div>
+  <!-- Fixed Top-Right Admin Panel Trigger (Always visible across all views) -->
+  <button type="button" id="openAdminModalBtn" class="floating-admin-btn" title="ஒருங்கிணைப்பாளர் அணுக்கர் பலகை">
+    🔐 அணுக்கர் பலகை (Admin)
+  </button>
 
-      <nav class="main-nav">
-        <button class="nav-pill active" id="tab-lessons" onclick="switchViewTab('lessons')">📖 பாடத்திட்டம் & வாரக் குறிப்புகள்</button>
-        <button class="nav-pill" id="tab-portfolio" onclick="switchViewTab('portfolio')">🗂️ e-Portfolio & Prompt</button>
-        <button class="nav-pill" id="tab-evaluation" onclick="switchViewTab('evaluation')">📊 மதிப்பீட்டு ரூப்ரிக்சு</button>
-        <button class="pill-btn primary-pill" onclick="openOverviewModal()">ℹ️ பாடநெறி விவரம்</button>
-        <button class="nav-pill" id="tab-enrolledStudents" onclick="switchViewTab('enrolledStudents')">👥 சேர்க்கை பெற்ற மாணவர்கள் (39)</button>
-        <button class="nav-pill" id="tab-submissions" onclick="switchViewTab('submissions')">📋 மாணவர் ஒப்படைப்பு & மதிப்பெண்</button>
-        <button class="nav-pill" id="tab-certificate" onclick="switchViewTab('certificate')">🎓 சான்றிதழ் விண்ணப்பம்</button>
-      </nav>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <span class="college-badge">கணித்தமிழ்ப் பேரவை | ஸ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி, கோவை</span>
+        <span class="college-badge">Certificate Course (Tamil Medium)</span>
+      </div>
+      <h1>செய்யறிவுக் கருவிகளும் எண்ணிம உற்பத்தித்திறனும் (10 வாரத் திறன் மேம்பாட்டுப் பயிற்சி)</h1>
+      <p>10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity — வாராந்திரப் பாடத்திட்டம், R-C-T-F Prompt உருவாக்கி, Blogger e-Portfolio, பல்தேர்வு வினாப் பயிற்சி மற்றும் சான்றிதழ் விண்ணப்பத் தளம்.</p>
     </div>
   </header>
 
-  <!-- 3. முகப்பு அறிமுகப் பகுதி (Hero Banner) -->
-  <section class="hero-banner">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <div class="hero-eyebrow">
-          <span class="dot"></span>
-          <span>10 வாரங்கள் • 10 மணி நேரம் • நேரடிக் கணினி ஆய்வக வழிப் பயிற்சி (20 நிமிட கருத்தியல் + 40 நிமிட Lab)</span>
-        </div>
-        <h1 class="hero-heading">“செய்யறிவுக் கருவிகளுடன் கற்றல், ஆய்வு, அலுவலகத் திறன் மற்றும் வேலைவாய்ப்பு மேம்பாடு”</h1>
-        <p class="hero-desc">
-          தமிழ்வழிப் பின்னணி கொண்ட கல்லூரி மாணவர்களும் ஆங்கிலவழிப் பாடங்களைத் தன்னம்பிக்கையுடன் கற்கவும், <strong>R-C-T-F கட்டளை வடிவமைப்பு</strong>, <strong>NotebookLM ஆய்வு</strong>, <strong>Docs / Sheets / Slides</strong>, <strong>ATS Resume</strong>, <strong>e-Portfolio ஆவணப்படுத்தல்</strong> ஆகியவற்றில் நடைமுறைத் திறன் பெறவும் வடிவமைக்கப்பட்ட திறன் அடிப்படையிலான சான்றிதழ் பாடநெறி.
-        </p>
-        <div class="hero-actions">
-          <button class="pill-btn primary-pill" onclick="switchViewTab('lessons'); document.getElementById('course-workspace').scrollIntoView({behavior:'smooth'});">
-            வாராந்திரப் பாடக்குறிப்புகளைப் படிக்க →
-          </button>
-          <button class="pill-btn outline-btn" onclick="switchViewTab('portfolio')">
-            R-C-T-F Prompt உருவாக்கி →
-          </button>
-          <button class="pill-btn outline-btn" onclick="switchViewTab('evaluation')">
-            100 மதிப்பெண் ரூப்ரிக்ஸ் & கணிப்பான் →
-          </button>
-        </div>
-
-        <!-- 5 திறன் துறை அட்டைகள் -->
-        <div class="genre-cards-row">
-          <div class="mini-genre-card active" onclick="jumpToWeek(0, this)">
-            <div class="mg-icon">🧠</div>
-            <div>
-              <strong>வாரம் 1 – 2</strong>
-              <span>AI அடிப்படை & Prompt</span>
-            </div>
-          </div>
-          <div class="mini-genre-card" onclick="jumpToWeek(2, this)">
-            <div class="mg-icon">📘</div>
-            <div>
-              <strong>வாரம் 3 – 4</strong>
-              <span>ஆங்கிலம் & தேர்வுத் தயாரிப்பு</span>
-            </div>
-          </div>
-          <div class="mini-genre-card" onclick="jumpToWeek(4, this)">
-            <div class="mg-icon">🔬</div>
-            <div>
-              <strong>வாரம் 5 – 6</strong>
-              <span>NotebookLM & Office</span>
-            </div>
-          </div>
-          <div class="mini-genre-card" onclick="jumpToWeek(6, this)">
-            <div class="mg-icon">💼</div>
-            <div>
-              <strong>வாரம் 7 – 8</strong>
-              <span>வணிகம், நிரல் & Resume</span>
-            </div>
-          </div>
-          <div class="mini-genre-card" onclick="jumpToWeek(8, this)">
-            <div class="mg-icon">🏆</div>
-            <div>
-              <strong>வாரம் 9 – 10</strong>
-              <span>கருத்தரங்கம் & Viva தேர்வு</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-summary-box">
-        <div class="summary-frame">
-          <div class="summary-header">📋 பாடநெறிச் சுருக்கம்</div>
-          <ul class="summary-list">
-            <li><strong>கால அளவு:</strong> 10 வாரங்கள் (10 மணி நேரம்)</li>
-            <li><strong>பயிற்சி முறை:</strong> 20 நிமிட கருத்தியல் + 40 நிமிட ஆய்வகம்</li>
-            <li><strong>அக மதிப்பீடு:</strong> 40 மதிப்பெண்கள் (குறைந்தபட்சம் 16)</li>
-            <li><strong>புற மதிப்பீடு:</strong> 60 மதிப்பெண்கள் (குறைந்தபட்சம் 24)</li>
-            <li><strong>தேர்ச்சித் தகுதி:</strong> மொத்தம் 50/100 + e-Portfolio</li>
-          </ul>
-        </div>
-      </div>
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <div class="nav-links">
+      <a href="#syllabus-section">1. வாராந்திரப் பாடத்திட்டம்</a>
+      <a href="#workspace-section">2. வாராந்திரப் பயிற்சி & MCQ</a>
+      <a href="#portfolio-section">3. R-C-T-F & Blogger பதிவேற்றம்</a>
+      <a href="#submission-section">4. மாணவர் ஒப்படைப்பு</a>
+      <a href="#certificate-section">5. சான்றிதழ் விண்ணப்பம்</a>
     </div>
-  </section>
+  </nav>
 
-  <!-- 4. முதன்மைச் செயல்பாட்டுப் பகுதி (3 தாவல்கள்) -->
-  <div id="course-workspace">
+  <main class="container">
 
-    <!-- தாவல் 1: 10 வாரப் பாடக்குறிப்புகள் & ஆய்வகப் பயிற்சி -->
-    <div id="view-lessons" class="view-section active">
-      <div class="app-container sidebar-open" id="appContainer">
-        <!-- இடதுபுறம்: 10 வாரப் பட்டியல் -->
-        <aside class="sidebar" id="sidebar">
-          <div class="sidebar-header">
-            <span>📅 10 வாரப் பாடத்திட்டம்</span>
-            <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
-          </div>
-          <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு, Prompt அல்லது கருவி தேடுக..." oninput="filterWeeks()" />
-          <div class="search-status">
-            <span id="weekCountStatus">மொத்தம் 10 வாரங்கள்</span>
-            <span id="partBadgeStatus">பகுதி 1 & 2</span>
-          </div>
-          <ul id="weekList" class="story-list"></ul>
-        </aside>
-
-        <!-- நடுப்பகுதி: விரிவான பாடக்குறிப்பு & ஆய்வகப் படிகள் வாசிப்பான் -->
-        <main class="reader-panel">
-          <div class="reader-card">
-            <div class="story-meta">
-              <span class="badge" id="weekBadge">பகுதி 1 • வாரம் 1</span>
-              <span class="time-pill" id="weekTiming">⏱️ 20 நிமிட கருத்தியல் + 40 நிமிட கணினி ஆய்வகம்</span>
-            </div>
-            <h2 class="story-title" id="weekTitle">வாரம் 1: செய்யறிவு அறிமுகம் (AI, GenAI, LLM & Chatbots)</h2>
-
-            <div style="background:#f1f5f9; height:8px; border-radius:999px; overflow:hidden; margin-bottom:1rem;">
-              <div id="weekProgressBar" style="height:100%; width:10%; background:linear-gradient(90deg, var(--primary), var(--accent)); transition:width 0.3s ease;"></div>
-            </div>
-
-            <div class="toolbar">
-              <button class="tool-btn" onclick="toggleSidebar()" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📅 வாரப் பட்டியல்</button>
-              <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 பாடக்குறிப்பை ஒலியாகக் கேள்</button>
-              <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
-              <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
-              <button class="tool-btn" onclick="copyWeekNotes()">📋 குறிப்பை நகலெடு</button>
-            </div>
-
-            <div class="story-content" id="weekContent"></div>
-
-            <div class="page-nav">
-              <button class="tool-btn" onclick="changeWeek(-1)" id="prevWeekBtn">← முந்தைய வாரம்</button>
-              <span id="weekIndicator" style="font-size:0.86rem; font-weight:600;">வாரம் 1 / 10</span>
-              <button class="tool-btn" onclick="changeWeek(1)" id="nextWeekBtn">அடுத்த வாரம் →</button>
-            </div>
-          </div>
-        </main>
-
-        <!-- வலதுபுறம்: ஆய்வக மாதிரிக் கட்டளைகள் (Prompts), வினாடி வினா & e-Portfolio சரிபார்ப்பு -->
-        <section class="ai-panel" id="aiPanel">
-          <div class="ai-header-card">
-            <div class="ai-header-left">
-              <div class="ai-header-text">
-                <h3>ஆய்வகக் கட்டளைகள் & சுயமதிப்பீடு</h3>
-                <small>🛡️ அந்தந்த வாரத்திற்கான மாதிரி Prompt-கள் & MCQ பயிற்சி</small>
-              </div>
-            </div>
-            <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
-          </div>
-
-          <div class="panel-tabs">
-            <button class="p-tab active" id="ptab-prompts" onclick="switchRightSubTab('prompts')">💡 ஆய்வக Prompts</button>
-            <button class="p-tab" id="ptab-quiz" onclick="switchRightSubTab('quiz')">📝 வாராந்திர MCQ</button>
-            <button class="p-tab" id="ptab-checklist" onclick="switchRightSubTab('checklist')">✅ e-Portfolio பணி</button>
-          </div>
-
-          <div id="quizStudentBar" style="display:none; background:#fffbeb; border-bottom:1px solid #fcd34d; padding:0.65rem 0.85rem; font-size:0.82rem;">
-          <strong style="color:var(--primary);">🎓 மாணவர் விவரம் (MCQ மதிப்பெண் பட்டியலில் சேர்க்க):</strong>
-          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.35rem;">
-            <input type="text" id="quizStudentName" placeholder="மாணவர் பெயர் & பதிவு எண் (எ.கா: க. தமிழரசன் - 26BCOM045)" style="flex:1; min-width:190px; padding:0.38rem 0.55rem; border:1px solid #d6cbb8; border-radius:5px; font-size:0.82rem;" />
-            <input type="text" id="quizStudentDept" placeholder="துறை (எ.கா: I B.Com)" style="width:120px; padding:0.38rem 0.55rem; border:1px solid #d6cbb8; border-radius:5px; font-size:0.82rem;" />
-          </div>
-        </div>
-        <div class="right-panel-body" id="rightPanelBody"></div>
-          
-        </section>
+    <!-- 1. Syllabus & Week Cards -->
+    <section id="syllabus-section">
+      <h2 class="section-title">📚 1. வாராந்திரப் பாடத்திட்டம் (Weeks 1 – 10)</h2>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">அனைத்து வாரங்கள் (1–10)</button>
+        <button type="button" class="filter-btn" data-filter="jan">சனவரி (வாரங்கள் 1–4)</button>
+        <button type="button" class="filter-btn" data-filter="feb">பிப்ரவரி (வாரங்கள் 5–8)</button>
+        <button type="button" class="filter-btn" data-filter="exam">மதிப்பீட்டு வாரங்கள் (9–10)</button>
       </div>
-    </div>
+      <div id="weeksGrid" class="grid-3"></div>
+    </section>
 
-<!-- தாவல் 2: வாராந்திர R-C-T-F Prompt கட்டமைப்பான் & வலைப்பூ e-Portfolio உருவாக்கி -->
-    <section id="view-portfolio" class="view-section">
-      <div class="container editorial-article-layout">
-        <div class="article-main-card">
-          <div class="section-tag">பிரிவு 4 • மாணவர் செயல்பாட்டு ஆதாரத் தொகுப்பு & வலைப்பூ பதிப்பித்தல்</div>
-          <h2 class="article-title">வாராந்திர R-C-T-F Prompt கட்டமைப்பான் & வலைப்பூ (Blog) e-Portfolio உருவாக்கி</h2>
-          <p class="article-lead">
-            கீழ்க்காணும் பட்டியலில் வாரத்தைத் தேர்ந்தெடுத்தவுடன், அந்த வாரத்திற்குரிய தலைப்பு, கற்றல் நோக்கம் மற்றும் R-C-T-F மாதிரிப் புலங்கள் தானாகவே நிரப்பப்படும். மாணவர்கள் தங்கள் செயல்பாட்டை முடித்தபின் <strong>வலைப்பூ இடுகை (Blogger / Google Sites Post)</strong> வடிவில் உருவாக்கித் தங்கள் வலைப்பூவில் நேரடியாகப் பதிவிடலாம்.
-          </p>
+    <!-- 2. Active Week Workspace & MCQs -->
+    <section id="workspace-section">
+      <h2 class="section-title">🧭 2. தேர்ந்தெடுக்கப்பட்ட வாரப் பயிற்சி & பல்தேர்வு வினாக்கள் (MCQs)</h2>
 
-          <!-- வாரம் தேர்வு செய்யும் பட்டை -->
-          <div class="builder-card" style="margin-bottom:1.25rem; background:#fffbeb; border-color:#f59e0b;">
-            <div class="builder-grid">
-              <div>
-                <label for="portfolioWeekSelector"><strong>📅 வாரத்தைத் தேர்ந்தெடுக்கவும் (வாரம் 1 – 10):</strong></label>
-                <select id="portfolioWeekSelector" onchange="onPortfolioWeekChange()" style="width:100%; padding:0.55rem; border:1.5px solid var(--primary); border-radius:6px; font-weight:600; background:#fff; margin-top:0.25rem;"></select>
-              </div>
-              <div>
-                <label><strong>🎯 இந்த வாரத்தின் கற்றல் நோக்கம் & பணி:</strong></label>
-                <div id="selectedWeekGoalBox" style="font-size:0.84rem; color:#451a03; background:#fff; border:1px solid #fcd34d; padding:0.55rem 0.75rem; border-radius:6px; margin-top:0.25rem;"></div>
-              </div>
-            </div>
+      <div class="active-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div>
+            <h3 id="activeWeekTitle">வாரம் 1: செய்யறிவு (AI) அறிமுகம், வரலாறு மற்றும் அறநெறி</h3>
+            <p id="activeWeekSubtitle" class="week-meta">வாரம் 1 | 2026-01-03 (சனிக்கிழமை) | மதிப்பெண்: 5</p>
           </div>
-
-          <!-- 1. வாராந்திர R-C-T-F கட்டளை உருவாக்கி -->
-          <div class="builder-card">
-            <h3 id="rctfDynamicHeading">🛠️ 1. வாரம் 1 – R-C-T-F கட்டளை (Prompt) கட்டமைப்பான்</h3>
-            <div class="builder-grid">
-              <div>
-                <label for="rctfRole"><strong>R - Role (பாத்திரம்):</strong> AI யாராகச் செயல்பட வேண்டும்?</label>
-                <input type="text" id="rctfRole" />
-              </div>
-              <div>
-                <label for="rctfContext"><strong>C - Context (பின்னணி):</strong> யாருக்காக, எந்தச் சூழலுக்காக?</label>
-                <input type="text" id="rctfContext" />
-              </div>
-              <div>
-                <label for="rctfTask"><strong>T - Task (பணி):</strong> என்ன செய்ய வேண்டும்?</label>
-                <input type="text" id="rctfTask" />
-              </div>
-              <div>
-                <label for="rctfFormat"><strong>F - Format (வடிவம்):</strong> விடை எந்த வடிவில் வேண்டும்?</label>
-                <input type="text" id="rctfFormat" />
-              </div>
-            </div>
-            <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="pill-btn primary-pill" onclick="generateRctfPrompt()">⚡ முழுமையான Prompt உருவாக்கு</button>
-              <button class="pill-btn outline-btn" onclick="copyElementText('generatedPromptOutput', this)">📋 Prompt-ஐ நகலெடு</button>
-            </div>
-            <pre id="generatedPromptOutput" class="code-output-box"></pre>
+          <div style="min-width:220px;">
+            <label for="weekSelect" style="margin-bottom:0.2rem;">வாரத்தை மாற்றவும்:</label>
+            <select id="weekSelect"></select>
           </div>
-
-          <!-- 2. வலைப்பூ (Blog) e-Portfolio இடுகை உருவாக்கி -->
-          <div class="builder-card" style="margin-top:1.4rem;">
-            <h3 id="blogDynamicHeading">🌐 2. வாரம் 1 – வலைப்பூ (Blogger / Google Sites) e-Portfolio இடுகை உருவாக்கி</h3>
-            <div class="builder-grid">
-              <div>
-                <label for="epStudent"><strong>மாணவர் பெயர் & பதிவு எண்:</strong></label>
-                <input type="text" id="epStudent" placeholder="எ.கா: க. தமிழரசன் (26BCOM045)" />
-              </div>
-              <div>
-                <label for="epDept"><strong>துறை & வகுப்பு:</strong></label>
-                <input type="text" id="epDept" placeholder="எ.கா: முதலாமாண்டு இளங்கலை வணிகவியல் (B.Com)" />
-              </div>
-              <div>
-                <label for="epBlogTitle"><strong>வலைப்பூ இடுகையின் தலைப்பு (Blog Post Title):</strong></label>
-                <input type="text" id="epBlogTitle" />
-              </div>
-              <div>
-                <label for="epBlogUrl"><strong>மாணவரின் வலைப்பூ இணைப்பு (Blog / Site URL):</strong></label>
-                <input type="url" id="epBlogUrl" placeholder="எ.கா: https://tamilarasan-ai-portfolio.blogspot.com" />
-              </div>
-              <div>
-                <label for="epTool"><strong>பயன்படுத்திய AI கருவி:</strong></label>
-                <input type="text" id="epTool" value="Google Gemini / ChatGPT" />
-              </div>
-              <div>
-                <label for="epLabels"><strong>வலைப்பூ வகைச்சொற்கள் (Blog Labels / Tags):</strong></label>
-                <input type="text" id="epLabels" />
-              </div>
-              <div>
-                <label for="epBeforePrompt"><strong>திருத்தத்திற்கு முன் உள்ளிட்ட சாதாரண Prompt:</strong></label>
-                <input type="text" id="epBeforePrompt" placeholder="எ.கா: Explain Photosynthesis" />
-              </div>
-              <div>
-                <label for="epSource"><strong>சரிபார்க்கப் பயன்படுத்திய மூல ஆதாரம் (பாடநூல் / இணைப்பு):</strong></label>
-                <input type="text" id="epSource" placeholder="எ.கா: பருவம் 1 பாடநூல் பக்கம் 42 / Wikipedia" />
-              </div>
-            </div>
-
-            <div style="margin-top:0.75rem;">
-              <label for="epAiOutput"><strong>AI வழங்கிய வெளியீடு & மாணவர் செய்த திருத்தங்கள்:</strong></label>
-              <textarea id="epAiOutput" rows="3" placeholder="AI தந்த முக்கியக் கருத்துகளையும், அதில் நீங்கள் சரிபார்த்துத் திருத்திய பிழைகளையும் சுருக்கமாக எழுதவும்..."></textarea>
-            </div>
-
-            <div style="margin-top:0.65rem;">
-              <label for="epReflection"><strong>இந்தச் செயல்பாட்டின் மூலம் கற்றுக்கொண்டது & அடுத்தமுறை மேம்படுத்த வேண்டியது (2–3 வரிகள்):</strong></label>
-              <textarea id="epReflection" rows="2" placeholder="இப்பயிற்சியின் வழியே கற்றுக்கொண்ட புதிய திறன் மற்றும் அடுத்தமுறை மேம்படுத்த வேண்டிய நுட்பம்..."></textarea>
-            </div>
-
-            <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="pill-btn primary-pill" onclick="publishDirectlyToBlogger()">🚀 Blogger-இல் தானாக இடுகை உருவாக்கு</button>
-              <button class="pill-btn primary-pill" style="background:#166534; border-color:#166534;" onclick="submitStudentAssignment()">✅ ஒப்படைப்பைச் சமர்ப்பி (Submit)</button>
-              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('text')">📝 வலைப்பூ இடுகை (Text)</button>
-              <button class="pill-btn outline-btn" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு</button>
-              <button class="pill-btn outline-btn" onclick="copyElementText('portfolioOutputBox', this)">📋 இடுகையை நகலெடு</button>
-            </div>
-            <div id="bloggerAutoStatus" style="margin-top:0.6rem; font-size:0.83rem; color:#166534; font-weight:600;"></div>
-            <pre id="portfolioOutputBox" class="code-output-box">விவரங்களை உள்ளிட்டு '🚀 Blogger-இல் தானாக இடுகை உருவாக்கு' பொத்தானை அழுத்தினால், உங்கள் Blogger கணக்கில் தலைப்பு மற்றும் உள்ளடக்கத்துடன் புதிய இடுகை தானாகத் திறக்கும்.</pre>          </div>
         </div>
 
-        <aside class="article-sidebar-card">
-          <h4>வலைப்பூவில் (Blogger) பதிவிடும் படிநிலைகள்</h4>
-          <ul class="sidebar-notes">
-            <li><strong>படி 1:</strong> மேலேயுள்ள பட்டியலில் அந்தந்த வாரத்தைத் தேர்ந்தெடுத்து விவரங்களை நிரப்பவும்.</li>
-            <li><strong>படி 2:</strong> <em>‘வலைப்பூ இடுகை உருவாக்கு’</em> (Compose View-க்கு) அல்லது <em>‘Blogger HTML குறியீடு உருவாக்கு’</em> (HTML View-க்கு) பொத்தானை அழுத்தி நகலெடுக்கவும்.</li>
-            <li><strong>படி 3:</strong> Blogger.com தளத்தில் <strong>New Post</strong> திறந்து, தலைப்பையும் Labels-களையும் இட்டு இடுகையை ஒட்டி <strong>Publish</strong> செய்யவும்.</li>
-            <li><strong>படி 4:</strong> வெளியிடப்பட்ட வலைப்பூ இடுகையின் நேரடி இணைப்பை (Post Link) மதிப்பீட்டிற்காகச் சமர்ப்பிக்கவும்.</li>
-            <li><strong>கல்வி நேர்மை:</strong> AI உதவியை வெளிப்படையாகக் குறிப்பிட்டு, சரிபார்த்த பாடநூல் ஆதாரத்தைக் கட்டாயம் இணைக்கவும்.</li>
-          </ul>
-        </aside>
+        <div class="grid-2" style="margin-top:0.85rem;">
+          <div class="info-box">
+            <strong>📖 விரிவுரைச் சுருக்கம்:</strong>
+            <p id="activeLectureText" style="margin-top:0.35rem;"></p>
+          </div>
+          <div class="info-box">
+            <strong>💻 ஆய்வகச் செயல்பாடு (Lab Activity):</strong>
+            <p id="activeLabText" style="margin-top:0.35rem;"></p>
+            <div style="margin-top:0.5rem; font-size:0.82rem; color:var(--primary);">
+              <strong>பயன்படுத்தும் கருவிகள்:</strong> <span id="activeToolsText"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:0.85rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <strong style="font-size:0.88rem;">💡 மாதிரி Prompt (Sample Prompt):</strong>
+            <button type="button" id="copySamplePromptBtn" class="btn btn-outline btn-sm">📋 மாதிரி Prompt நகலெடு</button>
+          </div>
+          <div id="activeSamplePrompt" class="sample-prompt-box"></div>
+        </div>
+      </div>
+
+      <!-- Weekly MCQs Card -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <h3 id="mcqWeekHeading" style="font-size:1.05rem; color:var(--primary);">வாரம் 1 — பல்தேர்வு வினாப் பயிற்சி (10 வினாக்கள்)</h3>
+            <p class="week-meta">ஒவ்வொரு வாரப் பாடத்தையும் படித்தபின் 10 வினாக்களுக்கும் விடையளித்து மதிப்பெண்ணைச் சரிபார்க்கவும்.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="checkMcqBtn" class="btn btn-primary btn-sm">✅ விடைகளைச் சரிபார்</button>
+            <button type="button" id="resetMcqBtn" class="btn btn-outline btn-sm">🔄 வினாக்களை மீட்டமை</button>
+          </div>
+        </div>
+
+        <div id="mcqContainer"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+          <div id="mcqResultBox" class="status-text status-muted">அனைத்து வினாக்களுக்கும் விடையளித்து "விடைகளைச் சரிபார்" பொத்தானை அழுத்தவும்.</div>
+          <button type="button" id="useMcqScoreBtn" class="btn btn-accent btn-sm">📥 மதிப்பெண்ணை ஒப்படைப்புப் படிவத்தில் சேர்</button>
+        </div>
       </div>
     </section>
-    
-    <!-- தாவல் 3: மதிப்பீட்டு முறை, ரூப்ரிக்ஸ் & சான்றிதழ் மதிப்பெண் கணிப்பான் -->
-    <section id="view-evaluation" class="view-section">
-      <div class="container editorial-article-layout">
-        <article class="article-main-card rules-typography">
-          <div class="section-tag">பிரிவு 7 & 8 • அக மதிப்பீடு (40) + புற மதிப்பீடு (60)</div>
-          <h2 class="article-title">மதிப்பீட்டு முறை, ரூப்ரிக்ஸ் & சான்றிதழ் தகுதி கணிப்பான்</h2>
 
-          <p>இப்பயிற்சி மாணவர்களின் கோட்பாட்டு அறிவை மட்டும் மதிப்பிடாமல், செய்யறிவுக் கருவிகளைப் பயன்படுத்தி நடைமுறைப் பணிகளைச் செய்து முடிக்கும் திறன், தகவல்களைச் சரிபார்க்கும் திறன் மற்றும் தொழில்முறைப் பயன்பாட்டுத் திறன் ஆகியவற்றின் அடிப்படையில் <strong>100 மதிப்பெண்களுக்கு</strong> மதிப்பிடப்படும்.</p>
+    <!-- 3. R-C-T-F Prompt Builder & Blogger Post Formatter -->
+    <section id="portfolio-section">
+      <h2 class="section-title">✍️ 3. R-C-T-F Prompt உருவாக்கி & Blogger e-Portfolio பதிவேற்றம்</h2>
+      <div class="grid-2">
+        <!-- R-C-T-F Builder -->
+        <div class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.85rem; color:var(--primary);">R-C-T-F Prompt கட்டமைப்பான்</h3>
+          <div class="form-group">
+            <label for="roleInput">R — பாத்திரம் (Role):</label>
+            <input type="text" id="roleInput" placeholder="எ.கா: தமிழ் இலக்கியப் பேராசிரியர் / போட்டித் தேர்வு வழிகாட்டி" />
+          </div>
+          <div class="form-group">
+            <label for="contextInput">C — சூழல் (Context):</label>
+            <textarea id="contextInput" rows="2" placeholder="எ.கா: இளங்கலை முதலாம் ஆண்டுத் தமிழ் வழி மாணவர்களுக்கான பயிற்சி..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="taskInput">T — பணி (Task):</label>
+            <textarea id="taskInput" rows="2" placeholder="எ.கா: பாடப்பகுதியின் முக்கியக் கருத்துகளை 5 புள்ளிகளில் விளக்குக."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="formatInput">F — வடிவம் (Format):</label>
+            <input type="text" id="formatInput" placeholder="எ.கா: எளிய தமிழ், அட்டவணை வடிவம், 150 சொற்களுக்குள்" />
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="buildPromptBtn" class="btn btn-primary">⚡ Prompt உருவாக்கு</button>
+            <button type="button" id="copyBuiltPromptBtn" class="btn btn-outline">📋 Prompt நகலெடு</button>
+          </div>
+          <div class="form-group" style="margin-top:0.85rem; margin-bottom:0;">
+            <label for="builtPromptOutput">உருவாக்கப்பட்ட Prompt:</label>
+            <textarea id="builtPromptOutput" rows="5" readonly></textarea>
+          </div>
+        </div>
 
-          <!-- ஊடாடும் சான்றிதழ் மதிப்பெண் கணிப்பான் -->
-          <div class="calc-card">
-            <h3>🧮 சான்றிதழ் தேர்ச்சித் தகுதி கணிப்பான் (100 மதிப்பெண்கள்)</h3>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.8rem;">
-              தேர்ச்சி நிபந்தனை: மொத்தம் <strong>50/100</strong> + அக மதிப்பீட்டில் குறைந்தது <strong>16/40</strong> + புற மதிப்பீட்டில் குறைந்தது <strong>24/60</strong>.
-            </p>
-            <div class="calc-grid">
-              <div class="calc-group">
-                <h4>அக மதிப்பீடு (40 மதிப்பெண்கள்)</h4>
-                <label>வாராந்திர e-Portfolio (8 வாரங்கள் × 2.5 = 20):
-                  <input type="number" id="mPortfolio" min="0" max="20" step="0.5" value="16" oninput="calculateCourseResult()" />
-                </label>
-                <label>வாராந்திர MCQ வினாத்தொகுப்பு (8 × 1.25 = 10):
-                  <input type="number" id="mMcq" min="0" max="10" step="0.25" value="8" oninput="calculateCourseResult()" />
-                </label>
-                <label>வாரம் 9 – கருத்தரங்கம் / செயல்விளக்கம் (10):
-                  <input type="number" id="mSeminar" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
-                </label>
-              </div>
-              <div class="calc-group">
-                <h4>புற மதிப்பீடு (60 மதிப்பெண்கள்)</h4>
-                <label>பாடப்பகுதி எளிமைப்படுத்தல் & PPT (20):
-                  <input type="number" id="mPpt" min="0" max="20" step="0.5" value="15" oninput="calculateCourseResult()" />
-                </label>
-                <label>முறையான மின்னஞ்சல் தயாரித்தல் (10):
-                  <input type="number" id="mEmail" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
-                </label>
-                <label>ATS சுயவிவரக் குறிப்பு - Resume (10):
-                  <input type="number" id="mResume" min="0" max="10" step="0.5" value="7.5" oninput="calculateCourseResult()" />
-                </label>
-                <label>AI பயன்பாடு & ஆதாரச் சரிபார்ப்பு (10):
-                  <input type="number" id="mAiVerify" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
-                </label>
-                <label>வாய்மொழித் தேர்வு - Viva Voce (10):
-                  <input type="number" id="mViva" min="0" max="10" step="0.5" value="8" oninput="calculateCourseResult()" />
-                </label>
-              </div>
+        <!-- Blogger Post Generator -->
+        <div class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.85rem; color:var(--accent);">Blogger வலைப்பூ இடுகை தயாரிப்பு & நேரடிப் பதிவேற்றம்</h3>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="form-group">
+              <label for="postStudentName">மாணவர் பெயர்:</label>
+              <input type="text" id="postStudentName" placeholder="உங்கள் முழுப் பெயர்" />
             </div>
-            <div class="calc-result-banner" id="calcResultBanner"></div>
+            <div class="form-group">
+              <label for="postRegNo">பதிவு எண் (Reg. No.):</label>
+              <input type="text" id="postRegNo" placeholder="எ.கா: 25BTA001" />
+            </div>
+          </div>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="form-group">
+              <label for="postDept">துறை (Department):</label>
+              <input type="text" id="postDept" value="B.A. Tamil Literature" />
+            </div>
+            <div class="form-group">
+              <label for="postWeekSelect">பயிற்சி வாரம்:</label>
+              <select id="postWeekSelect"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="aiResponseInput">செய்யறிவுக் கருவி வழங்கிய விடை (AI Output):</label>
+            <textarea id="aiResponseInput" rows="3" placeholder="Gemini / ChatGPT / NotebookLM வழங்கிய விடையை இங்கே ஒட்டவும்..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="studentReflectionInput">மாணவரின் சுய மதிப்பீடு & கற்றல் குறிப்பு (Reflection):</label>
+            <textarea id="studentReflectionInput" rows="2" placeholder="இப்பயிற்சியின் மூலம் நீங்கள் கற்றுக்கொண்ட புதிய திறன் என்ன?"></textarea>
           </div>
 
-          <h3>8.1 மதிப்பெண் பகிர்வு அட்டவணை</h3>
-          <div class="table-wrapper">
-            <table class="rubric-table">
-              <thead>
-                <tr>
-                  <th>மதிப்பீட்டுப் பிரிவு</th>
-                  <th>மதிப்பீட்டுக் கூறுகள்</th>
-                  <th>மதிப்பெண்</th>
-                  <th>மதிப்பீட்டு அளவுகோல்</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td rowspan="3"><strong>அக மதிப்பீடு (40)</strong><br><small>குறைந்தபட்சம்: 16/40</small></td>
-                  <td>வாராந்திர e-Portfolio (8 வாரங்கள்)</td>
-                  <td>20</td>
-                  <td>ஒவ்வொரு வாரமும் 2.5 மதிப்பெண்கள் (பணி 1.0 + Prompt 0.5 + சரிபார்ப்பு 0.5 + பதிவு 0.5)</td>
-                </tr>
-                <tr>
-                  <td>வாராந்திரக் குறுவினா (MCQ - 8 தொகுப்புகள்)</td>
-                  <td>10</td>
-                  <td>ஒவ்வொரு வினாத்தொகுப்பும் 1.25 மதிப்பெண்கள்; சரியான விடைகளின் விகிதப்படி</td>
-                </tr>
-                <tr>
-                  <td>வாரம் 9 – கருத்தரங்கம் / செயல்விளக்கம்</td>
-                  <td>10</td>
-                  <td>தலைப்புப் புரிதல் (3), காட்சிப்படுத்தல் (2), AI & சரிபார்ப்பு (3), கேள்வி-பதில் (2)</td>
-                </tr>
-                <tr>
-                  <td rowspan="5"><strong>புற மதிப்பீடு (60)</strong><br><small>குறைந்தபட்சம்: 24/60</small></td>
-                  <td>பாடப்பகுதி எளிமைப்படுத்தல் & PPT</td>
-                  <td>20</td>
-                  <td>உள்ளடக்கத் துல்லியம் (8), அமைப்பு (4), விளக்கம் (4), ஆதாரச் சரிபார்ப்பு (4)</td>
-                </tr>
-                <tr>
-                  <td>முறையான மின்னஞ்சல் (Formal Email)</td>
-                  <td>10</td>
-                  <td>Subject & வடிவம் (3), தெளிவு (3), மொழிநடை (2), பிழையின்மை (2)</td>
-                </tr>
-                <tr>
-                  <td>சுயவிவரக் குறிப்பு (ATS Resume)</td>
-                  <td>10</td>
-                  <td>முழுமை (3), திறன்கள்/சாதனைகள் (3), ATS அமைப்பு (2), மொழித் துல்லியம் (2)</td>
-                </tr>
-                <tr>
-                  <td>AI கருவிப் பயன்பாடு & சரிபார்ப்பு</td>
-                  <td>10</td>
-                  <td>R-C-T-F Prompt (3), கருவிப் பயன்பாடு (2), திருத்தம் (3), கல்வி நேர்மை (2)</td>
-                </tr>
-                <tr>
-                  <td>வாய்மொழித் தேர்வு (Viva Voce)</td>
-                  <td>10</td>
-                  <td>கருத்துப் புரிதல் (4), படிநிலை விளக்கம் (3), கேள்விகளுக்குப் பதில் (2), தொடர்பு (1)</td>
-                </tr>
-                <tr class="total-row">
-                  <td colspan="2"><strong>மொத்த மதிப்பெண்கள் (தேர்ச்சித் தகுதி: 50/100)</strong></td>
-                  <td><strong>100</strong></td>
-                  <td><strong>அக மதிப்பீடு (16+) மற்றும் புற மதிப்பீடு (24+) இரண்டிலும் தனித்தனித் தேர்ச்சி அவசியம்</strong></td>
-                </tr>
-              </tbody>
-            </table>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+            <button type="button" id="generateBlogPostBtn" class="btn btn-accent">📝 வலைப்பூ இடுகை உருவாக்கு</button>
+            <button type="button" id="copyHtmlPostBtn" class="btn btn-outline btn-sm">HTML நகலெடு</button>
+            <button type="button" id="copyPlainPostBtn" class="btn btn-outline btn-sm">Text நகலெடு</button>
+            <button type="button" id="publishBloggerBtn" class="btn btn-primary btn-sm">🚀 Blogger-இல் பதிவேற்று</button>
           </div>
 
-          <h3>7.4 நான்கு நிலை செயல்திறன் ரூப்ரிக்ஸ்</h3>
-          <div class="table-wrapper">
-            <table class="rubric-table">
-              <thead>
-                <tr>
-                  <th>செயல்திறன் நிலை</th>
-                  <th>மதிப்பீட்டு விளக்கம்</th>
-                  <th>மதிப்பெண் விகிதம்</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>நிலை 4 – மிகச் சிறப்பு (Excellent)</strong></td>
-                  <td>முழுமையாகவும் துல்லியமாகவும் சுயமாகவும் பணியை நிறைவேற்றுதல்</td>
-                  <td>100%</td>
-                </tr>
-                <tr>
-                  <td><strong>நிலை 3 – சிறப்பு (Good)</strong></td>
-                  <td>சிறிய திருத்தங்களுடன் பணியை நிறைவேற்றுதல்</td>
-                  <td>75%</td>
-                </tr>
-                <tr>
-                  <td><strong>நிலை 2 – திருப்திகரம் (Satisfactory)</strong></td>
-                  <td>வழிகாட்டுதலுடன் பகுதியளவு பணியை நிறைவேற்றுதல்</td>
-                  <td>50%</td>
-                </tr>
-                <tr>
-                  <td><strong>நிலை 1 – மேம்பாடு தேவை (Needs Improvement)</strong></td>
-                  <td>எதிர்பார்க்கப்பட்ட திறனை வெளிப்படுத்தத் தவறுதல்</td>
-                  <td>0%</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="blogPostHtmlOutput">வலைப்பூ இடுகை முன்னோட்டம் (HTML Code):</label>
+            <textarea id="blogPostHtmlOutput" rows="4" readonly></textarea>
           </div>
-        </article>
-
-        <aside class="article-sidebar-card">
-          <h4>சான்றிதழ் பெறுவதற்கான 5 நிபந்தனைகள்</h4>
-          <ul class="sidebar-notes">
-            <li>1. மொத்த மதிப்பெண்களில் குறைந்தபட்சம் <strong>50 / 100</strong> பெற வேண்டும்.</li>
-            <li>2. அக மதிப்பீட்டில் குறைந்தபட்சம் <strong>16 / 40</strong> பெற வேண்டும்.</li>
-            <li>3. புற மதிப்பீட்டில் குறைந்தபட்சம் <strong>24 / 60</strong> பெற வேண்டும்.</li>
-            <li>4. குறைந்தது 8 வாரப் பதிவுகள் கொண்ட <strong>e-Portfolio</strong> சமர்ப்பிக்கப்பட வேண்டும்.</li>
-            <li>5. பரிந்துரைக்கப்படும் குறைந்தபட்ச வருகை <strong>80%</strong> மற்றும் இறுதிச் செயல்முறைத் தேர்வில் பங்கேற்பு.</li>
-          </ul>
-        </aside>
+        </div>
       </div>
     </section>
-  </div>
 
-<!-- புதிய தாவல்: சேர்க்கை பெற்ற மாணவர்கள் பட்டியல் (39) -->
-    <section id="view-enrolledStudents" class="view-section">
-      <div class="container editorial-article-layout" style="grid-template-columns: 1fr;">
-        <div class="article-main-card">
-          <div class="section-tag">2027 அணி • சேர்க்கை பெற்ற மாணவர்கள் பட்டியல்</div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 1rem;">
+    <!-- 4. Student Assignment Submission -->
+    <section id="submission-section">
+      <h2 class="section-title">📤 4. வாராந்திர ஒப்படைப்புச் சமர்ப்பிப்பு (e-Portfolio Submission)</h2>
+      <div class="card">
+        <form id="submissionForm">
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="subName">மாணவர் பெயர் *</label>
+              <input type="text" id="subName" required placeholder="முழுப் பெயர்" />
+            </div>
+            <div class="form-group">
+              <label for="subReg">பதிவு எண் (Reg. No.) *</label>
+              <input type="text" id="subReg" required placeholder="எ.கா: 25BTA001" />
+            </div>
+            <div class="form-group">
+              <label for="subDept">துறை / வகுப்பு *</label>
+              <input type="text" id="subDept" required value="I B.A. Tamil" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="subWeek">பயிற்சி வாரம் *</label>
+              <select id="subWeek" required></select>
+            </div>
+            <div class="form-group">
+              <label for="subBlogUrl">Blogger வலைப்பூ இடுகை இணைப்பு (URL) *</label>
+              <input type="url" id="subBlogUrl" required placeholder="https://yourblog.blogspot.com/2026/01/..." />
+            </div>
+            <div class="form-group">
+              <label for="subMcqScore">வாராந்திர MCQ மதிப்பெண் (10-க்கு)</label>
+              <input type="number" id="subMcqScore" min="0" max="10" placeholder="0 - 10" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subSummary">சுருக்கக் குறிப்பு (Optional):</label>
+            <input type="text" id="subSummary" placeholder="இவ்வார ஒப்படைப்பு குறித்த சிறு விளக்கம்..." />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
+            <button type="submit" class="btn btn-primary">✅ ஒப்படைப்பைச் சமர்ப்பி (Submit)</button>
+            <span id="submitStatus" class="status-text"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. Bilingual Certificate Application (Student Completion Lock - Method A) -->
+    <section id="certificate-section">
+      <h2 class="section-title">🎓 5. சான்றிதழ் விண்ணப்பம் (Bilingual PDF Certificate Request)</h2>
+      <div class="card">
+        <!-- Step 1: 8-Week Completion Gate -->
+        <div class="cert-gate-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
             <div>
-              <h2 class="article-title" style="margin-bottom: 0.25rem; border: none; padding: 0;">👥 சேர்க்கை பெற்ற மாணவர்கள் பட்டியல் (39 மாணவர்கள்)</h2>
-              <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
-                அகரவரிசைப்படி ஒழுங்கமைக்கப்பட்டுப் பாடநெறிப் பதிவெண் (KTP-AI-2027-XX) வழங்கப்பட்ட மாணவர்கள்
+              <strong style="color:var(--primary); font-size:0.98rem;">🔒 8 வாரக் கற்றல் & செயல்திட்டச் சரிபார்ப்பு (Completion Lock)</strong>
+              <p class="week-meta" style="margin-top:0.2rem;">
+                சான்றிதழ் விண்ணப்பப் படிவத்தைத் திறக்க, <strong>1 முதல் 8 வாரங்கள் வரையிலான அனைத்து ஒப்படைப்புகளையும்</strong> சமர்ப்பித்திருக்க வேண்டும். உங்கள் பதிவு எண்ணை உள்ளிட்டுச் சரிபார்க்கவும்.
               </p>
             </div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <input type="text" id="enrolledSearchInput" onkeyup="filterEnrolledStudents()" 
-                     placeholder="பெயர், பதிவெண் அல்லது துறை தேடுக..." 
-                     style="padding: 0.48rem 0.75rem; border: 1px solid #d6cbb8; border-radius: 6px; min-width: 230px;" />
-              <select id="enrolledDeptFilter" onchange="filterEnrolledStudents()" 
-                      style="padding: 0.48rem 0.75rem; border: 1px solid #d6cbb8; border-radius: 6px; background: #fff;">
-                <option value="">அனைத்துத் துறைகளும் (39)</option>
-                <option value="AI & ML">B.Sc. AI & ML</option>
-                <option value="Computer Science">B.Sc. Computer Science</option>
-                <option value="B.Com.">B.Com. / CA / A&F</option>
-                <option value="BCA">BCA</option>
-                <option value="Information Technology">B.Sc. IT</option>
-                <option value="BBA">BBA</option>
-                <option value="Data Science">B.Sc. Data Science</option>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.85rem; max-width:540px;">
+            <input type="text" id="verifyCertRegInput" placeholder="உங்கள் பதிவு எண் (எ.கா: 25BTA001)" style="flex:1; min-width:200px;" />
+            <button type="button" id="verifyCertEligibilityBtn" class="btn btn-primary">🔍 தகுதியைச் சரிபார்</button>
+          </div>
+
+          <div id="certEligibilityStatus" class="status-text status-muted"></div>
+          <div id="weekProgressPills" class="week-progress-pills"></div>
+        </div>
+
+        <!-- Step 2: Unlocked Certificate Request Form (Hidden until all 8 weeks are verified) -->
+        <form id="certificateForm" class="hidden" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <div style="background:#dcfce7; color:#14532d; padding:0.65rem 0.9rem; border-radius:8px; font-size:0.86rem; font-weight:600; margin-bottom:1rem;">
+            ✅ வாழ்த்துகள்! நீங்கள் 8 வாரக் கற்றல் மற்றும் செயல்திட்டங்களை நிறைவு செய்துள்ளீர்கள். கீழே உள்ள சான்றிதழ் விண்ணப்பப் படிவத்தைப் பூர்த்தி செய்யவும்.
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="certRegNo">பதிவு எண் (Reg. No.) *</label>
+              <input type="text" id="certRegNo" required readonly style="background:#f1f5f9;" />
+            </div>
+            <div class="form-group">
+              <label for="certNameTa">மாணவர் பெயர் (தமிழில்) *</label>
+              <input type="text" id="certNameTa" required placeholder="எ.கா: க. தமிழினி" />
+            </div>
+            <div class="form-group">
+              <label for="certNameEn">மாணவர் பெயர் (ஆங்கிலத்தில் - BLOCK LETTERS) *</label>
+              <input type="text" id="certNameEn" required placeholder="எ.கா: K. TAMIZHINI" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="certDept">துறை / வகுப்பு *</label>
+              <input type="text" id="certDept" required value="B.A. Tamil Literature" />
+            </div>
+            <div class="form-group">
+              <label for="certEmail">மின்னஞ்சல் முகவரி (Email for PDF) *</label>
+              <input type="email" id="certEmail" required placeholder="student@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="certBlogUrl">முதன்மை Blogger வலைப்பூ முகவரி (e-Portfolio URL) *</label>
+              <input type="url" id="certBlogUrl" required placeholder="https://yourblog.blogspot.com/" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
+            <button type="submit" class="btn btn-accent">📜 சான்றிதழுக்கு விண்ணப்பி</button>
+            <span id="certRequestStatus" class="status-text"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Panel Modal (Accessible from Top-Right Button on all views) -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-box admin-modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 style="color:var(--primary); font-size:1.15rem;">🔐 ஒருங்கிணைப்பாளர் / அணுக்கர் பலகை (Coordinator Admin Panel)</h3>
+          <p class="week-meta">மாணவர் ஒப்படைப்பு மதிப்பீடு, Google Sheet இணைப்பு மற்றும் சான்றிதழ் ஒப்புதல்</p>
+        </div>
+        <button type="button" id="closeAdminModalBtn" class="btn btn-outline btn-sm">✕ மூடு</button>
+      </div>
+
+      <!-- Admin Login Box -->
+      <div id="adminLoginBox" style="max-width:480px; margin:1rem auto; padding:1rem; border:1px solid var(--border); border-radius:10px;">
+        <p class="week-meta" style="margin-bottom:0.75rem;">தொடர அணுக்கர் கடவுச்சொல்லை உள்ளிடவும்:</p>
+        <div style="display:flex; gap:0.5rem;">
+          <input type="password" id="adminPassInput" placeholder="அணுக்கர் கடவுச்சொல் (Passcode)" />
+          <button type="button" id="adminLoginBtn" class="btn btn-primary">உள்நுழை</button>
+        </div>
+        <div id="adminLoginMsg" class="status-text"></div>
+      </div>
+
+      <!-- Admin Panel Content (Hidden until login) -->
+      <div id="adminPanelContent" class="hidden">
+        <div class="card" style="margin-bottom:1.15rem; background:#f8fafc;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.9rem;">
+            <h4 style="font-size:1rem; color:var(--primary);">⚙️ Google Sheets & Apps Script அமைப்புகள்</h4>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">📥 CSV பதிவிறக்கம்</button>
+              <button type="button" id="clearRecordsBtn" class="btn btn-danger btn-sm">🗑️ உள்ளூர் பதிவுகளை அழி</button>
+              <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm">🚪 வெளியேறு</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="gsheetWebhookInput">Google Sheets Web App URL (ஒப்படைப்புப் பதிவுகளுக்கு):</label>
+              <input type="url" id="gsheetWebhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" id="saveWebhookBtn" class="btn btn-primary btn-sm">💾 URL சேமி</button>
+              <button type="button" id="syncFromSheetBtn" class="btn btn-accent btn-sm">🔄 Sheet தரவைப் புதுப்பி</button>
+            </div>
+          </div>
+          <div id="webhookStatusMsg" class="status-text status-muted"></div>
+        </div>
+
+        <!-- Student Submissions Table -->
+        <div class="card" style="margin-bottom:1.15rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+            <h4 style="font-size:1rem; color:var(--primary);">📋 மாணவர் ஒப்படைப்புப் பட்டியல் (<span id="totalSubmissionsCount">0</span>)</h4>
+            <div style="min-width:220px;">
+              <select id="adminFilterWeek">
+                <option value="all">அனைத்து வாரங்களும்</option>
               </select>
             </div>
           </div>
-
-          <div class="table-wrapper">
-            <table class="rubric-table">
+          <div class="table-wrap">
+            <table>
               <thead>
                 <tr>
-                  <th style="width: 65px;">வ.எண்</th>
-                  <th style="width: 165px;">பாடநெறிப் பதிவெண்</th>
-                  <th>மாணவர் பெயர்</th>
-                  <th style="width: 145px;">கல்லூரிப் பதிவெண்</th>
-                  <th>வகுப்பு & துறை</th>
-                  <th>மின்னஞ்சல்</th>
+                  <th>வ.எண்</th>
+                  <th>மாணவர் விவரம்</th>
+                  <th>வாரம்</th>
+                  <th>Blogger இணைப்பு</th>
+                  <th>MCQ</th>
+                  <th>ஒப்படைப்பு மதிப்பெண்</th>
+                  <th>நிலை</th>
+                  <th>செயல்</th>
                 </tr>
-              </thead>
-              <tbody id="enrolledStudentsTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  
-  <!-- தாவல் 4: மாணவர் ஒப்படைப்புகள் & மதிப்பெண் வழங்கும் தனிப்பக்கம் -->
-    <section id="view-submissions" class="view-section">
-      <div class="container" style="padding-top:1.75rem; padding-bottom:2.5rem;">
-        <div class="article-main-card">
-          <div class="section-tag">ஆசிரியர் மதிப்பீட்டுப் பலகை • e-Portfolio & பாடக்குறிப்பு ஒப்படைப்புகள்</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-            <h2 class="article-title" style="margin-bottom:0; border:none; padding:0;">📋 மாணவர் ஒப்படைப்புப் பட்டியல் & மதிப்பெண் வழங்கல்</h2>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="pill-btn primary-pill" onclick="switchViewTab('portfolio')">➕ புதிய ஒப்படைப்பு சேர்</button>
-              <button class="pill-btn outline-btn" onclick="exportSubmissionsCSV()">📥 மதிப்பெண் பட்டியல் (CSV/Excel)</button>
-              <button class="pill-btn outline-btn" onclick="toggleCloudSyncSettings()">☁️ Google Sheet இணைப்பு</button>
-              <button class="pill-btn primary-pill" id="adminAuthBtn" onclick="toggleAdminAuth()" style="background:#7c2d12; border-color:#7c2d12;">🔐 அணுக்கர் உள்நுழைவு (Admin)</button>
-            </div>
-          </div>
-
-          <!-- Google Sheet மைய இணைப்பு அமைப்பு (விருப்பத் தேர்வு) -->
-          <div id="cloudSyncBox" class="builder-card" style="display:none; margin-bottom:1.2rem; background:#f0fdf4; border-color:#22c55e;">
-            <h4 style="color:#166534; margin-bottom:0.4rem;">☁️ அனைத்து மாணவர்களின் ஒப்படைப்புகளையும் ஒரே Google Sheet-இல் சேமிக்க (Web App URL)</h4>
-            <p style="font-size:0.82rem; color:#14532d; margin-bottom:0.5rem;">
-              Google Sheets → Extensions → Apps Script வழியே உருவாக்கிய Web App URL-ஐ இங்கு இணைத்தால், வெவ்வேறு கணினிகளில் மாணவர்கள் சமர்ப்பிக்கும் ஒப்படைப்புகள் அனைத்தும் ஒரே இடத்தில் தோன்றும்.
-            </p>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <input type="url" id="googleSheetWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:260px; padding:0.48rem; border:1px solid #86efac; border-radius:6px;" />
-              <button class="pill-btn primary-pill" onclick="saveGoogleSheetUrl()">சேமி & ஒத்திசை</button>
-            </div>
-          </div>
-
-          <!-- வடிகட்டி & தேடல் பட்டை -->
-          <div class="builder-card" style="margin-bottom:1.2rem; padding:0.9rem 1.1rem;">
-            <div class="builder-grid">
-              <div>
-                <label for="filterSubWeek"><strong>📅 வாரம் வாரியாக வடிகட்டுக:</strong></label>
-                <select id="filterSubWeek" onchange="renderSubmissionsTable()" style="width:100%; padding:0.48rem; border:1px solid #d6cbb8; border-radius:6px; margin-top:0.2rem; background:#fff;">
-                  <option value="all">அனைத்து வாரங்களும் (வாரம் 1 – 10)</option>
-                  <option value="1">வாரம் 1 – செய்யறிவு அறிமுகம்</option>
-                  <option value="2">வாரம் 2 – Prompt Engineering (R-C-T-F)</option>
-                  <option value="3">வாரம் 3 – ஆங்கிலத் திறன் மேம்பாடு</option>
-                  <option value="4">வாரம் 4 – பாடம் கற்றல் & தேர்வுத் தயாரிப்பு</option>
-                  <option value="5">வாரம் 5 – ஆய்வுத் திறன் & NotebookLM</option>
-                  <option value="6">வாரம் 6 – Docs, Sheets & Slides</option>
-                  <option value="7">வாரம் 7 – வணிகம், மின்னஞ்சல் & HTML</option>
-                  <option value="8">வாரம் 8 – ATS Resume & Mock Interview</option>
-                  <option value="9">வாரம் 9 – அக மதிப்பீடு கருத்தரங்கம்</option>
-                  <option value="10">வாரம் 10 – புற மதிப்பீடு செயல்முறைத் தேர்வு</option>
-                </select>
-              </div>
-              <div>
-                <label for="searchSubStudent"><strong>🔍 மாணவர் பெயர் / பதிவு எண் தேடுக:</strong></label>
-                <input type="text" id="searchSubStudent" placeholder="எ.கா: தமிழரசன் அல்லது 26BCOM045..." oninput="renderSubmissionsTable()" />
-              </div>
-              <div style="display:flex; align-items:flex-end;">
-                <div id="submissionSummaryStats" style="font-size:0.86rem; font-weight:700; color:var(--primary); background:var(--gold-light); padding:0.55rem 0.9rem; border-radius:8px; width:100%; border:1px solid #fcd34d;">
-                  மொத்த ஒப்படைப்புகள்: 0 | மதிப்பிடப்பட்டவை: 0
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ஒப்படைப்புப் பட்டியல் & மதிப்பெண் அட்டவணை -->
-          <div class="table-wrapper">
-            <table class="rubric-table" id="submissionsTable">
-              <thead>
-              <tr>
-                <th style="width:50px;">வ.எண்</th>
-                <th>மாணவர் பெயர் & பதிவு எண்</th>
-                <th>வாரம் & தலைப்பு</th>
-                <th>ஒப்படைப்பு & வலைப்பூ விவரம்</th>
-                <th style="width:130px;">வாராந்திர MCQ (10)</th>
-                <th style="width:195px;">ஒப்படைப்பு மதிப்பெண் (2.5 / 10)</th>
-                <th style="width:115px;">நிலை & செயல்</th>
-              </tr>
               </thead>
               <tbody id="submissionsTableBody"></tbody>
             </table>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ஒப்படைப்பு முழு விவரம் & விரிவான மதிப்பெண் வழங்கும் Modal சாளரம் -->
-    <div class="modal-backdrop" id="submissionDetailModal">
-      <div class="modal" style="max-width:740px; max-height:90vh; overflow-y:auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.85rem;">
-          <h3 style="margin:0;">📄 மாணவர் ஒப்படைப்பு விவரம் & மதிப்பீடு</h3>
-          <button class="tool-btn" onclick="closeSubmissionModal()">✕ மூடு</button>
-        </div>
-        <div id="modalSubmissionContent" style="font-size:0.9rem; line-height:1.75; margin-bottom:1rem;"></div>
-
-        <!-- ரூப்ரிக்ஸ் அடிப்படையிலான மதிப்பெண் படிவம் -->
-        <div class="builder-card" style="background:#fffbeb; border-color:#f59e0b;">
-          <h4 style="color:var(--primary); margin-bottom:0.55rem;">✍️ மதிப்பீட்டாளர் மதிப்பெண் வழங்கல் (வாரம் 1–8: அதிகபட்சம் 2.5 | வாரம் 9: 10)</h4>
-          <div class="builder-grid">
-            <div>
-              <label for="gradeScoreInput"><strong>வழங்கப்படும் மதிப்பெண்:</strong></label>
-              <input type="number" id="gradeScoreInput" min="0" max="10" step="0.25" placeholder="எ.கா: 2.5" />
-            </div>
-            <div>
-              <label for="gradeStatusSelect"><strong>மதிப்பீட்டு நிலை:</strong></label>
-              <select id="gradeStatusSelect" style="width:100%; padding:0.5rem; border:1px solid #d6cbb8; border-radius:6px; margin-top:0.2rem; background:#fff;">
-                <option value="மதிப்பிடப்பட்டது (Evaluated)">✅ மதிப்பிடப்பட்டது (Evaluated)</option>
-                <option value="திருத்தம் தேவை (Needs Revision)">⚠️ திருத்தம் தேவை (Needs Revision)</option>
-                <option value="மதிப்பீட்டிற்குக் காத்திருக்கிறது">⏳ மதிப்பீட்டிற்குக் காத்திருக்கிறது</option>
-              </select>
-            </div>
+        <!-- Certificate Requests Table -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+            <h4 style="font-size:1rem; color:var(--accent);">🎓 சான்றிதழ் விண்ணப்பங்கள் (<span id="totalCertRequestsCount">0</span>)</h4>
+            <button type="button" id="syncCertRequestsBtn" class="btn btn-outline btn-sm">🔄 சான்றிதழ் விண்ணப்பங்களைப் புதுப்பி</button>
           </div>
-          <div style="margin-top:0.6rem;">
-            <label for="gradeRemarksInput"><strong>மதிப்பீட்டாளர் கருத்து / பின்னூட்டம் (Remarks):</strong></label>
-            <textarea id="gradeRemarksInput" rows="2" placeholder="மாணவரின் Prompt வடிவமைப்பு மற்றும் மூல ஆதாரச் சரிபார்ப்பு குறித்த கருத்து..."></textarea>
-          </div>
-          <div style="margin-top:0.75rem; display:flex; justify-content:flex-end; gap:0.5rem;">
-            <button class="tool-btn" onclick="closeSubmissionModal()">இரத்து செய்</button>
-            <button class="pill-btn primary-pill" onclick="saveSubmissionGrade()">💾 மதிப்பெண்ணைச் சேமி</button>
+          <div id="certAdminStatusMsg" class="status-text status-muted" style="margin-bottom:0.75rem;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>வ.எண்</th>
+                  <th>பதிவு எண்</th>
+                  <th>பெயர் (தமிழ் / ஆங்கிலம்)</th>
+                  <th>துறை</th>
+                  <th>மின்னஞ்சல் & வலைப்பூ</th>
+                  <th>நிலை</th>
+                  <th>செயல்</th>
+                </tr>
+              </thead>
+              <tbody id="certRequestsTableBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-<!-- தாவல் 5: நிறைவுச் சான்றிதழ் விண்ணப்பம் & அணுக்கர் ஒப்புதல் பட்டியல் -->
-    <section class="view-section" id="view-certificate">
-      <div class="container editorial-article-layout">
-        <div class="article-main-card">
-          <span class="section-tag">10 வார நிறைவு & சான்றிதழ் / Completion & Certificate</span>
-          <h2 class="article-title">🎓 நிறைவுச் சான்றிதழ் விண்ணப்பப் படிவம் / Certificate Application Form</h2>
-          <p class="article-lead">
-            10 வாரப் பாடத்திட்டம், வாராந்திர MCQ தேர்வுகள், e-Portfolio ஒப்படைப்புகளை நிறைவு செய்த மாணவர்கள் கீழ்க்காணும் படிவத்தைப் பூர்த்தி செய்யவும். அணுக்கர் சரிபார்த்து ஒப்புதல் அளித்தவுடன் சான்றிதழ் உங்கள் மின்னஞ்சலுக்கே அனுப்பப்படும்.<br>
-            <span style="font-size:0.88rem; color:var(--text-muted);"><em>(Students who have completed all 10 weeks, weekly MCQs, and e-Portfolio assignments may fill out this form. Upon Admin verification and approval, the certificate will be sent to your email.)</em></span>
-          </p>
-
-          <div class="builder-card">
-            <div class="builder-grid">
-              <div>
-                <label><strong>மாணவர் முழுப் பெயர் (தமிழில்) / Student Name (in Tamil) *:</strong></label>
-                <input type="text" id="certNameTa" placeholder="எ.கா: க. தமிழரசன்" />
-              </div>
-              <div>
-                <label><strong>Student Full Name (in English) *:</strong></label>
-                <input type="text" id="certNameEn" placeholder="e.g., K. Thamizharasan" />
-              </div>
-              <div>
-                <label><strong>பதிவு எண் / Register Number *:</strong></label>
-                <input type="text" id="certRegNo" placeholder="எ.கா / e.g.: 26BCOM045" />
-              </div>
-              <div>
-                <label><strong>வகுப்பு, துறை (தமிழில்) / Class & Dept (in Tamil) *:</strong></label>
-                <input type="text" id="certDeptTa" placeholder="எ.கா: I பி.காம் (சி.ஏ)" />
-              </div>
-              <div>
-                <label><strong>Class & Department (in English) *:</strong></label>
-                <input type="text" id="certDeptEn" placeholder="e.g., I B.Com (CA)" />
-              </div>
-              <div>
-                <label><strong>மின்னஞ்சல் முகவரி / Email Address *:</strong></label>
-                <input type="email" id="certEmail" placeholder="student@skacas.ac.in / gmail.com" />
-              </div>
-              <div>
-                <label><strong>e-Portfolio வலைப்பூ இணைப்பு / Blog URL (10 Posts) *:</strong></label>
-                <input type="url" id="certBlogUrl" placeholder="https://yourblog.blogspot.com" />
-              </div>
-              <div>
-                <label><strong>நிறைவு விவரம் / Completion Summary:</strong></label>
-                <input type="text" id="certSummary" placeholder="10 வார MCQ & 10 e-Portfolio பதிவுகள் நிறைவு / Completed" />
-              </div>
-            </div>
-
-            <div style="margin-top:0.85rem;">
-              <label style="display:flex; align-items:flex-start; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
-                <input type="checkbox" id="certDeclare" style="width:auto; margin-top:0.2rem;" />
-                <span>நான் 10 வாரச் சான்றிதழ் பாடநெறியின் அனைத்து நிலைகளையும் நேர்மையாக நிறைவு செய்துள்ளேன் என உறுதி அளிக்கிறேன். / <em>I hereby declare that I have honestly completed all stages of the 10-Week Certificate Course.</em></span>
-              </label>
-            </div>
-
-            <div style="margin-top:1rem;">
-              <button class="btn-primary" onclick="submitCertificateRequest()">📩 சான்றிதழுக்கு விண்ணப்பித்துப் பதிவு செய் / Submit Request</button>
-            </div>
-            <div id="certSubmitMsg" style="margin-top:0.75rem;"></div>
-          </div>
-
-          <div style="margin-top:1.75rem;">
-            <h3 style="color:var(--primary); font-size:1.08rem; margin-bottom:0.5rem;">
-              📋 சான்றிதழ் விண்ணப்ப நிலை & அணுக்கர் ஒப்புதல் பட்டியல் / Application Status
-            </h3>
-            <div class="table-wrapper">
-              <table class="rubric-table">
-                <thead>
-                  <tr>
-                    <th>வ.எண் / S.No</th>
-                    <th>மாணவர் & பதிவு எண் / Student & Reg. No</th>
-                    <th>மின்னஞ்சல் & e-Portfolio</th>
-                    <th>மதிப்பெண் சுருக்கம் / Score</th>
-                    <th>அணுக்கர் ஒப்புதல் & மின்னஞ்சல் / Approval</th>
-                  </tr>
-                </thead>
-                <tbody id="certRequestsTbody"></tbody>
-              </table>
-            </div>
-          </div>
+  <!-- Lecture Detail Modal -->
+  <div id="lectureModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalWeekTitle" style="color:var(--primary); font-size:1.12rem;"></h3>
+          <p id="modalWeekSubtitle" class="week-meta"></p>
         </div>
+        <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm">✕ மூடு</button>
+      </div>
+      <div style="display:grid; gap:0.85rem; font-size:0.9rem;">
+        <div>
+          <strong>🎯 கற்றல் நோக்கங்கள்:</strong>
+          <ul id="modalObjectives" style="margin-left:1.3rem; margin-top:0.3rem;"></ul>
+        </div>
+        <div>
+          <strong>📖 விரிவுரைக் குறிப்புகள்:</strong>
+          <p id="modalLecture" style="margin-top:0.25rem;"></p>
+        </div>
+        <div>
+          <strong>💻 ஆய்வகப் பயிற்சி:</strong>
+          <p id="modalLab" style="margin-top:0.25rem;"></p>
+        </div>
+        <div>
+          <strong>💡 மாதிரி Prompt:</strong>
+          <div id="modalPrompt" class="sample-prompt-box"></div>
+        </div>
+        <div>
+          <strong>📤 சமர்ப்பிக்க வேண்டியவை:</strong>
+          <p id="modalDeliverable" style="margin-top:0.25rem;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <aside class="article-sidebar-card">
-          <div class="summary-header">📌 சான்றிதழ் தகுதி விதிகள் / Eligibility Rules</div>
-          <ul class="sidebar-notes">
-            <li>குறைந்தபட்சம் <strong>80% வருகை</strong>, 10 வாரப் பயிற்சிகள் நிறைவு செய்திருக்க வேண்டும் (Minimum 80% attendance & completion of 10-week tasks).</li>
-            <li>அகமதிப்பீட்டில் (40) குறைந்தபட்சம் <strong>16 மதிப்பெண்களும்</strong>, புறமதிப்பீட்டில் (60) குறைந்தபட்சம் <strong>24 மதிப்பெண்களும்</strong>, மொத்தம் <strong>50/100</strong> பெற்றிருக்க வேண்டும்.</li>
-            <li>அணுக்கர் அனுமதி அளித்தவுடன் தனித்துவமான சான்றிதழ் எண்ணுடன் (Certificate ID) PDF சான்றிதழ் மின்னஞ்சலுக்குச் செல்லும்.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-  
-  <!-- 5. கீழடி (Footer - ஒருங்கிணைப்பாளர்கள் விவரம்) -->
-  <footer class="site-footer" id="coordinator-footer">
-    <div class="footer-grid container">
-      <div>
-        <div class="footer-label">ஒருங்கிணைப்பாளர்</div>
-        <strong>முனைவர் சத்தியராஜ் தங்கச்சாமி</strong><br>
-        உதவிப்பேராசிரியர், தமிழ்த்துறை<br>
-        ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி, கோயமுத்தூர் - 641042
-      </div>
-      <div>
-        <div class="footer-label">இணை ஒருங்கிணைப்பாளர்கள்</div>
-        <strong>முனைவர் அ. இராமசேது</strong>, உதவிப்பேராசிரியர், வணிகவியல் பிபிஎஸ் துறை<br>
-        <strong>திருமிகு அ. சார்லஸ் மகிமைநாதன்</strong>, உதவிப்பேராசிரியர், கணினிப் பயன்பாட்டியல் துறை
-      </div>
-      <div>
-        <div class="footer-label">பாடநெறிக்குழுத் தலைவர் & ஒப்புதல்</div>
-        <strong>முனைவர் ச. ஜூலியன் ஞானதாஸ்</strong><br>
-        கல்லூரி முதல்வர்<br>        
-      </div>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>கணித்தமிழ்ப் பேரவை</strong> — தமிழ்த்துறை, ஸ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (தன்னாட்சி), கோயம்புத்தூர்.</p>
+      <p style="margin-top:0.3rem;">10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity (2026)</p>
     </div>
   </footer>
 
-<!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="adminLoginModal">
-    <div class="modal" style="max-width:440px;">
-      <h3>🔐 அணுக்கர் (Admin) உள்நுழைவு</h3>
-      <div class="guide-box">
-        மதிப்பெண் வழங்கவும், ஒப்படைப்புகளைத் திருத்தவும்/நீக்கவும் அணுக்கர் கடவுச்சொல்லை உள்ளிடவும்.
-      </div>
-      <label for="adminPassInput" style="display:block; font-size:0.86rem; font-weight:700; margin-bottom:0.3rem;">அணுக்கர் கடவுச்சொல் (Admin Password):</label>
-      <input type="password" id="adminPassInput" placeholder="கடவுச்சொல்லை உள்ளிடுக..." onkeypress="if(event.key==='Enter') verifyAdminLogin()" style="width:100%; padding:0.55rem; border:1.5px solid #d6cbb8; border-radius:6px;" />
-      <div id="adminLoginError" style="color:#b91c1c; font-size:0.82rem; font-weight:600; margin-top:0.4rem;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
-        <button class="tool-btn" onclick="closeAdminModal()">இரத்து செய்</button>
-        <button class="btn-primary" onclick="verifyAdminLogin()">உள்நுழை</button>
-      </div>
-    </div>
-  </div>
-  
-  <!-- Course Overview Modal -->
-  <div class="modal-backdrop" id="overviewModal">
-    <div class="modal">
-      <h3>பாடத்திட்ட நோக்கம் & பயிற்சியின் விளைவுகள்</h3>
-      <div class="guide-box">
-        <strong>பாடத்திட்ட நோக்கம் (Course Objective):</strong>
-        <p style="margin-top:0.3rem;">கல்லூரி மாணவர்கள், செய்யறிவுக் கருவிகளைக் கொண்டு பாடங்களை எளிதில் புரிந்துகொள்ளவும், ஆங்கிலத் தொடர்பாடல், ஆய்வுக் கட்டுரை உருவாக்கம், கணினித் திறன், வேலைவாய்ப்புத் திறன்களை வளர்த்துக்கொள்ளவும் வழிவகை செய்தல்.</p>
-      </div>
-      <div class="security-note">
-        <strong>பயிற்சியின் விளைவுகள் (Course Outcomes):</strong>
-        <ul style="padding-left:1.2rem; margin-top:0.35rem;">
-          <li>தமிழ்வழிப் பின்னணி கொண்ட மாணவர்களும் ஆங்கிலவழிப் பாடங்களைத் தன்னம்பிக்கையுடன் கற்கும் திறன் பெறுதல்.</li>
-          <li>ஆய்வு, அலுவலக ஆவண உருவாக்கம், அடிப்படை நிரலாக்கம் ஆகியவற்றில் செய்யறிவுக் கருவிகளைத் திறம்படப் பயன்படுத்துதல்.</li>
-          <li>தொழில்முறை மின்னஞ்சல் தொடர்பாடல், சுயவிவரக் குறிப்பு உருவாக்கம், நேர்காணல் திறன்களை மேம்படுத்திக் கொள்ளுதல்.</li>
-        </ul>
-      </div>
-      <div style="text-align:right; margin-top:1rem;">
-        <button class="btn-primary" onclick="closeOverviewModal()">மூடு</button>
-      </div>
-    </div>
-  </div>
+  <!-- Link to existing app.js -->
+  <script src="app.js"></script>
 
-  <script src="js/app.js"></script>
+  <!-- Admin Modal & 8-Week Student Completion Lock Controller -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Top-Right Admin Modal Open/Close
+      const adminModal = document.getElementById("adminModal");
+      const openBtn = document.getElementById("openAdminModalBtn");
+      const closeBtn = document.getElementById("closeAdminModalBtn");
+
+      if (openBtn && adminModal) {
+        openBtn.addEventListener("click", () => adminModal.classList.add("open"));
+      }
+      if (closeBtn && adminModal) {
+        closeBtn.addEventListener("click", () => adminModal.classList.remove("open"));
+      }
+      if (adminModal) {
+        adminModal.addEventListener("click", (e) => {
+          if (e.target === adminModal) adminModal.classList.remove("open");
+        });
+      }
+
+      // 2. Method A: Student 8-Week Completion Lock for Certificate Application
+      const verifyBtn = document.getElementById("verifyCertEligibilityBtn");
+      const verifyInput = document.getElementById("verifyCertRegInput");
+      const statusBox = document.getElementById("certEligibilityStatus");
+      const pillsBox = document.getElementById("weekProgressPills");
+      const certForm = document.getElementById("certificateForm");
+
+      function checkEightWeekCompletion() {
+        const rawReg = (verifyInput?.value || "").trim().toUpperCase();
+        if (!rawReg) {
+          statusBox.className = "status-text status-err";
+          statusBox.textContent = "⚠️ தயவுசெய்து உங்கள் பதிவு எண்ணை (Reg. No.) உள்ளிடவும்.";
+          pillsBox.innerHTML = "";
+          certForm.classList.add("hidden");
+          return;
+        }
+
+        // Read submissions from state (app.js) or localStorage fallback
+        let allSubs = [];
+        try {
+          if (typeof state !== "undefined" && Array.isArray(state.submissions)) {
+            allSubs = state.submissions;
+          } else {
+            allSubs = JSON.parse(localStorage.getItem("skacas_ai_course_submissions_v1") || "[]");
+          }
+        } catch (err) {
+          allSubs = [];
+        }
+
+        const studentSubs = allSubs.filter(
+          (item) => (item.regNo || "").trim().toUpperCase() === rawReg
+        );
+
+        const completedWeeks = new Set(
+          studentSubs.map((item) => Number(item.week)).filter((w) => w >= 1 && w <= 8)
+        );
+
+        // Render 8-Week Progress Pills
+        pillsBox.innerHTML = "";
+        const missingWeeks = [];
+        for (let w = 1; w <= 8; w++) {
+          const pill = document.createElement("span");
+          if (completedWeeks.has(w)) {
+            pill.className = "wp-pill done";
+            pill.textContent = `✅ வாரம் ${w}`;
+          } else {
+            pill.className = "wp-pill missing";
+            pill.textContent = `⏳ வாரம் ${w}`;
+            missingWeeks.push(w);
+          }
+          pillsBox.appendChild(pill);
+        }
+
+        if (missingWeeks.length === 0) {
+          // Unlocked: All 8 weeks completed
+          statusBox.className = "status-text status-ok";
+          statusBox.textContent = `✅ பதிவு எண் ${rawReg}: 8 வார ஒப்படைப்புகளும் (${completedWeeks.size}/8) நிறைவடைந்துள்ளன!`;
+          certForm.classList.remove("hidden");
+
+          // Auto-populate known student details from their submissions
+          const latestSub = studentSubs[studentSubs.length - 1] || {};
+          const certRegField = document.getElementById("certRegNo");
+          const certDeptField = document.getElementById("certDept");
+          const certBlogField = document.getElementById("certBlogUrl");
+
+          if (certRegField) certRegField.value = rawReg;
+          if (certDeptField && latestSub.dept) certDeptField.value = latestSub.dept;
+          if (certBlogField && latestSub.blogUrl && !certBlogField.value) {
+            try {
+              const u = new URL(latestSub.blogUrl);
+              certBlogField.value = u.origin + "/";
+            } catch (_) {
+              certBlogField.value = latestSub.blogUrl;
+            }
+          }
+        } else {
+          // Locked: Missing weeks
+          certForm.classList.add("hidden");
+          statusBox.className = "status-text status-err";
+          statusBox.textContent = `❌ சான்றிதழ் விண்ணப்பம் பூட்டப்பட்டுள்ளது: இன்னும் ${missingWeeks.length} வார(ங்கள்) நிலுவையில் உள்ளன (வாரம்: ${missingWeeks.join(", ")}). அனைத்து 8 வார ஒப்படைப்புகளையும் சமர்ப்பித்தபின் மீண்டும் சரிபார்க்கவும்.`;
+        }
+      }
+
+      if (verifyBtn) {
+        verifyBtn.addEventListener("click", checkEightWeekCompletion);
+      }
+      if (verifyInput) {
+        verifyInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkEightWeekCompletion();
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
