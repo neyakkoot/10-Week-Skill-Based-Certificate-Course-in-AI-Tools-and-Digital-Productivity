@@ -503,7 +503,57 @@
       </div>
     </section>
   </div>
-<!-- தாவல் 4: மாணவர் ஒப்படைப்புகள் & மதிப்பெண் வழங்கும் தனிப்பக்கம் -->
+
+<!-- புதிய தாவல்: சேர்க்கை பெற்ற மாணவர்கள் பட்டியல் (39) -->
+    <section id="view-enrolledStudents" class="view-section">
+      <div class="container editorial-article-layout" style="grid-template-columns: 1fr;">
+        <div class="article-main-card">
+          <div class="section-tag">2027 அணி • சேர்க்கை பெற்ற மாணவர்கள் பட்டியல்</div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 1rem;">
+            <div>
+              <h2 class="article-title" style="margin-bottom: 0.25rem; border: none; padding: 0;">👥 சேர்க்கை பெற்ற மாணவர்கள் பட்டியல் (39 மாணவர்கள்)</h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+                அகரவரிசைப்படி ஒழுங்கமைக்கப்பட்டுப் பாடநெறிப் பதிவெண் (KTP-AI-2027-XX) வழங்கப்பட்ட மாணவர்கள்
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <input type="text" id="enrolledSearchInput" onkeyup="filterEnrolledStudents()" 
+                     placeholder="பெயர், பதிவெண் அல்லது துறை தேடுக..." 
+                     style="padding: 0.48rem 0.75rem; border: 1px solid #d6cbb8; border-radius: 6px; min-width: 230px;" />
+              <select id="enrolledDeptFilter" onchange="filterEnrolledStudents()" 
+                      style="padding: 0.48rem 0.75rem; border: 1px solid #d6cbb8; border-radius: 6px; background: #fff;">
+                <option value="">அனைத்துத் துறைகளும் (39)</option>
+                <option value="AI & ML">B.Sc. AI & ML</option>
+                <option value="Computer Science">B.Sc. Computer Science</option>
+                <option value="B.Com.">B.Com. / CA / A&F</option>
+                <option value="BCA">BCA</option>
+                <option value="Information Technology">B.Sc. IT</option>
+                <option value="BBA">BBA</option>
+                <option value="Data Science">B.Sc. Data Science</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th style="width: 65px;">வ.எண்</th>
+                  <th style="width: 165px;">பாடநெறிப் பதிவெண்</th>
+                  <th>மாணவர் பெயர்</th>
+                  <th style="width: 145px;">கல்லூரிப் பதிவெண்</th>
+                  <th>வகுப்பு & துறை</th>
+                  <th>மின்னஞ்சல்</th>
+                </tr>
+              </thead>
+              <tbody id="enrolledStudentsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  <!-- தாவல் 4: மாணவர் ஒப்படைப்புகள் & மதிப்பெண் வழங்கும் தனிப்பக்கம் -->
     <section id="view-submissions" class="view-section">
       <div class="container" style="padding-top:1.75rem; padding-bottom:2.5rem;">
         <div class="article-main-card">
