@@ -838,65 +838,37 @@ function renderRightPanel() {
         <div class="prompt-text">${p.text}</div>
       </div>
     `).join('');
-  } else if (currentRightSubTab === 'quiz') {
+} else if (currentRightSubTab === 'quiz') {
     const wNum = w.week;
-    const questions = WEEKLY_MCQS_BANK[wNum] || WEEKLY_MCQS_BANK[1];
+    const questions = generateUniqueRandomQuizForStudent(wNum, 10);
+    const optionLetters = ['அ', 'ஆ', 'இ', 'ஈ'];
+
     const qHtml = questions.map((qItem, qIdx) => `
       <div class="quiz-card" data-qidx="${qIdx}">
-        <div class="quiz-q">${qItem.q}</div>
+        <div class="quiz-q">${qItem.displayNum}. ${qItem.q}</div>
         ${qItem.opts.map((opt, oIdx) => `
-          <label class="quiz-opt" style="display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
-            <input type="radio" name="q_${wNum}_${qIdx}" value="${oIdx}">
-            <span>${opt}</span>
+          <label class="quiz-opt" style="display:flex; align-items:flex-start; gap:0.45rem; cursor:pointer;">
+            <input type="radio" name="q_${wNum}_${qIdx}" value="${oIdx}" style="margin-top:0.25rem;">
+            <span><strong>(${optionLetters[oIdx]})</strong> ${opt}</span>
           </label>
         `).join('')}
       </div>
     `).join('');
 
     body.innerHTML = `
-      <div style="font-size:0.84rem; font-weight:700; color:var(--primary); margin-bottom:0.6rem;">
-        📝 வாரம் ${wNum} – பல்தேர்வு வினாக்கள் (${questions.length} வினாக்கள் × 1 மதிப்பெண் = 10)
+      <div style="font-size:0.83rem; font-weight:700; color:var(--primary); background:#fef2f2; border:1px solid #fecaca; padding:0.55rem 0.7rem; border-radius:8px; margin-bottom:0.65rem;">
+        🎲 வாரம் ${wNum} – தனிநபர் சீரற்ற வினாத்தாள் (30 வினாக்களிலிருந்து உங்களுக்கென 10 புதிய வினாக்கள் & மாற்றியமைக்கப்பட்ட விடைக் குறிப்புகள்)
       </div>
       ${qHtml}
       <button class="btn-primary" style="width:100%;" onclick="submitWeeklyQuiz(${wNum})">✅ விடைகளைச் சரிபார் & பட்டியலில் சேர்</button>
       <div id="quizResultBox" style="margin-top:0.75rem;"></div>
     `;
-  } else if (currentRightSubTab === 'checklist') {
-    body.innerHTML = `
-      <div class="prompt-card">
-        <div class="prompt-card-top">
-          <span class="prompt-label">🗂️ வாரம் ${w.week} – e-Portfolio சமர்ப்பிப்புப் பணி</span>
-        </div>
-        <p style="font-size:0.88rem; margin-bottom:0.75rem;">${w.portfolioTask}</p>
-        <div style="background:#fffbeb; border:1px solid #fcd34d; padding:0.7rem; border-radius:8px; font-size:0.82rem;">
-          <strong>ஒவ்வொரு பதிவிலும் இடம்பெற வேண்டிய 6 கூறுகள்:</strong>
-          <ol style="padding-left:1.2rem; margin-top:0.35rem;">
-            <li>வார எண், செயல்பாட்டின் தலைப்பு, கற்றல் நோக்கம்.</li>
-            <li>மாணவர் உள்ளிட்ட Prompt (திருத்தத்திற்கு முன், பின்).</li>
-            <li>பயன்படுத்திய AI கருவியின் பெயர் & வெளியீடு.</li>
-            <li>சரிபார்க்கப் பயன்படுத்திய பாடநூல் / இணைய ஆதாரம்.</li>
-            <li>மாணவர் செய்த திருத்தங்கள் & இறுதிப் பணி.</li>
-            <li>கற்றுக்கொண்டது & மேம்படுத்த வேண்டியது (2–3 வரிகள்).</li>
-          </ol>
-        </div>
-        <button class="pill-btn primary-pill" style="margin-top:0.85rem; width:100%; justify-content:center;" onclick="openPortfolioForCurrentWeek()">
-          ✍️ இப்பதிவை e-Portfolio உருவாக்கியில் திறக்க →
-        </button>
-      </div>
-    `;
   }
-}
-
-function copyPromptText(promptIdx, btnEl) {
-  const text = COURSE_WEEKS[currentWeekIdx].prompts[promptIdx].text;
-  navigator.clipboard.writeText(text);
-  const old = btnEl.textContent;
-  btnEl.textContent = '✅ நகலெடுக்கப்பட்டது';
-  setTimeout(() => { btnEl.textContent = old; }, 1500);
-}
-
+  
 function submitWeeklyQuiz(weekNum) {
-  const questions = WEEKLY_MCQS_BANK[weekNum] || WEEKLY_MCQS_BANK[1];
+  const questions = currentActiveQuizSet;
+  if (!questions || questions.length === 0) return;
+
   let score = 0;
 
   questions.forEach((qItem, qIdx) => {
