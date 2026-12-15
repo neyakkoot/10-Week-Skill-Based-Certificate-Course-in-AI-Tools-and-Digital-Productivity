@@ -218,6 +218,7 @@ let currentWeekIdx = 0;
 let currentFontSize = 1.06;
 let currentRightSubTab = 'prompts';
 let isSpeaking = false;
+let currentSearchQuery = '';
 
 // பாதுகாப்பான URL சரிபார்ப்பு
 function isSafeUrl(rawUrl) {
@@ -273,12 +274,28 @@ function jumpToWeek(weekIndex, cardEl) {
 }
 
 // 3. இடதுபுற 10 வாரப் பட்டியலை வரைதல் & தேடுதல்
-function renderWeekList(items = COURSE_WEEKS, query = '') {
+function getFilteredWeeks(query = currentSearchQuery) {
+  const q = (query || '').trim().toLowerCase();
+  if (!q) return COURSE_WEEKS;
+  return COURSE_WEEKS.filter(w => {
+    const blob = [
+      w.title,
+      w.shortTitle,
+      ...w.theory,
+      ...w.labSteps.map(s => s.desc),
+      ...w.prompts.map(p => p.text)
+    ].join(' ').toLowerCase();
+    return blob.includes(q);
+  });
+}
+
+function renderWeekList(items = null, query = currentSearchQuery) {
   const ul = document.getElementById('weekList');
   if (!ul) return;
+  const listToRender = items || getFilteredWeeks(query);
   ul.innerHTML = '';
 
-  items.forEach(item => {
+  listToRender.forEach(item => {
     const actualIdx = item.week - 1;
     const li = document.createElement('li');
     li.className = 'story-item' + (actualIdx === currentWeekIdx ? ' active' : '');
@@ -300,18 +317,17 @@ function renderWeekList(items = COURSE_WEEKS, query = '') {
 function filterWeeks() {
   const searchEl = document.getElementById('searchInput');
   const statusEl = document.getElementById('weekCountStatus');
-  const q = (searchEl?.value || '').trim().toLowerCase();
-  if (!q) {
+  currentSearchQuery = (searchEl?.value || '').trim().toLowerCase();
+
+  if (!currentSearchQuery) {
     if (statusEl) statusEl.textContent = 'மொத்தம் 10 வாரங்கள்';
-    renderWeekList(COURSE_WEEKS);
+    renderWeekList(COURSE_WEEKS, '');
     return;
   }
-  const filtered = COURSE_WEEKS.filter(w => {
-    const blob = [w.title, w.shortTitle, ...w.theory, ...w.labSteps.map(s => s.desc), ...w.prompts.map(p => p.text)].join(' ').toLowerCase();
-    return blob.includes(q);
-  });
+
+  const filtered = getFilteredWeeks(currentSearchQuery);
   if (statusEl) statusEl.textContent = `${filtered.length} வாரங்கள் பொருந்தின`;
-  renderWeekList(filtered, q);
+  renderWeekList(filtered, currentSearchQuery);
 }
 
 // 4. தேர்ந்தெடுக்கப்பட்ட வாரத்தின் பாடக்குறிப்புகளைத் திரையில் காட்டுதல்
@@ -2098,8 +2114,23 @@ function submitCertificateRequest() {
     s.student.toLowerCase().includes(nameEn.toLowerCase())
   );
   const completedWeeks = studentSubs.length;
-  const totalEarned = studentSubs.reduce((acc, s) => acc + (parseFloat(s.score) || 0) + (parseFloat(s.mcqScore) || 0), 0);
-  const computedPercent = completedWeeks > 0 ? Math.min(100, Math.round((totalEarned / (completedWeeks * 12.5)) * 100)) : 86;
+
+  let totalEarned = 0;
+  let totalPossible = 0;
+  studentSubs.forEach(s => {
+    if (s.score !== '' && s.score !== null && !Number.isNaN(parseFloat(s.score))) {
+      totalEarned += parseFloat(s.score);
+      totalPossible += parseFloat(s.maxScore) || (Number(s.weekNum) === 9 ? 10 : 2.5);
+    }
+    if (s.mcqScore !== undefined && s.mcqScore !== '' && s.mcqScore !== null && !Number.isNaN(parseFloat(s.mcqScore))) {
+      totalEarned += parseFloat(s.mcqScore);
+      totalPossible += parseFloat(s.mcqMax) || 10;
+    }
+  });
+
+  const computedPercent = (completedWeeks > 0 && totalPossible > 0)
+    ? Math.min(100, Math.round((totalEarned / totalPossible) * 100))
+    : 0;
 
   const list = getCertRequests();
   const reqObj = {
@@ -2114,7 +2145,7 @@ function submitCertificateRequest() {
     dept: `${deptTa} / ${deptEn}`,
     email,
     blogUrl: rawBlogUrl,
-    summary: summary || `${completedWeeks} வாரப் பணிகள் நிறைவு`,
+    summary: summary || `${completedWeeks} வாரப் பணிகள் பதிவு செய்யப்பட்டுள்ளன`,
     scorePercent: computedPercent,
     approved: false,
     sentAt: ''
@@ -2148,6 +2179,9 @@ function renderCertRequestsTable() {
       : escapeHtml(item.name);
     const displayDept = item.deptTa ? `${escapeHtml(item.deptTa)} / ${escapeHtml(item.deptEn)}` : escapeHtml(item.dept);
     const safeBlogUrl = isSafeUrl(item.blogUrl) ? item.blogUrl : '';
+    const scoreDisplay = Number(item.scorePercent) > 0
+      ? `${escapeHtml(item.scorePercent)}%`
+      : 'மதிப்பீடு நிலுவை (0%)';
 
     const statusHtml = item.approved
       ? `<div style="display:flex; flex-direction:column; gap:0.35rem; align-items:flex-start;">
@@ -2171,7 +2205,7 @@ function renderCertRequestsTable() {
           ${safeBlogUrl ? `<a href="${escapeHtml(safeBlogUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">🔗 e-Portfolio வலைப்பூ ↗</a>` : '<span style="font-size:0.78rem; color:var(--text-muted);">இணைப்பு இல்லை</span>'}
         </td>
         <td>
-          <strong>${escapeHtml(item.scorePercent)}%</strong><br>
+          <strong>${scoreDisplay}</strong><br>
           <span style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(item.summary)}</span>
         </td>
         <td>${statusHtml}</td>
