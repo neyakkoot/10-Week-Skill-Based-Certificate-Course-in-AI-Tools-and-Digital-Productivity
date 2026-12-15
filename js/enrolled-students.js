@@ -45,6 +45,9 @@ const ENROLLED_STORAGE_KEY =
     : "skacas_ai_enrolled_students_39_v1";
 
 function isAdminUserLoggedIn() {
+  if (typeof window.isAdminLoggedIn === "function") {
+    return Boolean(window.isAdminLoggedIn());
+  }
   if (typeof window.isAdminLoggedIn === "boolean") {
     return window.isAdminLoggedIn;
   }
@@ -144,6 +147,81 @@ window.resetEnrolledStudentsToDefault = function () {
   if (typeof renderEnrolledStudentsTable === "function") {
     renderEnrolledStudentsTable();
   }
+};
+
+window.getStudentWeeklyActivityMeters = function (student) {
+  const sName = (student?.name || "").trim().toLowerCase();
+  const sReg = (student?.regNo || "").trim().toLowerCase();
+
+  let submissions = [];
+  if (typeof window.getStoredSubmissions === "function") {
+    submissions = window.getStoredSubmissions() || [];
+  } else {
+    try {
+      submissions = JSON.parse(localStorage.getItem("skacas_ai_submissions_v1") || "[]");
+    } catch (e) {
+      submissions = [];
+    }
+  }
+
+  let mcqScores = [];
+  try {
+    mcqScores = JSON.parse(localStorage.getItem("skacas_ai_mcq_scores_v1") || "[]");
+  } catch (e) {
+    mcqScores = [];
+  }
+
+  const assignmentWeeks = new Set();
+  const mcqWeeks = new Set();
+
+  submissions.forEach((sub) => {
+    const combinedText = `${sub.studentName || ""} ${sub.regNo || ""} ${sub.student || ""}`.toLowerCase();
+    const matches = (sReg && combinedText.includes(sReg)) || (sName && combinedText.includes(sName));
+    if (matches) {
+      const w = Number(sub.weekNum || sub.week || 0);
+      if (w >= 1 && w <= 10) {
+        assignmentWeeks.add(w);
+        if (sub.mcqScore !== undefined && sub.mcqScore !== null && String(sub.mcqScore).trim() !== "") {
+          mcqWeeks.add(w);
+        }
+      }
+    }
+  });
+
+  mcqScores.forEach((rec) => {
+    const combinedText = `${rec.studentName || ""} ${rec.regNo || ""} ${rec.student || ""}`.toLowerCase();
+    const matches = (sReg && combinedText.includes(sReg)) || (sName && combinedText.includes(sName));
+    if (matches) {
+      const w = Number(rec.weekNum || rec.week || 0);
+      if (w >= 1 && w <= 10) mcqWeeks.add(w);
+    }
+  });
+
+  const weeks = [];
+  let activeWeeksCount = 0;
+
+  for (let w = 1; w <= 10; w++) {
+    const hasAssignment = assignmentWeeks.has(w);
+    const hasMcq = mcqWeeks.has(w);
+    let state = "none";
+    if (hasAssignment) {
+      state = "done";
+      activeWeeksCount += 1;
+    } else if (hasMcq) {
+      state = "mcq-only";
+      activeWeeksCount += 0.5;
+    }
+    weeks.push({ week: w, hasAssignment, hasMcq, state });
+  }
+
+  const roundedActive = Number(activeWeeksCount.toFixed(1));
+  const percent = Math.min(100, Math.round((activeWeeksCount / 10) * 100));
+
+  return {
+    percent,
+    activeWeeksCount: roundedActive,
+    weeks
+  };
 };
 
 window.syncEnrolledStudentsAdminVisibility = function () {
