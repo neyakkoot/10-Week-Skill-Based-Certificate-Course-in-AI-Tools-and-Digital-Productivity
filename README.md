@@ -5,8 +5,7 @@
 
 <p>🌐 நேரடி இணையத்தள இணைப்பு (Live Website):</p>
 <p>
-  <a href="https://neyakkoot.github.io/10-Week-Skill-Based-Certificate-Course-in-AI-Tools-and-Digital-Productivity/" target="_blank" rel="noopener noreferrer">
-    10-Week Skill-Based Certificate Course in AI Tools and Digital Productivity
+  <a href="https://neyakkoot.github.io/10-Week-Skill-Based-Certificate-Course-in-AI-Tools-and-Digital-Productivity/" 
   </a>
 </p>
 ---
