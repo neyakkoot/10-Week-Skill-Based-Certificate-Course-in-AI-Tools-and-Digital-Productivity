@@ -68,6 +68,11 @@
 │   └── app.js      # 10 வாரப் பாடத்தரவுகள், R-C-T-F கட்டமைப்பான் & மதிப்பெண் கணிப்பான்
 └── README.md       # பாடத்திட்டம், களஞ்சிய விளக்கம்
 ```
+<p>🌐 சான்றிதழ்:</p>
+<p>
+  <a href="[https://neyakkoot.github.io/10-Week-Skill-Based-Certificate-Course-in-AI-Tools-and-Digital-Productivity](https://script.google.com/home/projects/1ho1O-xYEyzIiXKTGFW3B8G0p00LZw3aniHhIfjjYJU7b7umIPJYX5Li8/edit)/" target="_blank" rel="noopener noreferrer">
+  </a>
+</p>
 
 ---
 
