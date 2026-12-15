@@ -23,9 +23,9 @@
         <span>ஶ்ரீ கிருஷ்ணா ஆதித்யா கலை மற்றும் அறிவியல் கல்லூரி (கோயமுத்தூர்)</span>
         <div class="utility-links">
           <a href="#course-schedule-calendar">10 வார நாட்காட்டி | </a>
-          <a href="#course-workspace" onclick="switchViewTab('lessons')">10 வாரப் பாடக்குறிப்புகள் | </a>
-          <a href="#course-workspace" onclick="switchViewTab('portfolio')">e-Portfolio &amp; தூண்டல் (Prompt) கட்டமைப்பான் | </a>
-          <a href="#course-workspace" onclick="switchViewTab('evaluation')">மதிப்பீட்டு முறை &amp; ரூப்ரிக்சு | </a>
+          <a href="#course-workspace" onclick="switchViewTab('lessons'); return false;">10 வாரப் பாடக்குறிப்புகள் | </a>
+          <a href="#course-workspace" onclick="switchViewTab('portfolio'); return false;">e-Portfolio &amp; தூண்டல் (Prompt) கட்டமைப்பான் | </a>
+          <a href="#course-workspace" onclick="switchViewTab('evaluation'); return false;">மதிப்பீட்டு முறை &amp; ரூப்ரிக்சு | </a>
           <a href="#coordinator-footer">ஒருங்கிணைப்பாளர்கள்</a>
         </div>
       </div>
@@ -36,7 +36,7 @@
   <header class="editorial-header">
     <div class="container header-inner">
       <div class="brand-cluster">
-        <button class="pill-btn outline-btn active-toggle" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ 10 வாரப் பட்டியல்</button>
+        <button type="button" class="pill-btn outline-btn active-toggle" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ 10 வாரப் பட்டியல்</button>
         <a href="#" class="brand-logo" onclick="switchViewTab('lessons'); return false;">
           <div class="brand-emblem">🤖</div>
           <div>
@@ -47,13 +47,13 @@
       </div>
 
       <nav class="main-nav">
-        <button class="nav-pill active" id="tab-lessons" onclick="switchViewTab('lessons')">📖 பாடத்திட்டம் &amp; வாரக் குறிப்புகள்</button>
-        <button class="nav-pill" id="tab-portfolio" onclick="switchViewTab('portfolio')">🗂️ e-Portfolio &amp; Prompt</button>
-        <button class="nav-pill" id="tab-evaluation" onclick="switchViewTab('evaluation')">📊 மதிப்பீட்டு ரூப்ரிக்சு</button>
-        <button class="pill-btn primary-pill" onclick="openOverviewModal()">ℹ️ பாடநெறி விவரம்</button>
-        <button class="nav-pill" id="tab-enrolledStudents" onclick="switchViewTab('enrolledStudents')">👥 சேர்க்கை பெற்ற மாணவர்கள் (39)</button>
-        <button class="nav-pill" id="tab-submissions" onclick="switchViewTab('submissions')">📋 மாணவர் ஒப்படைப்பு &amp; மதிப்பெண்</button>
-        <button class="nav-pill" id="tab-certificate" onclick="switchViewTab('certificate')">🎓 சான்றிதழ் விண்ணப்பம்</button>
+        <button type="button" class="nav-pill active" id="tab-lessons" onclick="switchViewTab('lessons')">📖 பாடத்திட்டம் &amp; வாரக் குறிப்புகள்</button>
+        <button type="button" class="nav-pill" id="tab-portfolio" onclick="switchViewTab('portfolio')">🗂️ e-Portfolio &amp; Prompt</button>
+        <button type="button" class="nav-pill" id="tab-evaluation" onclick="switchViewTab('evaluation')">📊 மதிப்பீட்டு ரூப்ரிக்சு</button>
+        <button type="button" class="pill-btn primary-pill" onclick="openOverviewModal()">ℹ️ பாடநெறி விவரம்</button>
+        <button type="button" class="nav-pill" id="tab-enrolledStudents" onclick="switchViewTab('enrolledStudents')">👥 சேர்க்கை பெற்ற மாணவர்கள் (39)</button>
+        <button type="button" class="nav-pill" id="tab-submissions" onclick="switchViewTab('submissions')">📋 மாணவர் ஒப்படைப்பு &amp; மதிப்பெண்</button>
+        <button type="button" class="nav-pill" id="tab-certificate" onclick="switchViewTab('certificate')">🎓 சான்றிதழ் விண்ணப்பம்</button>
       </nav>
     </div>
   </header>
@@ -71,16 +71,16 @@
           தமிழ்வழிப் பின்னணி கொண்ட கல்லூரி மாணவர்களும் ஆங்கிலவழிப் பாடங்களைத் தன்னம்பிக்கையுடன் கற்கவும், <strong>R-C-T-F கட்டளை வடிவமைப்பு</strong>, <strong>NotebookLM ஆய்வு</strong>, <strong>Docs / Sheets / Slides</strong>, <strong>ATS Resume</strong>, <strong>e-Portfolio ஆவணப்படுத்தல்</strong> ஆகியவற்றில் நடைமுறைத் திறன் பெறவும் வடிவமைக்கப்பட்ட திறன் அடிப்படையிலான சான்றிதழ் பாடநெறி.
         </p>
         <div class="hero-actions">
-          <button class="pill-btn primary-pill" onclick="switchViewTab('lessons'); document.getElementById('course-workspace').scrollIntoView({behavior:'smooth'});">
+          <button type="button" class="pill-btn primary-pill" onclick="switchViewTab('lessons'); document.getElementById('course-workspace').scrollIntoView({behavior:'smooth'});">
             வாராந்திரப் பாடக்குறிப்புகளைப் படிக்க →
           </button>
-          <button class="pill-btn outline-btn" onclick="switchViewTab('portfolio')">
+          <button type="button" class="pill-btn outline-btn" onclick="switchViewTab('portfolio')">
             R-C-T-F Prompt உருவாக்கி →
           </button>
-          <button class="pill-btn outline-btn" onclick="switchViewTab('evaluation')">
+          <button type="button" class="pill-btn outline-btn" onclick="switchViewTab('evaluation')">
             100 மதிப்பெண் ரூப்ரிக்ஸ் &amp; கணிப்பான் →
           </button>
-          <button class="pill-btn outline-btn" onclick="document.getElementById('course-schedule-calendar').scrollIntoView({behavior:'smooth'});">
+          <button type="button" class="pill-btn outline-btn" onclick="document.getElementById('course-schedule-calendar').scrollIntoView({behavior:'smooth'});">
             🗓️ வாராந்திரத் தேதிகள்
           </button>
         </div>
@@ -259,7 +259,7 @@
         <aside class="sidebar" id="sidebar">
           <div class="sidebar-header">
             <span>📅 10 வாரப் பாடத்திட்டம்</span>
-            <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
+            <button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
           </div>
           <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு, Prompt அல்லது கருவி தேடுக..." oninput="filterWeeks()" />
           <div class="search-status">
@@ -282,19 +282,19 @@
             </div>
 
             <div class="toolbar">
-              <button class="tool-btn" onclick="toggleSidebar()" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📅 வாரப் பட்டியல்</button>
-              <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 பாடக்குறிப்பை ஒலியாகக் கேள்</button>
-              <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
-              <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
-              <button class="tool-btn" onclick="copyWeekNotes()">📋 குறிப்பை நகலெடு</button>
+              <button type="button" class="tool-btn" onclick="toggleSidebar()" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📅 வாரப் பட்டியல்</button>
+              <button type="button" class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 பாடக்குறிப்பை ஒலியாகக் கேள்</button>
+              <button type="button" class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
+              <button type="button" class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
+              <button type="button" class="tool-btn" onclick="copyWeekNotes()">📋 குறிப்பை நகலெடு</button>
             </div>
 
             <div class="story-content" id="weekContent"></div>
 
             <div class="page-nav">
-              <button class="tool-btn" onclick="changeWeek(-1)" id="prevWeekBtn">← முந்தைய வாரம்</button>
+              <button type="button" class="tool-btn" onclick="changeWeek(-1)" id="prevWeekBtn">← முந்தைய வாரம்</button>
               <span id="weekIndicator" style="font-size:0.86rem; font-weight:600;">வாரம் 1 / 10</span>
-              <button class="tool-btn" onclick="changeWeek(1)" id="nextWeekBtn">அடுத்த வாரம் →</button>
+              <button type="button" class="tool-btn" onclick="changeWeek(1)" id="nextWeekBtn">அடுத்த வாரம் →</button>
             </div>
           </div>
         </main>
@@ -305,13 +305,13 @@
               <h3>🧪 வாராந்திர ஆய்வகப் பலகை</h3>
               <small>Prompts • 10-MCQ தேர்வு • e-Portfolio</small>
             </div>
-            <button class="expand-ai-btn" id="aiExpandBtn" onclick="toggleAiExpand()">⤢ விரிவாக்கு</button>
+            <button type="button" class="expand-ai-btn" id="aiExpandBtn" onclick="toggleAiExpand()">⤢ விரிவாக்கு</button>
           </div>
 
           <div class="panel-tabs">
-            <button class="p-tab active" id="ptab-prompts" onclick="switchRightSubTab('prompts')">💡 கட்டளைகள்</button>
-            <button class="p-tab" id="ptab-quiz" onclick="switchRightSubTab('quiz')">📝 வினாடி வினா</button>
-            <button class="p-tab" id="ptab-portfolio" onclick="switchRightSubTab('portfolio')">🗂️ e-Portfolio</button>
+            <button type="button" class="p-tab active" id="ptab-prompts" onclick="switchRightSubTab('prompts')">💡 கட்டளைகள்</button>
+            <button type="button" class="p-tab" id="ptab-quiz" onclick="switchRightSubTab('quiz')">📝 வினாடி வினா</button>
+            <button type="button" class="p-tab" id="ptab-portfolio" onclick="switchRightSubTab('portfolio')">🗂️ e-Portfolio</button>
           </div>
 
           <div id="quizStudentBar" style="display:none; padding:0.65rem 0.95rem; background:#fffbeb; border-bottom:1px solid var(--border);">
@@ -368,7 +368,7 @@
             <div style="margin-top:0.85rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <strong style="font-size:0.84rem; color:var(--primary);">உருவான R-C-T-F Prompt:</strong>
-                <button class="tool-btn" style="padding:0.25rem 0.65rem; font-size:0.76rem;" onclick="copyElementText('generatedPromptOutput', this)">📋 Prompt நகலெடு</button>
+                <button type="button" class="tool-btn" style="padding:0.25rem 0.65rem; font-size:0.76rem;" onclick="copyElementText('generatedPromptOutput', this)">📋 Prompt நகலெடு</button>
               </div>
               <pre id="generatedPromptOutput" class="code-output-box"></pre>
             </div>
@@ -422,10 +422,10 @@
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.95rem;">
-              <button class="btn-primary" onclick="generateBlogPortfolioPost('text')">📄 உரை வடிவில் இடுகை உருவாக்கு</button>
-              <button class="tool-btn" style="padding:0.55rem 0.9rem; font-weight:600;" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு உருவாக்கு</button>
-              <button class="tool-btn" style="padding:0.55rem 0.9rem; font-weight:600; background:#fffbeb; border-color:#f59e0b;" onclick="publishDirectlyToBlogger()">🚀 Blogger-இல் நேரடியாகத் திற</button>
-              <button class="btn-primary" style="background:#166534;" onclick="submitStudentAssignment()">✅ ஒப்படைப்பைச் சமர்ப்பி (Submit)</button>
+              <button type="button" class="btn-primary" onclick="generateBlogPortfolioPost('text')">📄 உரை வடிவில் இடுகை உருவாக்கு</button>
+              <button type="button" class="tool-btn" style="padding:0.55rem 0.9rem; font-weight:600;" onclick="generateBlogPortfolioPost('html')">💻 Blogger HTML குறியீடு உருவாக்கு</button>
+              <button type="button" class="tool-btn" style="padding:0.55rem 0.9rem; font-weight:600; background:#fffbeb; border-color:#f59e0b;" onclick="publishDirectlyToBlogger()">🚀 Blogger-இல் நேரடியாகத் திற</button>
+              <button type="button" class="btn-primary" style="background:#166534;" onclick="submitStudentAssignment()">✅ ஒப்படைப்பைச் சமர்ப்பி (Submit)</button>
             </div>
 
             <div id="bloggerAutoStatus" style="margin-top:0.65rem; font-size:0.85rem; color:#14532d;"></div>
@@ -433,7 +433,7 @@
             <div style="margin-top:0.85rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <strong style="font-size:0.84rem; color:var(--primary);">தயாரான e-Portfolio உள்ளடக்கம்:</strong>
-                <button class="tool-btn" style="padding:0.25rem 0.65rem; font-size:0.76rem;" onclick="copyElementText('portfolioOutputBox', this)">📋 இடுகையை நகலெடு</button>
+                <button type="button" class="tool-btn" style="padding:0.25rem 0.65rem; font-size:0.76rem;" onclick="copyElementText('portfolioOutputBox', this)">📋 இடுகையை நகலெடு</button>
               </div>
               <pre id="portfolioOutputBox" class="code-output-box">மேலே உள்ள விவரங்களை நிரப்பி 'உரை வடிவில் இடுகை உருவாக்கு' அல்லது 'Blogger HTML குறியீடு உருவாக்கு' பொத்தானை அழுத்தவும்.</pre>
             </div>
@@ -649,9 +649,9 @@
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-              <button id="adminAuthBtn" class="pill-btn primary-pill" style="padding:0.38rem 0.78rem; font-size:0.78rem;" onclick="toggleAdminAuth()">🔐 அணுக்கர் உள்நுழைவு (Admin)</button>
-              <button class="tool-btn" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="exportSubmissionsCSV()">📥 CSV பதிவிறக்கு</button>
-              <button class="tool-btn" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="toggleCloudSyncSettings()">☁️ Google Sheet Sync</button>
+              <button type="button" id="adminAuthBtn" class="pill-btn primary-pill" style="padding:0.38rem 0.78rem; font-size:0.78rem;" onclick="toggleAdminAuth()">🔐 அணுக்கர் உள்நுழைவு (Admin)</button>
+              <button type="button" class="tool-btn" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="exportSubmissionsCSV()">📥 CSV பதிவிறக்கு</button>
+              <button type="button" class="tool-btn" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="toggleCloudSyncSettings()">☁️ Google Sheet Sync</button>
             </div>
           </div>
 
@@ -659,7 +659,7 @@
             <label style="font-size:0.82rem; font-weight:700; color:var(--primary);">Google Apps Script Web App URL:</label>
             <div style="display:flex; gap:0.5rem; margin-top:0.35rem; flex-wrap:wrap;">
               <input type="url" id="googleSheetWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:240px; padding:0.48rem 0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.84rem;" />
-              <button class="btn-primary" style="padding:0.48rem 1rem; font-size:0.82rem;" onclick="saveGoogleSheetUrl()">சேமி</button>
+              <button type="button" class="btn-primary" style="padding:0.48rem 1rem; font-size:0.82rem;" onclick="saveGoogleSheetUrl()">சேமி</button>
             </div>
           </div>
 
@@ -752,7 +752,7 @@
             </div>
 
             <div style="margin-top:1rem;">
-              <button class="btn-primary" onclick="submitCertificateRequest()">🎓 சான்றிதழ் விண்ணப்பத்தைச் சமர்ப்பி</button>
+              <button type="button" class="btn-primary" onclick="submitCertificateRequest()">🎓 சான்றிதழ் விண்ணப்பத்தைச் சமர்ப்பி</button>
             </div>
 
             <div id="certSubmitMsg"></div>
@@ -787,7 +787,7 @@
 
   </div>
 
-<!-- 5. கீழடி / ஒருங்கிணைப்பாளர்கள் பகுதி -->
+  <!-- 5. கீழடி / ஒருங்கிணைப்பாளர்கள் பகுதி -->
   <footer id="coordinator-footer" class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -814,7 +814,7 @@
       </div>
     </div>
   </footer>
-  
+
   <!-- வலதுபுற மேல் மூலையில் சிறிய அணுக்கர் பொத்தான் -->
   <button type="button" id="floating-admin-btn" class="floating-admin-btn" onclick="toggleAdminAuth()">
     🔐 அணுக்கர் உள்நுழைவு
@@ -825,7 +825,7 @@
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:var(--primary);">ℹ️ செய்யறிவுக் கருவி, எண்ணிம உற்பத்தித்திறன் — பாடநெறி விவரம்</h3>
-        <button class="tool-btn" onclick="closeOverviewModal()">✕</button>
+        <button type="button" class="tool-btn" onclick="closeOverviewModal()">✕</button>
       </div>
       <div class="guide-box">
         <p><strong>கால அளவு:</strong> 10 வாரங்கள் (வாரம் 1–8 பயிற்சி &amp; ஆய்வகம்; வாரம் 9 கருத்தரங்கம்; வாரம் 10 செயல்முறை &amp; Viva தேர்வு).</p>
@@ -840,15 +840,15 @@
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:var(--primary);">🔐 அணுக்கர் உள்நுழைவு (Admin Login)</h3>
-        <button class="tool-btn" onclick="closeAdminModal()">✕</button>
+        <button type="button" class="tool-btn" onclick="closeAdminModal()">✕</button>
       </div>
       <div class="guide-box">
         <label for="adminPassInput" style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:0.35rem;">அணுக்கர் கடவுச்சொல்:</label>
         <input type="password" id="adminPassInput" placeholder="கடவுச்சொல்லை உள்ளிடவும்" onkeydown="if(event.key==='Enter') verifyAdminLogin()" style="width:100%; padding:0.55rem 0.75rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem;" />
         <div id="adminLoginError" style="margin-top:0.45rem; font-size:0.82rem; font-weight:700; color:#b91c1c;"></div>
         <div style="margin-top:0.85rem; display:flex; justify-content:flex-end; gap:0.5rem;">
-          <button class="tool-btn" onclick="closeAdminModal()">ரத்து செய்</button>
-          <button class="btn-primary" onclick="verifyAdminLogin()">உள்நுழை</button>
+          <button type="button" class="tool-btn" onclick="closeAdminModal()">ரத்து செய்</button>
+          <button type="button" class="btn-primary" onclick="verifyAdminLogin()">உள்நுழை</button>
         </div>
       </div>
     </div>
@@ -859,7 +859,7 @@
     <div class="modal" style="max-width:680px; max-height:90vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
         <h3 style="color:var(--primary);">📋 மாணவர் ஒப்படைப்பு ஆய்வு &amp; மதிப்பெண் வழங்கல்</h3>
-        <button class="tool-btn" onclick="closeSubmissionModal()">✕</button>
+        <button type="button" class="tool-btn" onclick="closeSubmissionModal()">✕</button>
       </div>
       <div id="modalSubmissionContent"></div>
       <div class="guide-box" style="margin-top:1rem;">
@@ -882,13 +882,18 @@
           <textarea id="gradeRemarksInput" rows="2" placeholder="மாணவருக்கான வழிகாட்டுதல் குறிப்பு..." style="width:100%; padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:7px; margin-top:0.25rem; font-family:inherit;"></textarea>
         </div>
         <div style="margin-top:0.85rem; display:flex; justify-content:flex-end; gap:0.5rem;">
-          <button class="tool-btn" onclick="closeSubmissionModal()">மூடு</button>
-          <button class="btn-primary" onclick="saveSubmissionGrade()">💾 மதிப்பெண்ணைச் சேமி</button>
+          <button type="button" class="tool-btn" onclick="closeSubmissionModal()">மூடு</button>
+          <button type="button" class="btn-primary" onclick="saveSubmissionGrade()">💾 மதிப்பெண்ணைச் சேமி</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- முதலில் வெளிப்புற JS கோப்புகளை ஏற்றவும் -->
+  <script src="js/enrolled-students.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- பின்னர் ஒருங்கிணைப்பு & UI நிகழ்வுகளை இயக்கவும் -->
   <script>
     const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_39_v1';
 
@@ -902,7 +907,7 @@
       { week: 7, date: "மார்ச் 12, 2027", topic: "வணிகத் திறன் & அடிப்படை நிரல் (Python/Web)" },
       { week: 8, date: "மார்ச் 29, 2027", topic: "ATS Resume & e-Portfolio ஆவணப்படுத்தல்" },
       { week: 9, date: "ஏப்ரல் 05, 2027", topic: "மாணவர் கருத்தரங்கம் & செயல்திட்ட விளக்கம்" },
-      { week: 10, date: "மார்ச் 13, 2027", topic: "செயல்முறைத் தேர்வு & Viva Voce (60 மதிப்பெண்)" }
+      { week: 10, date: "ஏப்ரல் 12, 2027", topic: "செயல்முறைத் தேர்வு & Viva Voce (60 மதிப்பெண்)" }
     ];
 
     const weekQuizUrls = {
@@ -995,21 +1000,35 @@
       const targetUrl = weekQuizUrls[weekNumber];
       if (targetUrl && targetUrl.startsWith('http')) {
         window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      } else if (targetUrl) {
-        window.location.hash = targetUrl;
       }
 
       const aiPanel = document.getElementById('aiPanel') || document.getElementById('course-workspace');
       if (aiPanel) aiPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    function getFallbackSeedStudents() {
+      if (Array.isArray(window.INITIAL_ENROLLED_STUDENTS)) return [...window.INITIAL_ENROLLED_STUDENTS];
+      if (Array.isArray(window.defaultEnrolledStudents)) return [...window.defaultEnrolledStudents];
+      if (Array.isArray(window.ENROLLED_STUDENTS_DATA)) return [...window.ENROLLED_STUDENTS_DATA];
+      return [];
+    }
+
     function getEnrolledStudentsList() {
       if (!isAdminUserLoggedIn()) return [];
       try {
         const raw = localStorage.getItem(ENROLLED_STUDENTS_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+        const seed = getFallbackSeedStudents();
+        if (seed.length > 0) {
+          localStorage.setItem(ENROLLED_STUDENTS_STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
         return [];
+      } catch (e) {
+        return getFallbackSeedStudents();
       }
     }
 
@@ -1021,6 +1040,31 @@
       try {
         localStorage.setItem(ENROLLED_STUDENTS_STORAGE_KEY, JSON.stringify(list));
       } catch (e) {}
+    }
+
+    if (typeof window.sortEnrolledStudentsAlphabetically !== 'function') {
+      window.sortEnrolledStudentsAlphabetically = function () {
+        if (!isAdminUserLoggedIn()) return;
+        const list = getEnrolledStudentsList().slice().sort((a, b) =>
+          String(a.name || '').localeCompare(String(b.name || ''), 'ta')
+        );
+        saveEnrolledStudentsList(list);
+        renderEnrolledStudentsTable();
+      };
+    }
+
+    if (typeof window.resetEnrolledStudentsToDefault !== 'function') {
+      window.resetEnrolledStudentsToDefault = function () {
+        if (!isAdminUserLoggedIn()) return;
+        const seed = getFallbackSeedStudents();
+        if (seed.length === 0) {
+          alert('இயல்புநிலை மாணவர் பட்டியல் தரவு கிடைக்கவில்லை.');
+          return;
+        }
+        if (!confirm('இயல்புநிலை 39 மாணவர்கள் பட்டியலை மீட்டமைக்க வேண்டுமா?')) return;
+        saveEnrolledStudentsList(seed);
+        renderEnrolledStudentsTable();
+      };
     }
 
     function addOrUpdateEnrolledStudent() {
@@ -1047,8 +1091,8 @@
       const courseId = (courseIdInput?.value || '').trim() || `SKACAS-KTP-AI-2027-${nextNum}`;
 
       const existingIdx = list.findIndex(item =>
-        item.regNo.toUpperCase() === regNo ||
-        item.courseId.toUpperCase() === courseId.toUpperCase()
+        String(item.regNo || '').toUpperCase() === regNo ||
+        String(item.courseId || '').toUpperCase() === courseId.toUpperCase()
       );
 
       const entry = { courseId, name, regNo, studentClass };
@@ -1093,10 +1137,10 @@
 
       const filtered = allList.filter(item =>
         !q ||
-        item.courseId.toLowerCase().includes(q) ||
-        item.name.toLowerCase().includes(q) ||
-        item.regNo.toLowerCase().includes(q) ||
-        item.studentClass.toLowerCase().includes(q)
+        String(item.courseId || '').toLowerCase().includes(q) ||
+        String(item.name || '').toLowerCase().includes(q) ||
+        String(item.regNo || '').toLowerCase().includes(q) ||
+        String(item.studentClass || '').toLowerCase().includes(q)
       );
 
       if (filtered.length === 0) {
@@ -1109,7 +1153,7 @@
           ? window.getStudentWeeklyActivityMeters(item)
           : { percent: 0, activeWeeksCount: 0, weeks: [] };
 
-        const weekCellsHtml = meter.weeks.map(wObj => {
+        const weekCellsHtml = (meter.weeks || []).map(wObj => {
           const cls = wObj.state === 'done'
             ? 'week-meter-cell active-done'
             : wObj.state === 'mcq-only'
@@ -1119,13 +1163,15 @@
           return `<span class="${cls}" title="${tip}">W${wObj.week}</span>`;
         }).join('');
 
+        const safeRegNo = String(item.regNo || '').replace(/'/g, "\\'");
+
         return `
           <tr>
             <td><strong>${idx + 1}</strong></td>
-            <td><code>${item.courseId}</code></td>
-            <td><strong>${item.name}</strong></td>
-            <td>${item.regNo}</td>
-            <td>${item.studentClass}</td>
+            <td><code>${item.courseId || ''}</code></td>
+            <td><strong>${item.name || ''}</strong></td>
+            <td>${item.regNo || ''}</td>
+            <td>${item.studentClass || ''}</td>
             <td>
               <div class="student-progress-wrap">
                 <div class="student-progress-header">
@@ -1138,7 +1184,7 @@
                 <div class="week-meter-grid">${weekCellsHtml}</div>
               </div>
             </td>
-            <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${item.regNo}')">நீக்கு</button></td>
+            <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${safeRegNo}')">நீக்கு</button></td>
           </tr>
         `;
       }).join('');
@@ -1169,8 +1215,8 @@
 
     function renderCertWeekProgressPills() {
       const container = document.getElementById('certWeekProgressPills');
-      if (!container || typeof getStoredSubmissions !== 'function') return;
-      const subs = getStoredSubmissions();
+      if (!container) return;
+      const subs = typeof getStoredSubmissions === 'function' ? getStoredSubmissions() : [];
       const submittedWeeks = new Set(subs.map(s => Number(s.weekNum)));
 
       let pillsHtml = '';
@@ -1188,7 +1234,7 @@
         e.target.closest('#floating-admin-btn') ||
         e.target.closest('#tab-enrolledStudents')
       ) {
-        setTimeout(() => renderEnrolledStudentsTable(), 60);
+        setTimeout(() => renderEnrolledStudentsTable(), 80);
       }
     });
 
@@ -1201,8 +1247,5 @@
       }
     });
   </script>
-
-  <script src="js/enrolled-students.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>
