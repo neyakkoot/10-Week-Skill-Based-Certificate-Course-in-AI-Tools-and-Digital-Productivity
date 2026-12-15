@@ -599,6 +599,7 @@
                     <th>மாணவர் பெயர்</th>
                     <th>கல்லூரிப் பதிவெண்</th>
                     <th>வகுப்பு / துறை</th>
+                    <th>வாராந்திரச் செயல்பாடு (W1–W10 அளவீடு)</th>
                     <th>செயல்</th>
                   </tr>
                 </thead>
@@ -910,6 +911,9 @@
     };
 
     function isAdminUserLoggedIn() {
+      if (typeof window.isAdminLoggedIn === "function") {
+        return Boolean(window.isAdminLoggedIn());
+      }
       if (typeof window.isAdminLoggedIn === "boolean") {
         return window.isAdminLoggedIn;
       }
@@ -1095,20 +1099,48 @@
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.3rem; color:var(--text-muted);">மாணவர் பட்டியல் காலியாக உள்ளது அல்லது தேடலுக்குப் பொருத்தம் இல்லை.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.3rem; color:var(--text-muted);">மாணவர் பட்டியல் காலியாக உள்ளது அல்லது தேடலுக்குப் பொருத்தம் இல்லை.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((item, idx) => `
-        <tr>
-          <td><strong>${idx + 1}</strong></td>
-          <td><code>${item.courseId}</code></td>
-          <td><strong>${item.name}</strong></td>
-          <td>${item.regNo}</td>
-          <td>${item.studentClass}</td>
-          <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${item.regNo}')">நீக்கு</button></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const meter = typeof window.getStudentWeeklyActivityMeters === 'function'
+          ? window.getStudentWeeklyActivityMeters(item)
+          : { percent: 0, activeWeeksCount: 0, weeks: [] };
+
+        const weekCellsHtml = meter.weeks.map(wObj => {
+          const cls = wObj.state === 'done'
+            ? 'week-meter-cell active-done'
+            : wObj.state === 'mcq-only'
+              ? 'week-meter-cell active-mcq-only'
+              : 'week-meter-cell';
+          const tip = `வாரம் ${wObj.week}: ஒப்படைப்பு ${wObj.hasAssignment ? '✓' : '—'}, MCQ ${wObj.hasMcq ? '✓' : '—'}`;
+          return `<span class="${cls}" title="${tip}">W${wObj.week}</span>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><code>${item.courseId}</code></td>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.regNo}</td>
+            <td>${item.studentClass}</td>
+            <td>
+              <div class="student-progress-wrap">
+                <div class="student-progress-header">
+                  <span>${meter.activeWeeksCount}/10 வாரம்</span>
+                  <span>${meter.percent}%</span>
+                </div>
+                <div class="student-meter-track">
+                  <div class="student-meter-fill" style="width:${meter.percent}%;"></div>
+                </div>
+                <div class="week-meter-grid">${weekCellsHtml}</div>
+              </div>
+            </td>
+            <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${item.regNo}')">நீக்கு</button></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function exportEnrolledStudentsCSV() {
