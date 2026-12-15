@@ -1080,3 +1080,79 @@ body {
   .app-container, .app-container.sidebar-open { grid-template-columns: 1fr; }
   .sidebar, .ai-panel { position: static; }
 }
+
+/* ==========================================================================
+   மேம்படுத்தப்பட்ட வாராந்திரச் செயல்பாட்டு அளவீடுகள் (W1–W10)
+   ========================================================================== */
+.student-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 175px;
+}
+
+.student-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.student-meter-track {
+  width: 100%;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.student-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #16a34a);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.week-meter-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.week-meter-cell {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 0;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  line-height: 1.1;
+  user-select: none;
+}
+
+.week-meter-cell.active-done {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.week-meter-cell.active-mcq-only {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fde047;
+}
+
+@media (max-width: 640px) {
+  .student-progress-wrap {
+    min-width: 145px;
+  }
+
+  .week-meter-cell {
+    font-size: 0.58rem;
+  }
+}
