@@ -560,7 +560,7 @@
             <p style="font-weight:700; color:#92400e; margin-bottom:0.75rem;">
               🔒 இந்தப் பட்டியல் அணுக்கருக்கு (Admin) மட்டுமே காட்டப்படும். பட்டியலைப் பார்க்கவும் நிர்வகிக்கவும் அணுக்கர் உள்நுழைவு செய்யவும்.
             </p>
-            <button type="button" class="pill-btn primary-pill" onclick="typeof toggleAdminAuth === 'function' ? toggleAdminAuth() : document.getElementById('adminLoginModal')?.style?.setProperty('display','flex')">
+            <button type="button" class="pill-btn primary-pill" onclick="openAdminModalSafe()">
               🔐 அணுக்கர் உள்நுழைவு (Admin)
             </button>
           </div>
@@ -787,7 +787,7 @@
 
   </div>
 
-<!-- 5. கீழடி / ஒருங்கிணைப்பாளர்கள் பகுதி -->
+  <!-- 5. கீழடி / ஒருங்கிணைப்பாளர்கள் பகுதி -->
   <footer id="coordinator-footer" class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -894,37 +894,13 @@
   </div>
 
   <!-- முதலில் வெளிப்புற JS கோப்புகளை ஏற்றவும் -->
-  <script>
-    (function () {
-      const origIsAdmin = window.isAdminUserLoggedIn;
-      window.isAdminUserLoggedIn = function () {
-        if (typeof origIsAdmin === "function" && origIsAdmin()) return true;
-        if (window.currentAdminSession === true || window.adminAuthenticated === true) return true;
-        try {
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i) || "";
-            const v = localStorage.getItem(k) || "";
-            if (/admin/i.test(k) && (v === "true" || v === "1" || /logged|auth|ok/i.test(v))) {
-              return true;
-            }
-          }
-          for (let j = 0; j < sessionStorage.length; j++) {
-            const sk = sessionStorage.key(j) || "";
-            const sv = sessionStorage.getItem(sk) || "";
-            if (/admin/i.test(sk) && (sv === "true" || sv === "1" || /logged|auth|ok/i.test(sv))) {
-              return true;
-            }
-          }
-        } catch (e) {}
-        return false;
-      };
-    })();
-  </script>
   <script src="js/enrolled-students.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- பின்னர் UI நிகழ்வுகளை மட்டும் இயக்கவும் -->
+  <!-- பின்னர் ஒருங்கிணைப்பு & UI நிகழ்வுகளை இயக்கவும் -->
   <script>
+    const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_40_v1';
+
     const courseScheduleDates = [
       { week: 1, date: "திசம்பர் 30, 2026", topic: "AI அடிப்படை, GenAI, LLM & Chatbots" },
       { week: 2, date: "சனவரி 28, 2027", topic: "R-C-T-F Prompt வடிவமைப்பு & சரிபார்ப்பு" },
@@ -943,6 +919,81 @@
       5: "#mcq-week-5", 6: "#mcq-week-6", 7: "#mcq-week-7", 8: "#mcq-week-8",
       9: "#mcq-week-9", 10: "#mcq-week-10"
     };
+
+    function openAdminModalSafe() {
+      if (typeof window.openAdminModal === "function") {
+        window.openAdminModal();
+        return;
+      }
+      if (typeof window.toggleAdminAuth === "function") {
+        window.toggleAdminAuth();
+        return;
+      }
+      const modal = document.getElementById("adminLoginModal");
+      if (modal) modal.style.display = "flex";
+    }
+
+    function checkStorageForAdmin() {
+      const storages = [localStorage, sessionStorage];
+      for (const store of storages) {
+        try {
+          for (let i = 0; i < store.length; i++) {
+            const key = store.key(i) || "";
+            if (/admin|auth|login/i.test(key)) {
+              const val = (store.getItem(key) || "").trim().toLowerCase();
+              if (val === "true" || val === "1" || val === "yes" || val === "logged_in" || val === "authenticated") {
+                return true;
+              }
+              try {
+                const parsed = JSON.parse(val);
+                if (parsed === true || parsed?.isAdmin === true || parsed?.loggedIn === true) {
+                  return true;
+                }
+              } catch (_) {}
+            }
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    function isAdminUserLoggedIn() {
+      if (typeof window.isAdminLoggedIn === "function") {
+        if (Boolean(window.isAdminLoggedIn())) return true;
+      }
+      if (typeof window.isAdminLoggedIn === "boolean" && window.isAdminLoggedIn) {
+        return true;
+      }
+      if (typeof window.checkAdminAuth === "function" && Boolean(window.checkAdminAuth())) {
+        return true;
+      }
+      if (checkStorageForAdmin()) return true;
+
+      // UI-இல் "அணுக்கர் வெளியேறு" எனக் காட்டப்பட்டால் admin session செயலில் உள்ளது
+      const floatBtnText = (document.getElementById("floating-admin-btn")?.textContent || "").trim();
+      const authBtnText = (document.getElementById("adminAuthBtn")?.textContent || "").trim();
+      if (/வெளியேறு|logout/i.test(floatBtnText) || /வெளியேறு|logout/i.test(authBtnText)) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function syncEnrolledStudentsAdminVisibility() {
+      const notice = document.getElementById("enrolledAdminLockedNotice");
+      const contentWrap = document.getElementById("enrolledAdminContentWrap");
+      const tbody = document.getElementById("enrolledStudentsTbody");
+      const badge = document.getElementById("enrolledCountBadge");
+      const isAdmin = isAdminUserLoggedIn();
+
+      if (notice) notice.style.display = isAdmin ? "none" : "block";
+      if (contentWrap) contentWrap.style.display = isAdmin ? "block" : "none";
+
+      if (!isAdmin) {
+        if (tbody) tbody.innerHTML = "";
+        if (badge) badge.textContent = "அணுக்கருக்கு மட்டும்";
+      }
+    }
 
     function renderCourseCalendar() {
       const grid = document.getElementById("courseCalendarGrid");
@@ -995,6 +1046,213 @@
       if (aiPanel) aiPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    function getFallbackSeedStudents() {
+      if (Array.isArray(window.INITIAL_ENROLLED_STUDENTS)) return [...window.INITIAL_ENROLLED_STUDENTS];
+      if (Array.isArray(window.defaultEnrolledStudents)) return [...window.defaultEnrolledStudents];
+      if (Array.isArray(window.ENROLLED_STUDENTS_DATA)) return [...window.ENROLLED_STUDENTS_DATA];
+      return [];
+    }
+
+    function getEnrolledStudentsList() {
+      if (!isAdminUserLoggedIn()) return [];
+      try {
+        const raw = localStorage.getItem(ENROLLED_STUDENTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+        const seed = getFallbackSeedStudents();
+        if (seed.length > 0) {
+          localStorage.setItem(ENROLLED_STUDENTS_STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        return [];
+      } catch (e) {
+        return getFallbackSeedStudents();
+      }
+    }
+
+    function saveEnrolledStudentsList(list) {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே சேமிக்க முடியும்.");
+        return;
+      }
+      try {
+        localStorage.setItem(ENROLLED_STUDENTS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    if (typeof window.sortEnrolledStudentsAlphabetically !== 'function') {
+      window.sortEnrolledStudentsAlphabetically = function () {
+        if (!isAdminUserLoggedIn()) return;
+        const list = getEnrolledStudentsList().slice().sort((a, b) =>
+          String(a.name || '').localeCompare(String(b.name || ''), 'ta')
+        );
+        saveEnrolledStudentsList(list);
+        renderEnrolledStudentsTable();
+      };
+    }
+
+    if (typeof window.resetEnrolledStudentsToDefault !== 'function') {
+      window.resetEnrolledStudentsToDefault = function () {
+        if (!isAdminUserLoggedIn()) return;
+        const seed = getFallbackSeedStudents();
+        if (seed.length === 0) {
+          alert('இயல்புநிலை மாணவர் பட்டியல் தரவு கிடைக்கவில்லை.');
+          return;
+        }
+        if (!confirm('இயல்புநிலை மாணவர்கள் பட்டியலை மீட்டமைக்க வேண்டுமா?')) return;
+        saveEnrolledStudentsList(seed);
+        renderEnrolledStudentsTable();
+      };
+    }
+
+    function addOrUpdateEnrolledStudent() {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மாணவர் விவரங்களைச் சேர்க்க முடியும்.");
+        return;
+      }
+      const courseIdInput = document.getElementById('rosterCourseId');
+      const nameInput = document.getElementById('rosterName');
+      const regNoInput = document.getElementById('rosterRegNo');
+      const classInput = document.getElementById('rosterClass');
+
+      const name = (nameInput?.value || '').trim();
+      const regNo = (regNoInput?.value || '').trim().toUpperCase();
+      const studentClass = (classInput?.value || '').trim();
+
+      if (!name || !regNo || !studentClass) {
+        alert('தயவுசெய்து மாணவர் பெயர், கல்லூரிப் பதிவெண் மற்றும் வகுப்பு / துறை ஆகியவற்றை உள்ளிடவும்.');
+        return;
+      }
+
+      const list = getEnrolledStudentsList();
+      const nextNum = String(list.length + 1).padStart(3, '0');
+      const courseId = (courseIdInput?.value || '').trim() || `SKACAS-KTP-AI-2027-${nextNum}`;
+
+      const existingIdx = list.findIndex(item =>
+        String(item.regNo || '').toUpperCase() === regNo ||
+        String(item.courseId || '').toUpperCase() === courseId.toUpperCase()
+      );
+
+      const entry = { courseId, name, regNo, studentClass };
+      if (existingIdx !== -1) list[existingIdx] = entry;
+      else list.push(entry);
+
+      saveEnrolledStudentsList(list);
+      clearEnrolledForm();
+      renderEnrolledStudentsTable();
+    }
+
+    function clearEnrolledForm() {
+      ['rosterCourseId', 'rosterName', 'rosterRegNo', 'rosterClass'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+
+    function deleteEnrolledStudent(regNo) {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே நீக்க முடியும்.");
+        return;
+      }
+      if (!confirm(`${regNo} பதிவெண் கொண்ட மாணவர் விவரத்தை நீக்க வேண்டுமா?`)) return;
+      const updated = getEnrolledStudentsList().filter(item => item.regNo !== regNo);
+      saveEnrolledStudentsList(updated);
+      renderEnrolledStudentsTable();
+    }
+
+    function renderEnrolledStudentsTable() {
+      syncEnrolledStudentsAdminVisibility();
+      if (!isAdminUserLoggedIn()) return;
+
+      const tbody = document.getElementById('enrolledStudentsTbody');
+      const badge = document.getElementById('enrolledCountBadge');
+      if (!tbody) return;
+
+      const q = (document.getElementById('searchEnrolledInput')?.value || '').trim().toLowerCase();
+      const allList = getEnrolledStudentsList();
+
+      if (badge) badge.textContent = `பதிவு செய்யப்பட்ட மாணவர்கள்: ${allList.length}`;
+
+      const filtered = allList.filter(item =>
+        !q ||
+        String(item.courseId || '').toLowerCase().includes(q) ||
+        String(item.name || '').toLowerCase().includes(q) ||
+        String(item.regNo || '').toLowerCase().includes(q) ||
+        String(item.studentClass || '').toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.3rem; color:var(--text-muted);">மாணவர் பட்டியல் காலியாக உள்ளது அல்லது தேடலுக்குப் பொருத்தம் இல்லை.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const meter = typeof window.getStudentWeeklyActivityMeters === 'function'
+          ? window.getStudentWeeklyActivityMeters(item)
+          : { percent: 0, activeWeeksCount: 0, weeks: [] };
+
+        const weekCellsHtml = (meter.weeks || []).map(wObj => {
+          const cls = wObj.state === 'done'
+            ? 'week-meter-cell active-done'
+            : wObj.state === 'mcq-only'
+              ? 'week-meter-cell active-mcq-only'
+              : 'week-meter-cell';
+          const tip = `வாரம் ${wObj.week}: ஒப்படைப்பு ${wObj.hasAssignment ? '✓' : '—'}, MCQ ${wObj.hasMcq ? '✓' : '—'}`;
+          return `<span class="${cls}" title="${tip}">W${wObj.week}</span>`;
+        }).join('');
+
+        const safeRegNo = String(item.regNo || '').replace(/'/g, "\\'");
+
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><code>${item.courseId || ''}</code></td>
+            <td><strong>${item.name || ''}</strong></td>
+            <td>${item.regNo || ''}</td>
+            <td>${item.studentClass || ''}</td>
+            <td>
+              <div class="student-progress-wrap">
+                <div class="student-progress-header">
+                  <span>${meter.activeWeeksCount}/10 வாரம்</span>
+                  <span>${meter.percent}%</span>
+                </div>
+                <div class="student-meter-track">
+                  <div class="student-meter-fill" style="width:${meter.percent}%;"></div>
+                </div>
+                <div class="week-meter-grid">${weekCellsHtml}</div>
+              </div>
+            </td>
+            <td><button type="button" class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem; color:#991b1b; border-color:#fca5a5;" onclick="deleteEnrolledStudent('${safeRegNo}')">நீக்கு</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportEnrolledStudentsCSV() {
+      if (!isAdminUserLoggedIn()) {
+        alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே CSV பதிவிறக்க முடியும்.");
+        return;
+      }
+      const list = getEnrolledStudentsList();
+      if (list.length === 0) {
+        alert('பதிவிறக்குவதற்கு மாணவர் விவரங்கள் எதுவும் இல்லை.');
+        return;
+      }
+      const headers = ['வ.எண்', 'பாடநெறிப் பதிவெண்', 'மாணவர் பெயர்', 'கல்லூரிப் பதிவெண்', 'வகுப்பு / துறை'];
+      const rows = list.map((item, idx) => [
+        idx + 1, item.courseId, item.name, item.regNo, item.studentClass
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'SKACAS_Enrolled_Students_Alphabetical.csv';
+      link.click();
+    }
+
     function renderCertWeekProgressPills() {
       const container = document.getElementById('certWeekProgressPills');
       if (!container) return;
@@ -1016,18 +1274,16 @@
         e.target.closest('#floating-admin-btn') ||
         e.target.closest('#tab-enrolledStudents')
       ) {
-        setTimeout(() => {
-          if (typeof renderEnrolledStudentsTable === 'function') renderEnrolledStudentsTable();
-        }, 80);
+        [60, 200, 500].forEach(delay => {
+          setTimeout(() => renderEnrolledStudentsTable(), delay);
+        });
       }
     });
 
     document.addEventListener('DOMContentLoaded', () => {
       renderCourseCalendar();
+      renderEnrolledStudentsTable();
       renderCertWeekProgressPills();
-      if (typeof renderEnrolledStudentsTable === 'function') {
-        renderEnrolledStudentsTable();
-      }
       if (typeof currentWeekIndex !== 'undefined') {
         highlightWeekCard(Number(currentWeekIndex) + 1);
       }
