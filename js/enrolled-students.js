@@ -49,7 +49,7 @@ const OLD_ROSTER_KEYS = [
 
 function purgeLegacyRosterStorage() {
   try {
-    OLD_ROSTER_KEYS.forEach((oldKey) => localStorage.removeItem(oldKey));
+    OLD_ROSTER_KEYS.forEach((k) => localStorage.removeItem(k));
   } catch (e) {}
 }
 
@@ -58,15 +58,15 @@ function normalizeStudentItem(item, index = 0) {
   return {
     sno: index + 1,
     courseId: `SKACAS-KTP-AI-2027-${num}`,
-    name: (item.name || "").trim(),
-    regNo: (item.regNo || "").trim().toUpperCase(),
-    studentClass: (item.studentClass || item.dept || "").trim()
+    name: String(item?.name || "").trim(),
+    regNo: String(item?.regNo || "").trim().toUpperCase(),
+    studentClass: String(item?.studentClass || item?.dept || "").trim()
   };
 }
 
 function sortAndReassignCourseIds(list) {
   const sorted = [...(list || [])].sort((a, b) =>
-    (a.name || "").trim().localeCompare((b.name || "").trim(), "en", { sensitivity: "base" })
+    String(a?.name || "").trim().localeCompare(String(b?.name || "").trim(), "en", { sensitivity: "base" })
   );
   return sorted.map((item, idx) => normalizeStudentItem(item, idx));
 }
@@ -80,13 +80,13 @@ function seedFreshEnrolledStudents() {
   return freshList;
 }
 
+window.seedFreshEnrolledStudents = seedFreshEnrolledStudents;
+
 window.getEnrolledStudentsList = function () {
   purgeLegacyRosterStorage();
   try {
     const raw = localStorage.getItem(ACTIVE_ROSTER_KEY);
-    if (!raw) {
-      return seedFreshEnrolledStudents();
-    }
+    if (!raw) return seedFreshEnrolledStudents();
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) {
       return seedFreshEnrolledStudents();
@@ -108,22 +108,22 @@ window.saveEnrolledStudentsList = function (list) {
 window.sortEnrolledStudentsAlphabetically = function () {
   const updated = sortAndReassignCourseIds(window.getEnrolledStudentsList());
   window.saveEnrolledStudentsList(updated);
-  if (typeof renderEnrolledStudentsTable === "function") {
-    renderEnrolledStudentsTable();
+  if (typeof window.renderEnrolledStudentsTable === "function") {
+    window.renderEnrolledStudentsTable();
   }
 };
 
 window.resetEnrolledStudentsToDefault = function () {
   const fresh = seedFreshEnrolledStudents();
-  if (typeof renderEnrolledStudentsTable === "function") {
-    renderEnrolledStudentsTable();
+  if (typeof window.renderEnrolledStudentsTable === "function") {
+    window.renderEnrolledStudentsTable();
   }
   return fresh;
 };
 
 window.getStudentWeeklyActivityMeters = function (student) {
-  const sName = (student?.name || "").trim().toLowerCase();
-  const sReg = (student?.regNo || "").trim().toLowerCase();
+  const sName = String(student?.name || "").trim().toLowerCase();
+  const sReg = String(student?.regNo || "").trim().toLowerCase();
 
   let submissions = [];
   if (typeof window.getStoredSubmissions === "function") {
@@ -140,15 +140,15 @@ window.getStudentWeeklyActivityMeters = function (student) {
   const mcqWeeks = new Set();
 
   submissions.forEach((sub) => {
-    const combinedText = `${sub.studentName || ""} ${sub.regNo || ""} ${sub.student || ""}`.toLowerCase();
+    const combinedText = `${sub?.studentName || ""} ${sub?.regNo || ""} ${sub?.student || ""}`.toLowerCase();
     const matches = (sReg && combinedText.includes(sReg)) || (sName && combinedText.includes(sName));
     if (matches) {
-      const w = Number(sub.weekNum || sub.week || 0);
+      const w = Number(sub?.weekNum || sub?.week || 0);
       if (w >= 1 && w <= 10) {
-        if (sub.blogTitle && !String(sub.blogTitle).includes("(MCQ நிறைவு)")) {
+        if (sub?.blogTitle && !String(sub.blogTitle).includes("(MCQ நிறைவு)")) {
           assignmentWeeks.add(w);
         }
-        if (sub.mcqScore !== undefined && sub.mcqScore !== null && String(sub.mcqScore).trim() !== "") {
+        if (sub?.mcqScore !== undefined && sub?.mcqScore !== null && String(sub.mcqScore).trim() !== "") {
           mcqWeeks.add(w);
         }
       }
@@ -182,65 +182,5 @@ window.getStudentWeeklyActivityMeters = function (student) {
   };
 };
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    purgeLegacyRosterStorage();
-    window.getEnrolledStudentsList();
-  });
-} else {
-  purgeLegacyRosterStorage();
-  window.getEnrolledStudentsList();
-}
-```[cite: 5]
-
----
-
-### 2. `index (1).html` கோப்பில் செய்ய வேண்டிய மாற்றம்
-
-`index (1).html` கோப்பின் இறுதியில் உள்ள `<script>` பகுதியில் **பழைய `ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_39_v1'` மற்றும் பழைய `getEnrolledStudentsList()` வரிகளை நீக்கிவிட்டு**, கீழ்க்கண்ட குறியீட்டைப் பயன்படுத்தவும்[cite: 4]:
-
-```javascript
-document.addEventListener('DOMContentLoaded', () => {
-  renderCourseCalendar();
-  renderCertWeekProgressPills();
-
-  const notice = document.getElementById('enrolledAdminLockedNotice');
-  const contentWrap = document.getElementById('enrolledAdminContentWrap');
-  if (notice) notice.style.display = 'none';
-  if (contentWrap) contentWrap.style.display = 'block';
-
-  if (typeof renderEnrolledStudentsTable === 'function') {
-    renderEnrolledStudentsTable();
-  }
-
-  const tabBtn = document.getElementById('tab-enrolledStudents');
-  if (tabBtn) {
-    tabBtn.textContent = '👥 சேர்க்கை பெற்ற மாணவர்கள் (40)';
-  }
-
-  if (typeof currentWeekIdx !== 'undefined') {
-    highlightWeekCard(Number(currentWeekIdx) + 1);
-  }
-});
-```[cite: 3, 4]
-
-மேலும் `renderEnrolledStudentsTable()` செயற்கூற்றில் `getEnrolledStudentsList()` அழைக்கும்போது `window.getEnrolledStudentsList()` என்பதைப் பயன்படுத்துமாறு உறுதி செய்யவும் (உள்ளூர் பழைய `getEnrolledStudentsList` வரையறையை நீக்கவும்)[cite: 4, 5].
-
----
-
-### 3. `css/style.css` கோப்பில் `#view-enrolledStudents` மறைக்கப்பட்டிருந்தால் நீக்கவும்
-
-முந்தைய பதிலில் `#view-enrolledStudents { display: none !important; }` என்று `style.css`-இல் சேர்த்திருந்தால், **அந்த வரியை நீக்கிவிடவும்**; அப்போதுதான் `#view-enrolledStudents` பகுதி திரையில் காட்டப்படும்[cite: 2, 4].
-
----
-
-### 4. உலாவியில் பழைய தரவு இருந்தால் உடனே சுத்தம் செய்ய (ஒருமுறை மட்டும்)
-
-உலாவியில் ஏற்கெனவே பழைய தரவு இருந்தால், **F12 → Console** திறந்து கீழே உள்ள ஒற்றை வரியை இயக்கிப் பக்கத்தைப் புதுப்பிக்கவும் (`Ctrl + Shift + R`):
-
-```javascript
-localStorage.removeItem("skacas_ai_enrolled_students_39_v1");
-localStorage.removeItem("skacas_ai_enrolled_students_40_v1");
-localStorage.removeItem("skacas_ai_enrolled_students_40_v2");
-location.reload();
-```[cite: 4, 5]
+purgeLegacyRosterStorage();
+window.getEnrolledStudentsList();
