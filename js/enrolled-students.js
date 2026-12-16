@@ -41,114 +41,34 @@ const ENROLLED_STUDENTS_2027 = [
   { sno: 40, courseId: "SKACAS-KTP-AI-2027-040", name: "Vishali S", regNo: "25BSIT241", studentClass: "II B.Sc. IT - B" }
 ];
 
-const ENROLLED_STORAGE_KEY =
-  typeof ENROLLED_STUDENTS_STORAGE_KEY !== "undefined"
-    ? ENROLLED_STUDENTS_STORAGE_KEY
-    : "skacas_ai_enrolled_students_40_v1";
+const ENROLLED_STORAGE_KEY = "skacas_ai_enrolled_students_40_v1";
 
-function isAdminUserLoggedIn() {
-  if (typeof window.isAdminLoggedIn === "function") {
-    return Boolean(window.isAdminLoggedIn());
+// இந்தப் பக்கம் காட்டப்படக் கூடாது (Hidden by configuration)
+window.HIDE_ENROLLED_STUDENTS_PAGE = true;
+
+window.hideEnrolledStudentsPage = function () {
+  const section = document.getElementById("view-enrolledStudents");
+  const tabBtn = document.getElementById("tab-enrolledStudents");
+  const tbody = document.getElementById("enrolledStudentsTbody");
+
+  if (tabBtn) {
+    tabBtn.style.display = "none";
+    tabBtn.setAttribute("aria-hidden", "true");
   }
-  if (typeof window.isAdminLoggedIn === "boolean") {
-    return window.isAdminLoggedIn;
+
+  if (section) {
+    section.style.display = "none";
+    section.classList.remove("active");
+    section.setAttribute("hidden", "hidden");
   }
-  if (typeof window.checkAdminAuth === "function") {
-    return Boolean(window.checkAdminAuth());
-  }
-  const flagKeys = [
-    "isAdmin",
-    "adminLoggedIn",
-    "skacas_admin_auth",
-    "skacas_ai_admin_logged_in"
-  ];
-  for (const key of flagKeys) {
-    const val = localStorage.getItem(key) || sessionStorage.getItem(key);
-    if (val === "true" || val === "1") return true;
-  }
-  return false;
-}
 
-function normalizeStudentItem(item, index = 0) {
-  const num = String(index + 1).padStart(3, "0");
-  return {
-    sno: index + 1,
-    courseId: item.courseId || `SKACAS-KTP-AI-2027-${num}`,
-    name: (item.name || "").trim(),
-    regNo: (item.regNo || "").trim().toUpperCase(),
-    studentClass: (item.studentClass || item.dept || "").trim()
-  };
-}
-
-function sortAndReassignCourseIds(list) {
-  const sorted = [...(list || [])].sort((a, b) =>
-    (a.name || "").trim().localeCompare((b.name || "").trim(), "en", { sensitivity: "base" })
-  );
-  return sorted.map((item, idx) => ({
-    sno: idx + 1,
-    courseId: `SKACAS-KTP-AI-2027-${String(idx + 1).padStart(3, "0")}`,
-    name: (item.name || "").trim(),
-    regNo: (item.regNo || "").trim().toUpperCase(),
-    studentClass: (item.studentClass || item.dept || "").trim()
-  }));
-}
-
-function seedDefaultEnrolledStudents() {
-  const normalized = sortAndReassignCourseIds(ENROLLED_STUDENTS_2027);
-  try {
-    localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(normalized));
-  } catch (e) {}
-  return normalized;
-}
-
-window.getEnrolledStudentsList = function () {
-  try {
-    const raw = localStorage.getItem(ENROLLED_STORAGE_KEY);
-    if (raw === null) {
-      return seedDefaultEnrolledStudents();
-    }
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return seedDefaultEnrolledStudents();
-    }
-    return parsed.map((item, idx) => normalizeStudentItem(item, idx));
-  } catch (e) {
-    return sortAndReassignCourseIds(ENROLLED_STUDENTS_2027);
+  if (tbody) {
+    tbody.innerHTML = "";
   }
 };
 
-window.saveEnrolledStudentsList = function (list) {
-  if (!isAdminUserLoggedIn()) {
-    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மாற்றங்களைச் சேமிக்க முடியும்.");
-    return;
-  }
-  const normalized = (list || []).map((item, idx) => normalizeStudentItem(item, idx));
-  try {
-    localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(normalized));
-  } catch (e) {}
-};
-
-window.sortEnrolledStudentsAlphabetically = function () {
-  if (!isAdminUserLoggedIn()) {
-    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே வரிசைப்படுத்த முடியும்.");
-    return;
-  }
-  const updated = sortAndReassignCourseIds(window.getEnrolledStudentsList());
-  window.saveEnrolledStudentsList(updated);
-  if (typeof renderEnrolledStudentsTable === "function") {
-    renderEnrolledStudentsTable();
-  }
-};
-
-window.resetEnrolledStudentsToDefault = function () {
-  if (!isAdminUserLoggedIn()) {
-    alert("அணுக்கர் (Admin) உள்நுழைவு செய்தால் மட்டுமே மீட்டமைக்க முடியும்.");
-    return;
-  }
-  seedDefaultEnrolledStudents();
-  if (typeof renderEnrolledStudentsTable === "function") {
-    renderEnrolledStudentsTable();
-  }
+window.syncEnrolledStudentsAdminVisibility = function () {
+  window.hideEnrolledStudentsPage();
 };
 
 window.getStudentWeeklyActivityMeters = function (student) {
@@ -160,17 +80,10 @@ window.getStudentWeeklyActivityMeters = function (student) {
     submissions = window.getStoredSubmissions() || [];
   } else {
     try {
-      submissions = JSON.parse(localStorage.getItem("skacas_ai_submissions_v1") || "[]");
+      submissions = JSON.parse(localStorage.getItem("skacas_ai_course_submissions_v1") || "[]");
     } catch (e) {
       submissions = [];
     }
-  }
-
-  let mcqScores = [];
-  try {
-    mcqScores = JSON.parse(localStorage.getItem("skacas_ai_mcq_scores_v1") || "[]");
-  } catch (e) {
-    mcqScores = [];
   }
 
   const assignmentWeeks = new Set();
@@ -182,20 +95,13 @@ window.getStudentWeeklyActivityMeters = function (student) {
     if (matches) {
       const w = Number(sub.weekNum || sub.week || 0);
       if (w >= 1 && w <= 10) {
-        assignmentWeeks.add(w);
+        if (sub.blogTitle && !String(sub.blogTitle).includes("(MCQ நிறைவு)")) {
+          assignmentWeeks.add(w);
+        }
         if (sub.mcqScore !== undefined && sub.mcqScore !== null && String(sub.mcqScore).trim() !== "") {
           mcqWeeks.add(w);
         }
       }
-    }
-  });
-
-  mcqScores.forEach((rec) => {
-    const combinedText = `${rec.studentName || ""} ${rec.regNo || ""} ${rec.student || ""}`.toLowerCase();
-    const matches = (sReg && combinedText.includes(sReg)) || (sName && combinedText.includes(sName));
-    if (matches) {
-      const w = Number(rec.weekNum || rec.week || 0);
-      if (w >= 1 && w <= 10) mcqWeeks.add(w);
     }
   });
 
@@ -226,73 +132,126 @@ window.getStudentWeeklyActivityMeters = function (student) {
   };
 };
 
-window.syncEnrolledStudentsAdminVisibility = function () {
-  const section = document.getElementById("view-enrolledStudents");
-  const tbody = document.getElementById("enrolledStudentsTbody");
-  const badge = document.getElementById("enrolledCountBadge");
-  if (!section) return;
-
-  const isAdmin = isAdminUserLoggedIn();
-  const controlsWrap = section.querySelector(".article-main-card > div:nth-of-type(1)");
-  const addFormCard = section.querySelector(".article-main-card > .builder-card");
-  const tableWrap = section.querySelector(".article-main-card > .table-wrapper");
-  const sidebarCard = section.querySelector(".article-sidebar-card");
-
-  let lockedBox = document.getElementById("enrolledAdminLockedBox");
-  if (!lockedBox && section.querySelector(".article-main-card")) {
-    lockedBox = document.createElement("div");
-    lockedBox.id = "enrolledAdminLockedBox";
-    lockedBox.className = "builder-card";
-    lockedBox.style.cssText =
-      "background:#fffbeb; border-color:#f59e0b; padding:1.25rem; text-align:center; margin-top:0.75rem;";
-    lockedBox.innerHTML = `
-      <p style="font-weight:700; color:#92400e; margin-bottom:0.75rem;">
-        🔒 இந்த மாணவர் சேர்க்கைப் பட்டியல் அணுக்கர் (Admin) உள்நுழைவு செய்தவருக்கு மட்டுமே காண்பிக்கப்படும்.
-      </p>
-      <button type="button" class="pill-btn primary-pill" onclick="typeof toggleAdminAuth === 'function' ? toggleAdminAuth() : document.getElementById('adminLoginModal')?.style?.setProperty('display','flex')">
-        🔐 அணுக்கர் உள்நுழைவு
-      </button>
-    `;
-    section.querySelector(".article-main-card").appendChild(lockedBox);
-  }
-
-  if (isAdmin) {
-    if (controlsWrap) controlsWrap.style.display = "";
-    if (addFormCard) addFormCard.style.display = "";
-    if (tableWrap) tableWrap.style.display = "";
-    if (sidebarCard) sidebarCard.style.display = "";
-    if (lockedBox) lockedBox.style.display = "none";
-    if (typeof renderEnrolledStudentsTable === "function") {
-      renderEnrolledStudentsTable();
-    }
-  } else {
-    if (controlsWrap) controlsWrap.style.display = "none";
-    if (addFormCard) addFormCard.style.display = "none";
-    if (tableWrap) tableWrap.style.display = "none";
-    if (sidebarCard) sidebarCard.style.display = "none";
-    if (lockedBox) lockedBox.style.display = "block";
-    if (badge) badge.textContent = "அணுக்கருக்கு மட்டும் (Admin Only)";
-    if (tbody) tbody.innerHTML = "";
-  }
-};
-
-document.addEventListener("click", (e) => {
-  if (
-    e.target.closest("#adminLoginModal button") ||
-    e.target.closest("#adminAuthBtn") ||
-    e.target.closest("#floating-admin-btn") ||
-    e.target.closest("#tab-enrolledStudents")
-  ) {
-    setTimeout(() => window.syncEnrolledStudentsAdminVisibility(), 50);
-  }
-});
-
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
-    window.getEnrolledStudentsList();
-    window.syncEnrolledStudentsAdminVisibility();
+    window.hideEnrolledStudentsPage();
   });
 } else {
-  window.getEnrolledStudentsList();
-  window.syncEnrolledStudentsAdminVisibility();
+  window.hideEnrolledStudentsPage();
 }
+```[cite: 5]
+
+---
+
+### 2. `js/app.js` கோப்பில் சேர்க்க வேண்டிய / சரிசெய்ய வேண்டிய பகுதிகள்
+
+`switchViewTab(tabName)` செயற்கூற்றில் `enrolledStudents` வராமல் தடுக்கவும், `openWeekLesson` மற்றும் `openWeekQuiz` செயற்கூறுகளைச் சேர்க்கவும் கீழ்க்கண்ட குறியீட்டைப் பயன்படுத்தவும்:
+
+```javascript
+// தாவல் மாற்றம் ('enrolledStudents' காட்டப்படாது)
+function switchViewTab(tabName) {
+  if (tabName === 'enrolledStudents') {
+    if (typeof window.hideEnrolledStudentsPage === 'function') {
+      window.hideEnrolledStudentsPage();
+    }
+    tabName = 'lessons';
+  }
+
+  document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
+
+  const targetSec = document.getElementById(`view-${tabName}`);
+  const targetBtn = document.getElementById(`tab-${tabName}`);
+  if (targetSec) targetSec.classList.add('active');
+  if (targetBtn) targetBtn.classList.add('active');
+
+  if (typeof window.hideEnrolledStudentsPage === 'function') {
+    window.hideEnrolledStudentsPage();
+  }
+
+  if (tabName === 'evaluation') {
+    calculateCourseResult();
+  }
+  if (tabName === 'submissions') {
+    renderSubmissionsTable();
+  }
+  if (tabName === 'certificate') {
+    renderCertRequestsTable();
+  }
+}
+
+function highlightWeekCard(weekNumber) {
+  document.querySelectorAll('#weeklyCardsGrid .week-card').forEach(card => {
+    card.classList.toggle('active-week-card', Number(card.dataset.week) === Number(weekNumber));
+  });
+}
+
+function openWeekLesson(weekNumber) {
+  const idx = Number(weekNumber) - 1;
+  switchViewTab('lessons');
+  selectWeek(idx);
+  highlightWeekCard(weekNumber);
+  const workspace = document.getElementById('course-workspace');
+  if (workspace) workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openWeekQuiz(weekNumber) {
+  const wNum = Number(weekNumber);
+  const idx = wNum - 1;
+  switchViewTab('lessons');
+  selectWeek(idx);
+  highlightWeekCard(wNum);
+  switchRightSubTab('quiz');
+  if (typeof openBigExamModal === 'function') {
+    openBigExamModal(wNum, true);
+  }
+}
+```[cite: 3, 4, 5]
+
+---
+
+### 3. `index (1).html` கோப்பில் செய்ய வேண்டிய மாற்றங்கள்
+
+1. **நாவிகேஷன் பட்டியில் உள்ள `tab-enrolledStudents` பொத்தானை மறைக்கவும்:**
+```html
+<button type="button" class="nav-pill" id="tab-enrolledStudents" style="display:none;" aria-hidden="true" onclick="switchViewTab('lessons')">👥 சேர்க்கை பெற்ற மாணவர்கள்</button>
+```[cite: 4]
+
+2. **`#view-enrolledStudents` பகுதியை மறைக்கவும்:**
+```html
+<div id="view-enrolledStudents" class="view-section" style="display:none !important;" hidden>
+```[cite: 4]
+
+3. **வாரம் 9 & வாரம் 10 அட்டைகளில் உள்ள நழுவம் பொத்தான்களைச் சரிசெய்யவும்:**
+```html
+<!-- வாரம் 9 -->
+<button type="button" class="btn-slide" onclick="openWeekLesson(9)">நழுவம் / குறிப்பு</button>
+
+<!-- வாரம் 10 -->
+<button type="button" class="btn-slide" onclick="openWeekLesson(10)">நழுவம் / குறிப்பு</button>
+```[cite: 4]
+
+4. **கீழே உள்ள `<script>` பகுதியில் முரண்படும் `syncEnrolledStudentsAdminVisibility`, `renderEnrolledStudentsTable` ஆகியவற்றை நீக்கிவிட்டு, `hideEnrolledStudentsPage()` அழைக்குமாறு வைக்கவும்:**
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+  renderCourseCalendar();
+  renderCertWeekProgressPills();
+  if (typeof window.hideEnrolledStudentsPage === 'function') {
+    window.hideEnrolledStudentsPage();
+  }
+  if (typeof currentWeekIdx !== 'undefined') {
+    highlightWeekCard(Number(currentWeekIdx) + 1);
+  }
+});
+```[cite: 3, 4, 5]
+
+---
+
+### 4. `css/style.css` கோப்பில் சேர்க்க வேண்டிய விதி
+
+```css
+#view-enrolledStudents,
+#tab-enrolledStudents {
+  display: none !important;
+}
+```[cite: 2, 4]
