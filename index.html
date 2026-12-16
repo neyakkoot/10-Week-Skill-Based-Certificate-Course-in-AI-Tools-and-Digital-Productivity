@@ -899,7 +899,7 @@
 
   <!-- பின்னர் ஒருங்கிணைப்பு & UI நிகழ்வுகளை இயக்கவும் -->
   <script>
-    const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_40_v1';
+    const ENROLLED_STUDENTS_STORAGE_KEY = 'skacas_ai_enrolled_students_40_v2';
 
     const courseScheduleDates = [
       { week: 1, date: "திசம்பர் 30, 2026", topic: "AI அடிப்படை, GenAI, LLM & Chatbots" },
@@ -969,7 +969,6 @@
       }
       if (checkStorageForAdmin()) return true;
 
-      // UI-இல் "அணுக்கர் வெளியேறு" எனக் காட்டப்பட்டால் admin session செயலில் உள்ளது
       const floatBtnText = (document.getElementById("floating-admin-btn")?.textContent || "").trim();
       const authBtnText = (document.getElementById("adminAuthBtn")?.textContent || "").trim();
       if (/வெளியேறு|logout/i.test(floatBtnText) || /வெளியேறு|logout/i.test(authBtnText)) {
@@ -1047,6 +1046,10 @@
     }
 
     function getFallbackSeedStudents() {
+      if (typeof ENROLLED_STUDENTS_2027 !== 'undefined' && Array.isArray(ENROLLED_STUDENTS_2027)) {
+        return [...ENROLLED_STUDENTS_2027];
+      }
+      if (Array.isArray(window.ENROLLED_STUDENTS_2027)) return [...window.ENROLLED_STUDENTS_2027];
       if (Array.isArray(window.INITIAL_ENROLLED_STUDENTS)) return [...window.INITIAL_ENROLLED_STUDENTS];
       if (Array.isArray(window.defaultEnrolledStudents)) return [...window.defaultEnrolledStudents];
       if (Array.isArray(window.ENROLLED_STUDENTS_DATA)) return [...window.ENROLLED_STUDENTS_DATA];
@@ -1082,30 +1085,33 @@
       } catch (e) {}
     }
 
-    if (typeof window.sortEnrolledStudentsAlphabetically !== 'function') {
-      window.sortEnrolledStudentsAlphabetically = function () {
-        if (!isAdminUserLoggedIn()) return;
-        const list = getEnrolledStudentsList().slice().sort((a, b) =>
-          String(a.name || '').localeCompare(String(b.name || ''), 'ta')
-        );
-        saveEnrolledStudentsList(list);
-        renderEnrolledStudentsTable();
-      };
-    }
+    window.getEnrolledStudentsList = getEnrolledStudentsList;
+    window.saveEnrolledStudentsList = saveEnrolledStudentsList;
 
-    if (typeof window.resetEnrolledStudentsToDefault !== 'function') {
-      window.resetEnrolledStudentsToDefault = function () {
-        if (!isAdminUserLoggedIn()) return;
-        const seed = getFallbackSeedStudents();
-        if (seed.length === 0) {
-          alert('இயல்புநிலை மாணவர் பட்டியல் தரவு கிடைக்கவில்லை.');
-          return;
-        }
-        if (!confirm('இயல்புநிலை மாணவர்கள் பட்டியலை மீட்டமைக்க வேண்டுமா?')) return;
-        saveEnrolledStudentsList(seed);
-        renderEnrolledStudentsTable();
-      };
-    }
+    window.sortEnrolledStudentsAlphabetically = function () {
+      if (!isAdminUserLoggedIn()) return;
+      const list = getEnrolledStudentsList().slice().sort((a, b) =>
+        String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base' })
+      ).map((item, idx) => ({
+        ...item,
+        sno: idx + 1,
+        courseId: `SKACAS-KTP-AI-2027-${String(idx + 1).padStart(3, '0')}`
+      }));
+      saveEnrolledStudentsList(list);
+      renderEnrolledStudentsTable();
+    };
+
+    window.resetEnrolledStudentsToDefault = function () {
+      if (!isAdminUserLoggedIn()) return;
+      const seed = getFallbackSeedStudents();
+      if (seed.length === 0) {
+        alert('இயல்புநிலை மாணவர் பட்டியல் தரவு கிடைக்கவில்லை.');
+        return;
+      }
+      if (!confirm('இயல்புநிலை 40 மாணவர்கள் பட்டியலை மீட்டமைக்க வேண்டுமா?')) return;
+      saveEnrolledStudentsList(seed);
+      renderEnrolledStudentsTable();
+    };
 
     function addOrUpdateEnrolledStudent() {
       if (!isAdminUserLoggedIn()) {
@@ -1229,6 +1235,8 @@
         `;
       }).join('');
     }
+
+    window.renderEnrolledStudentsTable = renderEnrolledStudentsTable;
 
     function exportEnrolledStudentsCSV() {
       if (!isAdminUserLoggedIn()) {
