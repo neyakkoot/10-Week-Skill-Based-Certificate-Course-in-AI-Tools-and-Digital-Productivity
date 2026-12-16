@@ -34,15 +34,17 @@ const ENROLLED_STUDENTS_2027 = [
   { sno: 33, courseId: "SKACAS-KTP-AI-2027-033", name: "Sarang A V", regNo: "26BBA116", studentClass: "I BBA" },
   { sno: 34, courseId: "SKACAS-KTP-AI-2027-034", name: "Sharkesh V", regNo: "26BMCA136", studentClass: "I B.Com. (CA)" },
   { sno: 35, courseId: "SKACAS-KTP-AI-2027-035", name: "Sharmila S", regNo: "26BMCA137", studentClass: "I B.Com. (CA)" },
-  { sno: 36, courseId: "SKACAS-KTP-AI-2027-036", name: "Swathi S", regNo: "25BSAI154", studentClass: "II B.Sc. AI & ML - A" },
-  { sno: 37, courseId: "SKACAS-KTP-AI-2027-037", name: "Vaishnavi M", regNo: "26BSAI242", studentClass: "I B.Sc. AI & ML - B" },
-  { sno: 38, courseId: "SKACAS-KTP-AI-2027-038", name: "Vishali S", regNo: "25BSIT241", studentClass: "II B.Sc. IT - B" }
+  { sno: 36, courseId: "SKACAS-KTP-AI-2027-036", name: "Suhasini P P", regNo: "26BMPA116", studentClass: "B.COM PA" },
+  { sno: 37, courseId: "SKACAS-KTP-AI-2027-037", name: "Swathi S", regNo: "25BSAI154", studentClass: "II B.Sc. AI & ML - A" },
+  { sno: 38, courseId: "SKACAS-KTP-AI-2027-038", name: "Tharanika R", regNo: "26BMPA118", studentClass: "I B.Com PA" },
+  { sno: 39, courseId: "SKACAS-KTP-AI-2027-039", name: "Vaishnavi M", regNo: "26BSAI242", studentClass: "I B.Sc. AI & ML - B" },
+  { sno: 40, courseId: "SKACAS-KTP-AI-2027-040", name: "Vishali S", regNo: "25BSIT241", studentClass: "II B.Sc. IT - B" }
 ];
 
 const ENROLLED_STORAGE_KEY =
   typeof ENROLLED_STUDENTS_STORAGE_KEY !== "undefined"
     ? ENROLLED_STUDENTS_STORAGE_KEY
-    : "skacas_ai_enrolled_students_39_v1";
+    : "skacas_ai_enrolled_students_40_v1";
 
 function isAdminUserLoggedIn() {
   if (typeof window.isAdminLoggedIn === "function") {
